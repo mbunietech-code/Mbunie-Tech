@@ -20,7 +20,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           />
         </div>
 
-        <ol class="mt-9 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 2xl:grid-cols-6">
+        <ol class="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-y-8 lg:grid-cols-3 lg:gap-x-8 2xl:grid-cols-6">
           @for (step of steps; track step.step; let index = $index; let last = $last) {
             <div nxReveal nxRevealDelay="{{ index * 80 }}">
               <nx-process-step [step]="step" [last]="last" />

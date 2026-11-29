@@ -17,6 +17,12 @@ interface Palette {
   accentDeep: string;
 }
 
+/**
+ * SVG palettes mirror the design tokens in styles.css exactly:
+ * ink-850/800, mist-50/100/400, brand-500/400 and iris-600/500/400.
+ * They are inlined here because SVG attributes cannot read CSS variables
+ * reliably in every browser.
+ */
 const DARK: Palette = {
   bg: '#0a101f',
   bg2: '#0d1424',

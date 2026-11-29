@@ -9,7 +9,7 @@ import type { TeamMember } from '../../models/team.model';
     <article class="nx-card-dark group h-full rounded-2xl p-6 transition-transform duration-500 hover:-translate-y-1.5">
       <div class="flex items-center gap-4">
         <span
-          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 via-brand-400 to-iris-500 font-display text-lg font-semibold text-white shadow-[0_14px_30px_-16px_rgba(47,107,255,0.9)]"
+          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-iris-500 font-display text-lg font-semibold text-white shadow-[0_14px_30px_-16px_rgba(47,107,255,0.9)]"
           aria-hidden="true"
         >
           {{ member().initials }}

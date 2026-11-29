@@ -9,7 +9,7 @@ import type { Stat } from '../../models/site.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
-      <p class="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+      <p class="font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
         <span
           [nxCountUp]="stat().value"
           [nxCountSuffix]="stat().suffix ?? ''"
@@ -17,8 +17,8 @@ import type { Stat } from '../../models/site.model';
           >0</span
         >
       </p>
-      <p class="mt-3 text-sm font-medium text-mist-300">{{ stat().label }}</p>
-      <p class="mt-1 text-xs text-mist-500">{{ stat().hint }}</p>
+      <p class="mt-2 text-[0.78rem] font-medium text-mist-300 sm:text-sm">{{ stat().label }}</p>
+      <p class="mt-1 text-[0.68rem] leading-snug text-mist-500 sm:text-xs">{{ stat().hint }}</p>
     </div>
   `,
 })

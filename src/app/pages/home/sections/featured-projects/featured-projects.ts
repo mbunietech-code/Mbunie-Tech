@@ -12,7 +12,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   imports: [RouterLink, LinkDirective, RevealDirective, ProjectCard, NxIcon, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-950 py-20 sm:py-28">
+    <section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
       <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
       <div class="nx-glow nx-glow--brand left-[-14%] top-1/3 h-[26rem] w-[26rem]" aria-hidden="true"></div>
 
@@ -28,7 +28,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           </a>
         </div>
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           @for (project of projects; track project.slug; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 110 }}">
               <nx-project-card [project]="project" />

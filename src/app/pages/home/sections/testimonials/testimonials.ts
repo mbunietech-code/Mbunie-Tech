@@ -9,7 +9,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   imports: [RevealDirective, TestimonialCard, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="bg-white py-20 sm:py-28">
+    <section class="bg-white py-12 sm:py-16">
       <div class="nx-container">
         <div nxReveal>
           <nx-section-heading
@@ -20,7 +20,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           />
         </div>
 
-        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           @for (testimonial of testimonials; track testimonial.author; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 90 }}">
               <nx-testimonial-card [testimonial]="testimonial" />

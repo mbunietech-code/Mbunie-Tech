@@ -12,7 +12,7 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
       <div class="absolute inset-0 nx-grid-bg opacity-60" aria-hidden="true"></div>
       <div class="nx-glow nx-glow--brand left-1/2 top-[-30%] h-[30rem] w-[30rem] -translate-x-1/2" aria-hidden="true"></div>
 
-      <div class="nx-container relative py-32 text-center sm:py-40">
+      <div class="nx-container relative py-20 text-center sm:py-24">
         <p class="nx-text-gradient nx-rise mt-6 text-center font-display text-[7rem] font-semibold leading-none tracking-[-0.06em] sm:text-[10rem]" style="--nx-delay: 80ms">
           404
         </p>

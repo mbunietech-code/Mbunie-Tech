@@ -74,7 +74,7 @@
           <nx-icon name="arrowRight" [size]="17" />
         </a>
         <p class="text-center text-sm text-mist-500">
-          <a href="mailto:hello@apknation.studio" class="hover:text-brand-400">hello@apknation.studio</a>
+          <a [href]="'mailto:' + contact.email" class="hover:text-brand-400">{{ contact.email }}</a>
         </p>
       </div>
     </div>

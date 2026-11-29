@@ -5,7 +5,7 @@ import { filter } from 'rxjs';
 import { ButtonDirective } from '../../core/directives/button.directive';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxLogo } from '../../shared/components/logo/logo';
-import { NAV_ITEMS } from '../../data/site.data';
+import { NAV_ITEMS, CONTACT_INFO } from '../../data/site.data';
 
 @Component({
   selector: 'nx-navbar',
@@ -18,6 +18,7 @@ export class NxNavbar {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly navItems = NAV_ITEMS;
+  protected readonly contact = CONTACT_INFO;
   protected readonly open = signal(false);
   protected readonly scrolled = signal(false);
   protected readonly url = signal(this.router.url);

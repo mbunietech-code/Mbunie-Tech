@@ -30,7 +30,7 @@ export const BRAND = {
   legalName: 'APKnation Technologies Inc.',
   tagline: 'Product engineering for ambitious teams',
   description:
-    'A product engineering studio that designs, builds and scales web, mobile, cloud and AI systems.',
+    'A Tanzania-based product engineering studio that designs, builds and manages web, mobile, cloud and AI systems.',
   foundedYear: 2014,
 } as const;
 
@@ -50,14 +50,14 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const CONTACT_INFO: ContactInfo = {
-  email: 'hello@apknation.studio',
-  phone: '+1 (415) 555-0134',
-  location: 'Pier 34, Embarcadero — San Francisco, CA',
-  hours: 'Monday to Friday · 09:00 – 18:00 PT',
+  email: 'hello@apknation.co.tz',
+  phone: '+255 22 123 4567',
+  location: 'Sam Nujoma Road, Dar es Salaam — Tanzania',
+  hours: 'Monday to Friday · 08:00 – 17:00 EAT',
 };
 
 export const STATS: Stat[] = [
-  { value: 148, suffix: '', label: 'Projects delivered', hint: 'Across 11 markets since 2014' },
+  { value: 148, suffix: '', label: 'Projects delivered', hint: 'Across Tanzania and East Africa since 2014' },
   { value: 40, suffix: '+', label: 'Technologies in use', hint: 'Chosen for fit, not hype' },
   { value: 98, suffix: '%', label: 'Client satisfaction', hint: 'Measured after every launch' },
   { value: 12, suffix: '+', label: 'Years of experience', hint: 'Founded in 2014' },
@@ -195,7 +195,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2014',
     title: 'Three engineers, one promise',
     description:
-      'APKnation started in a shared San Francisco office with a simple rule: only ship work we would put our own name on.',
+      'APKnation started in a small office in Dar es Salaam with a simple rule: only ship work we would put our own name on.',
   },
   {
     year: '2017',
@@ -219,7 +219,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2026',
     title: 'Where we are now',
     description:
-      '42 people across product design, engineering and platform — working with teams on four continents.',
+      '42 people across product design, engineering and platform — building for businesses across Tanzania and East Africa.',
   },
 ];
 
@@ -249,7 +249,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'APKnation — Product Engineering, Cloud & AI Studio',
+  home: 'APKnation — Product Engineering, Cloud & AI Studio | Tanzania',
   about: 'About APKnation — Our story, values and team',
   services: 'Services — Web, Mobile, Cloud, AI & Consultancy | APKnation',
   projects: 'Projects — Selected work | APKnation',

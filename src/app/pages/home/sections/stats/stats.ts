@@ -8,12 +8,15 @@ import { STATS } from '../../../../data/site.data';
   imports: [RevealDirective, StatCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-900 py-16 sm:py-20">
+    <section class="relative overflow-hidden bg-ink-900 py-10 sm:py-14">
       <div class="absolute inset-0 nx-grid-bg opacity-30" aria-hidden="true"></div>
       <div class="nx-glow nx-glow--brand right-[10%] top-[-60%] h-[24rem] w-[24rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative">
-        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" nxReveal>
+        <div
+          class="grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-y-9 lg:grid-cols-4 lg:gap-x-6"
+          nxReveal
+        >
           @for (stat of stats; track stat.label) {
             <nx-stat-card [stat]="stat" />
           }

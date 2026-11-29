@@ -1,11 +1,11 @@
 <!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
 <nx-page-hero
   title="We build software that earns its place."
-  description="Product engineering since 2014. Forty-two people, one standard."
+  description="A product engineering studio based in Dar es Salaam, Tanzania."
 />
 
 <!-- ══ Overview ═══════════════════════════════════════════════════════ -->
-<section class="bg-white py-20 sm:py-28">
+<section class="bg-white py-12 sm:py-16">
   <div class="nx-container">
     <div class="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
       <div nxReveal>
@@ -29,8 +29,8 @@
             <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">42 people</dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">Studios</dt>
-            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">SF · Lisbon</dd>
+            <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">Based in</dt>
+            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">Dar es Salaam</dd>
           </div>
         </dl>
       </div>
@@ -45,7 +45,7 @@
 </section>
 
 <!-- ══ Mission & vision ═══════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-ink-950 py-20 sm:py-28">
+<section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
   <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
   <div class="nx-glow nx-glow--brand left-[-10%] top-0 h-[24rem] w-[24rem]" aria-hidden="true"></div>
   <div class="nx-glow nx-glow--iris right-[-10%] bottom-0 h-[24rem] w-[24rem]" aria-hidden="true"></div>
@@ -82,7 +82,7 @@
 </section>
 
 <!-- ══ Timeline ═══════════════════════════════════════════════════════ -->
-<section class="bg-mist-50 py-20 sm:py-28">
+<section class="bg-mist-50 py-12 sm:py-16">
   <div class="nx-container">
     <div nxReveal>
       <nx-section-heading
@@ -117,7 +117,7 @@
 </section>
 
 <!-- ══ Values ═════════════════════════════════════════════════════════ -->
-<section class="bg-white py-20 sm:py-28">
+<section class="bg-white py-12 sm:py-16">
   <div class="nx-container">
     <div nxReveal>
       <nx-section-heading
@@ -128,7 +128,7 @@
       />
     </div>
 
-    <div class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-mist-200 bg-mist-200 sm:grid-cols-2">
+    <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-mist-200 bg-mist-200 sm:grid-cols-2">
       @for (value of values; track value.title; let index = $index) {
         <div class="bg-white p-8 transition-colors duration-500 hover:bg-mist-50" nxReveal nxRevealDelay="{{ index * 70 }}">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
@@ -143,7 +143,7 @@
 </section>
 
 <!-- ══ Approach ═══════════════════════════════════════════════════════ -->
-<section class="bg-ink-950 py-20 sm:py-28">
+<section class="bg-ink-950 py-12 sm:py-16">
   <div class="nx-container">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4" nxReveal>
@@ -177,7 +177,7 @@
 </section>
 
 <!-- ══ Team ═══════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-ink-900 py-20 sm:py-28">
+<section class="relative overflow-hidden bg-ink-900 py-12 sm:py-16">
   <div class="absolute inset-0 nx-grid-bg opacity-30" aria-hidden="true"></div>
 
   <div class="nx-container relative">
@@ -188,7 +188,7 @@
       />
     </div>
 
-    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       @for (member of team; track member.name; let index = $index) {
         <div nxReveal nxRevealDelay="{{ index * 70 }}">
           <nx-team-card [member]="member" />

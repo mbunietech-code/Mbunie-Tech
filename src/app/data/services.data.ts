@@ -94,20 +94,27 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'it-consultancy',
-    title: 'IT Consultancy',
+    title: 'IT Consultancy & Managed Support',
     summary:
-      'Senior technical leadership for roadmaps, audits and difficult modernisation calls.',
+      'Technical leadership and hands-on management of your whole technology estate.',
     description:
-      'Bring us the decision you keep postponing. We audit architecture, delivery practice and security posture, then give you a prioritised plan with effort, risk and trade-offs on the same page — ready for your board as well as your engineers.',
+      'We look after the systems your business depends on. That means architecture audits and roadmaps, but also monitoring, security, incident response and day-to-day support — one accountable team for all of your technology.',
     icon: LucideCompass,
     visual: 'network',
     benefits: [
       'Independent audit of architecture, code and delivery flow',
       'Prioritised modernisation roadmap with cost estimates',
       'Fractional CTO and technical due diligence',
+      'Managed monitoring, incident response and vendor coordination',
       'Team enablement: reviews, pairing and documentation',
     ],
-    technologies: ['Architecture review', 'Threat modelling', 'FinOps', 'DDD', 'Event storming', 'Jira & Linear'],
-    deliverables: ['Audit report', 'Risk register', '12-month roadmap', 'Executive summary'],
+    technologies: [
+      'Architecture review',
+      'Threat modelling',
+      'FinOps',
+      'Monitoring & SLOs',
+      'Jira & Linear',
+    ],
+    deliverables: ['Audit report', 'Risk register', '12-month roadmap', 'Support runbook'],
   },
 ];

@@ -12,7 +12,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
   imports: [RouterLink, LinkDirective, RevealDirective, NxIcon, NxSectionHeading, NxTechVisual],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative bg-white py-20 sm:py-28">
+    <section class="relative bg-white py-12 sm:py-16">
       <div class="nx-container">
         <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div nxReveal>

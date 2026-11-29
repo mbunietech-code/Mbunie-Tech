@@ -12,7 +12,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   imports: [RouterLink, LinkDirective, RevealDirective, ServiceCard, NxIcon, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-950 py-20 sm:py-28">
+    <section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
       <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
       <div class="nx-glow nx-glow--iris right-[-12%] top-1/4 h-[26rem] w-[26rem]" aria-hidden="true"></div>
 
@@ -28,7 +28,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           </a>
         </div>
 
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (service of services; track service.slug; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 70 }}">
               <nx-service-card [service]="service" />

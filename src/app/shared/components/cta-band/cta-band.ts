@@ -13,8 +13,8 @@ import { NxIcon } from '../nx-icon/nx-icon';
       <div class="absolute inset-0 nx-grid-bg opacity-50" aria-hidden="true"></div>
       <div class="nx-glow nx-glow--brand left-1/2 top-[-45%] h-[30rem] w-[30rem] -translate-x-1/2" aria-hidden="true"></div>
 
-      <div class="nx-container relative py-20 sm:py-28">
-        <div class="nx-card-dark relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-16">
+      <div class="nx-container relative py-12 sm:py-16">
+        <div class="nx-card-dark relative overflow-hidden rounded-[2rem] px-6 py-10 text-center sm:px-12 sm:py-12">
           <h2 class="nx-h2 mx-auto max-w-3xl text-white">{{ title() }}</h2>
           <p class="nx-lede text-center mx-auto mt-5 max-w-2xl text-mist-400">{{ description() }}</p>
 

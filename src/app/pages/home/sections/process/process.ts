@@ -9,7 +9,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   imports: [RevealDirective, ProcessStep, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="process" class="bg-mist-50 py-20 sm:py-28">
+    <section id="process" class="bg-mist-50 py-12 sm:py-16">
       <div class="nx-container">
         <div nxReveal>
           <nx-section-heading
@@ -20,7 +20,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           />
         </div>
 
-        <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 2xl:grid-cols-6">
+        <ol class="mt-9 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 2xl:grid-cols-6">
           @for (step of steps; track step.step; let index = $index; let last = $last) {
             <div nxReveal nxRevealDelay="{{ index * 80 }}">
               <nx-process-step [step]="step" [last]="last" />

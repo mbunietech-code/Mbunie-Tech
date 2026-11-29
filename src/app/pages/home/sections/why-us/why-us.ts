@@ -11,7 +11,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   imports: [RouterLink, ButtonDirective, RevealDirective, NxIcon, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="bg-white py-20 sm:py-28">
+    <section class="bg-white py-12 sm:py-16">
       <div class="nx-container">
         <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5" nxReveal>

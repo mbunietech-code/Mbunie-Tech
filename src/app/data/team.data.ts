@@ -3,14 +3,14 @@ import type { TeamMember } from '../models/team.model';
 export const TEAM: TeamMember[] = [
   {
     name: 'Amara Okafor',
-    role: 'Co-founder & CEO',
-    bio: 'Former platform lead at a payments scale-up. Keeps the roadmap honest and the coffee strong.',
+    role: 'Founder & CEO',
+    bio: 'Former platform lead at a payments company. Keeps the roadmap honest and the coffee strong.',
     initials: 'AO',
     expertise: ['Product strategy', 'Delivery', 'Client partnerships'],
   },
   {
     name: 'Tomás Herrera',
-    role: 'Co-founder & CTO',
+    role: 'Founder & CTO',
     bio: 'Twenty years in distributed systems. Believes most performance problems are architecture problems.',
     initials: 'TH',
     expertise: ['System architecture', 'Cloud', 'Go & TypeScript'],
@@ -24,10 +24,10 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: 'Jonah Weiss',
-    role: 'Lead Front-end Engineer',
+    role: 'Lead Frontend Engineer',
     bio: 'Angular contributor and accessibility advocate. Obsessed with render budgets and first input delay.',
     initials: 'JW',
-    expertise: ['Angular', 'Performance', 'Front-end architecture'],
+    expertise: ['Angular', 'Performance', 'Frontend architecture'],
   },
   {
     name: 'Sofia Almeida',

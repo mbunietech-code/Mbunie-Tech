@@ -30,7 +30,7 @@ export const BRAND = {
   legalName: 'APKnation Technologies Inc.',
   tagline: 'Product engineering for ambitious teams',
   description:
-    'A Tanzania-based product engineering studio that designs, builds and manages web, mobile, cloud and AI systems.',
+    'A Tanzanian product engineering studio that designs, builds and manages web, mobile, cloud and AI systems.',
   foundedYear: 2014,
 } as const;
 
@@ -89,28 +89,28 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '04',
     title: 'Development',
     description:
-      'Short iterations, trunk-based delivery and pull-request reviews. You see progress every week.',
+      'Short iterations, frequent delivery and code reviews. You see progress every week.',
     icon: LucideCodeXml,
   },
   {
     step: '05',
     title: 'Testing',
     description:
-      'Automated unit, integration and end-to-end coverage, accessibility checks and performance budgets.',
+      'Automated unit, integration and full coverage, accessibility checks and performance budgets.',
     icon: LucideFlaskConical,
   },
   {
     step: '06',
     title: 'Deployment',
     description:
-      'Zero-downtime releases, observability dashboards and a hand-over your team can actually run.',
+      'Releases with no downtime, observability dashboards and a handover your team can actually run.',
     icon: LucideRocket,
   },
 ];
 
 export const WHY_US: Value[] = [
   {
-    title: 'Innovation-driven solutions',
+    title: 'Practical innovation',
     description:
       'We adopt new technology when it removes cost or risk, never for the novelty. Every stack decision is defensible in a year.',
     icon: LucideLightbulb,
@@ -118,11 +118,11 @@ export const WHY_US: Value[] = [
   {
     title: 'Experienced development approach',
     description:
-      'Senior engineers stay on your project from kickoff to hand-over. Reviews, tests and documentation are part of the definition of done.',
+      'Senior engineers stay on your project from kickoff to handover. Reviews, tests and documentation are part of the definition of done.',
     icon: LucideShieldCheck,
   },
   {
-    title: 'User-centered design',
+    title: 'User focused design',
     description:
       'Research, prototypes and usability sessions shape the product before build, so we solve the right problem the first time.',
     icon: LucideEye,
@@ -201,19 +201,19 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2017',
     title: 'First enterprise platform',
     description:
-      'We delivered a multi-tenant operations platform for a logistics client that still runs, and scales, today.',
+      'We delivered a shared operations platform for a logistics client that still runs, and scales, today.',
   },
   {
     year: '2020',
     title: 'Cloud practice opens',
     description:
-      'Remote-first delivery and a dedicated cloud team brought infrastructure as code into every engagement.',
+      'Remote delivery and a dedicated cloud team brought infrastructure as code into every engagement.',
   },
   {
     year: '2023',
     title: 'Applied AI lab',
     description:
-      'A focused team began shipping retrieval, forecasting and document-automation products for regulated clients.',
+      'A focused team began shipping retrieval, forecasting and document automation products for regulated clients.',
   },
   {
     year: '2026',

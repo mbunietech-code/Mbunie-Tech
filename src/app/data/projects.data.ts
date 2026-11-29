@@ -16,15 +16,15 @@ export const PROJECTS: Project[] = [
     client: 'Aureon',
     category: 'Web',
     year: 2025,
-    summary: 'A real-time analytics workspace used by 12,000 operators daily.',
+    summary: 'A live analytics workspace used by 12,000 operators daily.',
     challenge:
       'Aureon’s reporting lived in 40+ spreadsheets and a nightly batch job. Analysts waited until morning to see yesterday’s numbers, and every new metric required a developer.',
     solution:
-      'We built a streaming ingestion pipeline and a configurable workspace on Angular with a typed query layer. Drag-and-drop widgets, saved views and row-level permissions let analysts answer their own questions while governance stayed intact.',
+      'We built a streaming ingestion pipeline and a configurable workspace on Angular with a typed query layer. Drag and drop widgets, saved views and row level permissions let analysts answer their own questions while governance stayed intact.',
     outcomes: [
       { value: '12k', label: 'Daily operators' },
       { value: '8s', label: 'Report time, down from 6h' },
-      { value: '63%', label: 'Fewer ad-hoc data requests' },
+      { value: '63%', label: 'Fewer unplanned data requests' },
     ],
     technologies: ['Angular', 'TypeScript', 'ClickHouse', 'Kafka', 'Node.js', 'GraphQL'],
     services: ['Web Application Development', 'UI/UX Design'],
@@ -38,11 +38,11 @@ export const PROJECTS: Project[] = [
     client: 'Vectra Health',
     category: 'Mobile',
     year: 2025,
-    summary: 'Offline-first clinical notes app for home-care nurses.',
+    summary: 'Offline ready clinical notes app for home care nurses.',
     challenge:
-      'Nurses documented visits on paper because the existing app lost data whenever connectivity dropped in rural homes. Records had to be re-entered at the end of every shift.',
+      'Nurses documented visits on paper because the existing app lost data whenever connectivity dropped in rural homes. Records had to be entered again at the end of every shift.',
     solution:
-      'Fieldnote writes locally first and syncs when the network returns, with conflict resolution designed around clinical priority. Biometric sign-in, templated notes and a two-tap flow cut documentation to under three minutes per visit.',
+      'Fieldnote writes locally first and syncs when the network returns, with conflict resolution designed around clinical priority. Biometric sign in, templated notes and a two tap flow cut documentation to under three minutes per visit.',
     outcomes: [
       { value: '3 min', label: 'Average visit note' },
       { value: '99.98%', label: 'Sync success rate' },
@@ -62,9 +62,9 @@ export const PROJECTS: Project[] = [
     year: 2024,
     summary: 'A fraud detection service that reviews transactions in real time.',
     challenge:
-      'Rule-based screening produced a 91% false-positive rate. Analysts burned hours each day clearing legitimate payments while genuine fraud slipped through in new patterns.',
+      'Manual screening rules produced a 91% false positive rate. Analysts burned hours each day clearing legitimate payments while genuine fraud slipped through in new patterns.',
     solution:
-      'We shipped a gradient-boosted model behind an evaluation harness, with a human review queue for borderline cases and full feature attribution for auditors. Models retrain weekly against confirmed outcomes.',
+      'We shipped a gradient boosted model behind an evaluation harness, with a human review queue for borderline cases and full feature attribution for auditors. Models retrain weekly against confirmed outcomes.',
     outcomes: [
       { value: '-71%', label: 'False positives' },
       { value: '40ms', label: 'p95 scoring latency' },
@@ -82,11 +82,11 @@ export const PROJECTS: Project[] = [
     client: 'Orbital Logistics',
     category: 'Cloud',
     year: 2024,
-    summary: 'Zero-downtime migration of a 14-year-old monolith to Kubernetes.',
+    summary: 'Migration of a 14 year old monolith to Kubernetes with no downtime.',
     challenge:
-      'A freight-tracking monolith ran on ageing hardware with weekly maintenance windows. Releases took a full day and scaled badly during seasonal peaks.',
+      'A freight tracking monolith ran on ageing hardware with weekly maintenance windows. Releases took a full day and scaled badly during seasonal peaks.',
     solution:
-      'We strangler-figged the platform into domain services, containerised each with Terraform-managed infrastructure and moved traffic progressively behind feature flags. Rollbacks became a single command.',
+      'We progressively migrated the platform into domain services, containerised each with Terraform managed infrastructure and moved traffic progressively behind feature flags. Rollbacks became a single command.',
     outcomes: [
       { value: '0 min', label: 'Downtime during cutover' },
       { value: '-46%', label: 'Infrastructure cost' },
@@ -108,11 +108,11 @@ export const PROJECTS: Project[] = [
     challenge:
       'Onboarding abandoned at 62% and the legacy app took eleven seconds to open. Support tickets were dominated by failed identity checks.',
     solution:
-      'We redesigned onboarding into six short steps with progressive document capture, shipped a cold-start budget of 1.2 seconds and added biometric step-up for sensitive actions.',
+      'We redesigned onboarding into six short steps with progressive document capture, shipped a cold start budget of 1.2 seconds and added biometric extra verification for sensitive actions.',
     outcomes: [
       { value: '+38%', label: 'Onboarding completion' },
       { value: '1.2s', label: 'Cold start' },
-      { value: '-52%', label: 'Identity-check tickets' },
+      { value: '-52%', label: 'Identity check tickets' },
     ],
     technologies: ['Ionic', 'Capacitor', 'Swift', 'Kotlin', 'Node.js'],
     services: ['Mobile Application Development', 'UI/UX Design'],
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
     year: 2023,
     summary: 'Headless storefront with editorial merchandising tools.',
     challenge:
-      'Merchandising teams waited on developers for every homepage change, and page speed suffered under a heavy third-party tag load.',
+      'Merchandising teams waited on developers for every homepage change, and page speed suffered under a heavy third party tag load.',
     solution:
       'A headless storefront with server rendering, an editorial CMS for campaigns and a strict tag budget. Editors publish without deploys; performance is enforced in CI.',
     outcomes: [
@@ -148,7 +148,7 @@ export const PROJECTS: Project[] = [
     client: 'Internal product group',
     category: 'Design',
     year: 2023,
-    summary: 'A token-driven system unifying four products and two brands.',
+    summary: 'A token based system unifying four products and two brands.',
     challenge:
       'Four product teams maintained separate component libraries. A button change took weeks to propagate and accessibility fixes were applied inconsistently.',
     solution:
@@ -192,13 +192,13 @@ export const PROJECTS: Project[] = [
     client: 'Northwind',
     category: 'AI',
     year: 2022,
-    summary: 'Demand forecasting that cut stock-outs across 300 stores.',
+    summary: 'Demand forecasting that cut stock shortages across 300 stores.',
     challenge:
-      'Buyers relied on spreadsheets and intuition. Stock-outs cost revenue in peak weeks while slow movers tied up working capital the rest of the year.',
+      'Buyers relied on spreadsheets and intuition. Stock shortages cost revenue in peak weeks while slow movers tied up working capital the rest of the year.',
     solution:
       'A hierarchical forecasting service blending sales history, promotions and local events, with scenario planning in the buying tool and confidence bands buyers actually trust.',
     outcomes: [
-      { value: '-27%', label: 'Stock-out events' },
+      { value: '-27%', label: 'Stock shortage events' },
       { value: '19%', label: 'Lower excess inventory' },
       { value: '300', label: 'Stores covered' },
     ],

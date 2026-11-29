@@ -3,7 +3,7 @@ import type { Testimonial } from '../models/testimonial.model';
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      'APKnation rebuilt our reporting platform in four months. What used to take the data team a full day now updates while you watch, and the interface finally makes sense to non-technical users.',
+      'APKnation rebuilt our reporting platform in four months. What used to take the data team a full day now updates while you watch, and the interface finally makes sense to everyday users.',
     author: 'Elena Marchetti',
     role: 'VP Product',
     company: 'Aureon',

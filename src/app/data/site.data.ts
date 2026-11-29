@@ -249,9 +249,9 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'APKnation, Product Engineering, Cloud & AI Studio | Tanzania',
-  about: 'About APKnation, Our story, values and team',
-  services: 'Services, Web, Mobile, Cloud, AI & Consultancy | APKnation',
-  projects: 'Projects, Selected work | APKnation',
-  contact: 'Contact APKnation, Start a project',
+  home: 'APKnation | Product Engineering, Cloud & AI Studio, Tanzania',
+  about: 'About APKnation | Story, values and team',
+  services: 'Services | Web, Mobile, Cloud, AI & Consultancy | APKnation',
+  projects: 'Projects | Selected work | APKnation',
+  contact: 'Contact APKnation | Start a project',
 };

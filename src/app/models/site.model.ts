@@ -51,7 +51,7 @@ export interface Milestone {
   description: string;
 }
 
-/** Deterministic illustration variants — original SVG artwork, no stock imagery. */
+/** Deterministic illustration variants, original SVG artwork, no stock imagery. */
 export type VisualVariant =
   | 'dashboard'
   | 'mobile'

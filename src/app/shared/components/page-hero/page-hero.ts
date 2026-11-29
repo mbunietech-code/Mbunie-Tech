@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Shared header for inner pages — dark surface, drifting grid, soft glow.
+ * Shared header for inner pages, dark surface, drifting grid, soft glow.
  * Keeps every secondary page visually consistent.
  */
 @Component({

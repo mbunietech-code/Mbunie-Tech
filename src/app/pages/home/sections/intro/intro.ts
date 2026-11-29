@@ -64,7 +64,7 @@ export class IntroSection {
     {
       icon: ICONS.users,
       title: 'Senior teams, end to end',
-      text: 'The people who scope your project are the people who build it — no hand-off to a junior bench.',
+      text: 'The people who scope your project are the people who build it, no hand-off to a junior bench.',
     },
     {
       icon: ICONS.gitBranch,

@@ -9,7 +9,7 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-icon';
 
 /**
- * Contact page — 100% client-side. The form validates in the browser and
+ * Contact page, 100% client-side. The form validates in the browser and
  * simulates a short round-trip; no network request is ever made.
  */
 @Component({
@@ -42,17 +42,17 @@ export class ContactPage {
     name: {
       required: 'Please tell us your name.',
       minlength: 'At least 2 characters, please.',
-      maxlength: 'That name is a little long — 80 characters max.',
+      maxlength: 'That name is a little long, 80 characters max.',
     },
     email: {
       required: 'We need an email to reply to.',
       email: 'That does not look like a valid email address.',
     },
-    service: { required: 'Pick the closest service — or choose “Not sure yet”.' },
+    service: { required: 'Pick the closest service, or choose “Not sure yet”.' },
     message: {
       required: 'Tell us a little about the project.',
-      minlength: 'A few more words help — 20 characters minimum.',
-      maxlength: 'That is more than we can read in one go — 2000 characters max.',
+      minlength: 'A few more words help, 20 characters minimum.',
+      maxlength: 'That is more than we can read in one go, 2000 characters max.',
     },
     consent: { required: 'Please confirm we may reply to your enquiry.' },
   };
@@ -107,7 +107,7 @@ export class ContactPage {
 
     this.submitting.set(true);
 
-    // Simulated delivery — this project is frontend-only, so no API call.
+    // Simulated delivery, this project is frontend-only, so no API call.
     this.timer = setTimeout(() => {
       this.submitting.set(false);
       this.success.set(true);

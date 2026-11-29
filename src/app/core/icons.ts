@@ -59,7 +59,7 @@ import type { LucideIcon } from '@lucide/angular';
 /**
  * Icons referenced directly from templates. Data files (services, process
  * steps, …) import their own icon components so every usage stays
- * compile-time checked — a typo fails the build instead of the render.
+ * compile-time checked, a typo fails the build instead of the render.
  */
 export const ICONS = {
   arrowLeft: LucideArrowLeft,

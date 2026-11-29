@@ -52,8 +52,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const CONTACT_INFO: ContactInfo = {
   email: 'hello@apknation.co.tz',
   phone: '+255 22 123 4567',
-  location: 'Sam Nujoma Road, Dar es Salaam — Tanzania',
-  hours: 'Monday to Friday · 08:00 – 17:00 EAT',
+  location: 'Sam Nujoma Road, Dar es Salaam, Tanzania',
+  hours: 'Monday to Friday · 08:00 to 17:00 EAT',
 };
 
 export const STATS: Stat[] = [
@@ -82,7 +82,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '03',
     title: 'Design',
     description:
-      'Flows, wireframes and a reusable design system — validated with real users before a line of code.',
+      'Flows, wireframes and a reusable design system, validated with real users before a line of code.',
     icon: LucidePalette,
   },
   {
@@ -112,7 +112,7 @@ export const WHY_US: Value[] = [
   {
     title: 'Innovation-driven solutions',
     description:
-      'We adopt new technology when it removes cost or risk — never for the novelty. Every stack decision is defensible in a year.',
+      'We adopt new technology when it removes cost or risk, never for the novelty. Every stack decision is defensible in a year.',
     icon: LucideLightbulb,
   },
   {
@@ -181,7 +181,7 @@ export const APPROACH: { title: string; description: string }[] = [
   {
     title: 'Automate the boring parts',
     description:
-      'Testing, provisioning, releases and reporting are pipelines — so engineers spend time on the product.',
+      'Testing, provisioning, releases and reporting are pipelines, so engineers spend time on the product.',
   },
   {
     title: 'Measure what matters',
@@ -201,7 +201,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2017',
     title: 'First enterprise platform',
     description:
-      'We delivered a multi-tenant operations platform for a logistics client that still runs — and scales — today.',
+      'We delivered a multi-tenant operations platform for a logistics client that still runs, and scales, today.',
   },
   {
     year: '2020',
@@ -219,7 +219,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2026',
     title: 'Where we are now',
     description:
-      '42 people across product design, engineering and platform — building for businesses across Tanzania and East Africa.',
+      '42 people across product design, engineering and platform, building for businesses across Tanzania and East Africa.',
   },
 ];
 
@@ -249,9 +249,9 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'APKnation — Product Engineering, Cloud & AI Studio | Tanzania',
-  about: 'About APKnation — Our story, values and team',
-  services: 'Services — Web, Mobile, Cloud, AI & Consultancy | APKnation',
-  projects: 'Projects — Selected work | APKnation',
-  contact: 'Contact APKnation — Start a project',
+  home: 'APKnation, Product Engineering, Cloud & AI Studio | Tanzania',
+  about: 'About APKnation, Our story, values and team',
+  services: 'Services, Web, Mobile, Cloud, AI & Consultancy | APKnation',
+  projects: 'Projects, Selected work | APKnation',
+  contact: 'Contact APKnation, Start a project',
 };

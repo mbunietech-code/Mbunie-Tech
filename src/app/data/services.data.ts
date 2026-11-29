@@ -26,7 +26,7 @@ export const SERVICES: Service[] = [
     summary:
       'Native-quality iOS and Android apps with one codebase and platform-aware detail.',
     description:
-      'We ship mobile products that feel native on both platforms — offline-first data, biometric auth, push flows and app-store release management included. Shared logic keeps cost predictable while platform-specific UI keeps the experience honest.',
+      'We ship mobile products that feel native on both platforms, offline-first data, biometric auth, push flows and app-store release management included. Shared logic keeps cost predictable while platform-specific UI keeps the experience honest.',
     icon: LucideSmartphone,
     visual: 'mobile',
     benefits: [
@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
     summary:
       'Research-led interfaces and design systems that make complex products feel simple.',
     description:
-      'We start with the jobs your users are trying to finish, then design flows that remove friction instead of adding features. Output is a production-ready system — tokens, components and usage rules — so engineering never guesses at spacing, states or colour.',
+      'We start with the jobs your users are trying to finish, then design flows that remove friction instead of adding features. Output is a production-ready system, tokens, components and usage rules, so engineering never guesses at spacing, states or colour.',
     icon: LucidePalette,
     visual: 'design',
     benefits: [
@@ -78,7 +78,7 @@ export const SERVICES: Service[] = [
     slug: 'artificial-intelligence',
     title: 'Artificial Intelligence',
     summary:
-      'Applied AI that removes real work — retrieval, forecasting and document automation.',
+      'Applied AI that removes real work, retrieval, forecasting and document automation.',
     description:
       'We build AI features with a measurable job to do: qualify leads, extract documents, forecast demand, answer support questions. Evaluation sets and human-in-the-loop review come as standard, so quality is a number rather than an opinion.',
     icon: LucideBrainCircuit,
@@ -98,7 +98,7 @@ export const SERVICES: Service[] = [
     summary:
       'Technical leadership and hands-on management of your whole technology estate.',
     description:
-      'We look after the systems your business depends on. That means architecture audits and roadmaps, but also monitoring, security, incident response and day-to-day support — one accountable team for all of your technology.',
+      'We look after the systems your business depends on. That means architecture audits and roadmaps, but also monitoring, security, incident response and day-to-day support, one accountable team for all of your technology.',
     icon: LucideCompass,
     visual: 'network',
     benefits: [

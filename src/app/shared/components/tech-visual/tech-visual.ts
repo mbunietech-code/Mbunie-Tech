@@ -60,7 +60,7 @@ interface Link {
 
 /**
  * Original, deterministic SVG artwork used everywhere an image would
- * normally sit — service illustrations and project covers. No stock
+ * normally sit, service illustrations and project covers. No stock
  * photography, so nothing can 404 and the palette always matches.
  */
 @Component({

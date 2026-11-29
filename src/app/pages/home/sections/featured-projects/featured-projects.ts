@@ -41,5 +41,5 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class FeaturedProjectsSection {
-  protected readonly projects = FEATURED_PROJECTS;
+  protected readonly projects = FEATURED_PROJECTS.slice(0, 3);
 }

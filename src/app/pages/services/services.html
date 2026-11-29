@@ -1,6 +1,5 @@
 <!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
 <nx-page-hero
-  eyebrow="Services"
   title="Six ways we can build with you"
   description="Engage one practice or the whole studio. Every service ships with tests, documentation and a team that stays until it runs."
 />
@@ -8,12 +7,12 @@
 <!-- ══ Jump bar ═══════════════════════════════════════════════════════ -->
 <div class="sticky top-20 z-30 border-b border-mist-200 bg-white/90 backdrop-blur-lg">
   <div class="nx-container">
-    <ul class="flex gap-2 overflow-x-auto py-3.5" aria-label="Jump to a service">
+    <ul class="flex gap-6 overflow-x-auto py-3.5" aria-label="Jump to a service">
       @for (service of services; track service.slug) {
         <li class="shrink-0">
           <a
             [href]="anchor(service)"
-            class="nx-chip border border-mist-200 bg-white text-mist-600 transition-colors duration-300 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
+            class="whitespace-nowrap border-b border-transparent pb-0.5 text-xs font-medium text-mist-500 transition-colors duration-300 hover:border-brand-500 hover:text-brand-600"
           >
             {{ service.title }}
           </a>
@@ -33,24 +32,18 @@
       >
         <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div nxReveal>
-            <div class="flex items-center gap-3">
+            <div>
               <span
                 class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100"
               >
                 <nx-icon [name]="service.icon" [size]="20" />
-              </span>
-              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-mist-500">
-                Service {{ (index + 1).toString().padStart(2, '0') }}
               </span>
             </div>
 
             <h2 class="nx-h2 mt-6 text-ink-950">{{ service.title }}</h2>
             <p class="nx-lede mt-4 text-mist-600">{{ service.description }}</p>
 
-            <h3 class="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-ink-950">
-              What you get
-            </h3>
-            <ul class="mt-4 space-y-3">
+            <ul class="mt-8 space-y-3">
               @for (benefit of service.benefits; track benefit) {
                 <li class="flex gap-3 text-sm leading-relaxed text-mist-600">
                   <span class="mt-0.5 shrink-0 text-brand-600">
@@ -61,11 +54,9 @@
               }
             </ul>
 
-            <ul class="mt-8 flex flex-wrap gap-1.5" aria-label="Technologies">
-              @for (tech of service.technologies; track tech) {
-                <li class="nx-chip bg-mist-100 text-mist-600">{{ tech }}</li>
-              }
-            </ul>
+            <p class="mt-5 text-sm leading-relaxed text-mist-600">
+              {{ techList(service) }}
+            </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a nxButton="primary" routerLink="/contact">
@@ -98,7 +89,6 @@
 </section>
 
 <nx-cta-band
-  eyebrow="Not sure which one?"
   title="Describe the problem — we will map it to a service"
   description="Most engagements start with a conversation, not a statement of work. Bring the constraint and we will bring the options."
   primaryLabel="Get in touch"

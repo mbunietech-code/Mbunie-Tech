@@ -14,7 +14,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div nxReveal>
           <nx-section-heading
             align="center"
-            eyebrow="Client voices"
             title="What working with us feels like"
             description="Four engagements, four teams who kept our number in their contacts."
             tone="light"

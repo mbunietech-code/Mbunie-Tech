@@ -17,7 +17,6 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
         <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div nxReveal>
             <nx-section-heading
-              eyebrow="Who we are"
               title="Engineering partners, not vendors"
               tone="light"
               description="Nexora has been shipping production software since 2014 — from first prototype to the systems that run a business."
@@ -54,15 +53,6 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
           <div class="relative" nxReveal="right" nxRevealDelay="140">
             <div class="overflow-hidden rounded-[1.5rem] border border-mist-200 bg-white shadow-[0_40px_90px_-60px_rgba(7,11,22,0.55)]">
               <nx-tech-visual variant="network" tone="light" accent="iris" />
-            </div>
-
-            <div
-              class="nx-float absolute -bottom-6 left-4 rounded-xl border border-mist-200 bg-white px-5 py-4 shadow-[0_24px_50px_-30px_rgba(7,11,22,0.55)] sm:left-8"
-            >
-              <p class="text-[0.65rem] font-medium uppercase tracking-[0.16em] text-mist-500">
-                Client satisfaction
-              </p>
-              <p class="mt-1 font-display text-2xl font-semibold tracking-tight text-ink-950">98%</p>
             </div>
           </div>
         </div>

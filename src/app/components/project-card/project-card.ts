@@ -18,18 +18,12 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
           >
             <nx-tech-visual [variant]="project().visual" [accent]="project().accent" tone="dark" />
           </div>
-          <span
-            class="nx-chip absolute left-4 top-4 border border-white/15 bg-ink-950/70 text-white backdrop-blur"
-          >
-            {{ project().category }}
-          </span>
         </div>
 
         <div class="p-6">
-          <div class="flex items-center justify-between text-[0.72rem] font-medium uppercase tracking-[0.14em] text-mist-500">
-            <span>{{ project().client }}</span>
-            <span>{{ project().year }}</span>
-          </div>
+          <p class="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-mist-500">
+            {{ project().category }} · {{ project().client }} · {{ project().year }}
+          </p>
 
           <h3 class="nx-h4 mt-3 text-ink-950 transition-colors duration-300 group-hover:text-brand-600">
             {{ project().title }}
@@ -37,11 +31,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
 
           <p class="mt-2.5 text-sm leading-relaxed text-mist-600">{{ project().summary }}</p>
 
-          <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
-            @for (tech of technologies(); track tech) {
-              <li class="nx-chip bg-mist-100 text-mist-600">{{ tech }}</li>
-            }
-          </ul>
+          <p class="mt-4 text-xs leading-relaxed text-mist-500">{{ technologies() }}</p>
 
           <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">
             View project
@@ -55,5 +45,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
 export class ProjectCard {
   readonly project = input.required<Project>();
 
-  protected readonly technologies = computed(() => this.project().technologies.slice(0, 3));
+  protected readonly technologies = computed(() =>
+    this.project().technologies.slice(0, 3).join(' · '),
+  );
 }

@@ -15,9 +15,8 @@ import { NxIcon } from '../nx-icon/nx-icon';
 
       <div class="nx-container relative py-20 sm:py-28">
         <div class="nx-card-dark relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-16">
-          <p class="nx-eyebrow nx-eyebrow--plain justify-center">{{ eyebrow() }}</p>
-          <h2 class="nx-h2 mx-auto mt-5 max-w-3xl text-white">{{ title() }}</h2>
-          <p class="nx-lede mx-auto mt-5 max-w-2xl text-mist-400">{{ description() }}</p>
+          <h2 class="nx-h2 mx-auto max-w-3xl text-white">{{ title() }}</h2>
+          <p class="nx-lede text-center mx-auto mt-5 max-w-2xl text-mist-400">{{ description() }}</p>
 
           <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             @if (primaryHref()) {
@@ -41,7 +40,6 @@ import { NxIcon } from '../nx-icon/nx-icon';
   `,
 })
 export class NxCtaBand {
-  readonly eyebrow = input('Start a conversation');
   readonly title = input.required<string>();
   readonly description = input('');
   readonly primaryLabel = input('Get in touch');

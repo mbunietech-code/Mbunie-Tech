@@ -33,7 +33,6 @@ import { WhyUsSection } from './sections/why-us/why-us';
     <nx-home-stats />
     <nx-home-testimonials />
     <nx-cta-band
-      eyebrow="Start a conversation"
       title="Tell us what you are building"
       description="A 30-minute call is enough for us to tell you whether we are the right team — and what it would take."
       primaryLabel="Get in touch"

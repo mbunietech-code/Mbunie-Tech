@@ -34,4 +34,8 @@ export class ServicesPage {
   protected anchor(service: Service): string {
     return `#${service.slug}`;
   }
+
+  protected techList(service: Service): string {
+    return service.technologies.join(' · ');
+  }
 }

@@ -22,11 +22,9 @@ import type { TeamMember } from '../../models/team.model';
 
       <p class="mt-4 text-sm leading-relaxed text-mist-400">{{ member().bio }}</p>
 
-      <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Expertise">
-        @for (skill of member().expertise; track skill) {
-          <li class="nx-chip border border-white/10 bg-white/5 text-mist-300">{{ skill }}</li>
-        }
-      </ul>
+      <p class="mt-4 text-xs leading-relaxed text-mist-400">
+        {{ member().expertise.join(' · ') }}
+      </p>
     </article>
   `,
 })

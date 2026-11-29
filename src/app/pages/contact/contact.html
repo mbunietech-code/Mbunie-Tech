@@ -1,6 +1,5 @@
 <!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
 <nx-page-hero
-  eyebrow="Contact"
   title="Tell us what you are building"
   description="One form, one business day. We reply with a point of view, a rough shape of the work and an honest answer about fit."
 />
@@ -25,9 +24,6 @@
                 <nx-icon [name]="channel.icon" [size]="18" />
               </span>
               <div class="min-w-0">
-                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-mist-500">
-                  {{ channel.label }}
-                </p>
                 @if (channel.href) {
                   <a
                     [href]="channel.href"
@@ -46,9 +42,7 @@
         }
       </ul>
 
-      <div class="mt-7">
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-mist-500">Follow us</p>
-        <ul class="mt-3 flex gap-2.5">
+      <ul class="mt-5 flex gap-2.5">
           @for (social of socials; track social.brand) {
             <li>
               <a
@@ -63,7 +57,6 @@
             </li>
           }
         </ul>
-      </div>
     </div>
 
     <!-- Form -->
@@ -248,7 +241,7 @@
               <nx-icon name="check" [size]="30" />
             </span>
             <h2 class="nx-h3 mt-6 text-ink-950">Thanks — your message is on its way</h2>
-            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-mist-600">
+            <p class="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-mist-600">
               We have everything we need. A member of the team will reply to you within one
               business day — usually much sooner.
             </p>
@@ -277,7 +270,6 @@
 </section>
 
 <nx-cta-band
-  eyebrow="Not a form person?"
   title="Book a call instead"
   description="Send us a time that suits you and we will send a calendar invite with a short agenda — no pitch deck, no pressure."
   primaryLabel="Email the team"

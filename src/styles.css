@@ -75,7 +75,11 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  blockquote {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
     text-wrap: pretty;
   }
 
@@ -157,28 +161,6 @@
   .nx-lede {
     font-size: clamp(1.02rem, 0.97rem + 0.28vw, 1.175rem);
     line-height: 1.75;
-  }
-
-  .nx-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-brand-400);
-  }
-
-  .nx-eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-brand-500), transparent);
-  }
-
-  .nx-eyebrow--plain::before {
-    display: none;
   }
 
   /* --- buttons ------------------------------------------------------ */
@@ -325,17 +307,6 @@
   .nx-card-dark:hover {
     border-color: rgba(90, 134, 255, 0.5);
     box-shadow: 0 30px 70px -40px rgba(47, 107, 255, 0.9);
-  }
-
-  .nx-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.34rem 0.7rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    line-height: 1;
   }
 
   /* --- decorative backgrounds --------------------------------------- */

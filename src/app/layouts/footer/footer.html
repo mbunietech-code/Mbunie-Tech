@@ -1,21 +1,22 @@
 <footer class="border-t border-white/10 bg-ink-950">
-  <div class="nx-container py-16 lg:py-20">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+  <div class="nx-container py-14 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Brand -->
       <div class="lg:col-span-4">
         <a routerLink="/" class="inline-flex rounded-lg" aria-label="Nexora — home">
           <nx-logo />
         </a>
-        <p class="mt-5 max-w-xs text-sm leading-relaxed text-mist-500">
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-mist-500">
           {{ brand.description }}
         </p>
-        <ul class="mt-7 flex flex-wrap gap-2.5">
+        <ul class="mt-5 flex flex-wrap gap-2.5">
           @for (social of socials; track social.brand) {
             <li>
               <a
                 [href]="social.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-mist-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-400"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-mist-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-400"
                 [attr.aria-label]="social.label"
               >
                 <nx-social-icon [name]="social.brand" class="h-4 w-4" />
@@ -25,64 +26,69 @@
         </ul>
       </div>
 
-      @for (column of columns; track column.title) {
-        <nav class="lg:col-span-2" [attr.aria-label]="column.title">
-          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">{{ column.title }}</h3>
-          <ul class="mt-5 space-y-3">
-            @for (link of column.links; track link.path) {
+      <!-- Link groups: two columns on mobile, four on desktop -->
+      <div class="grid grid-cols-2 gap-x-5 gap-y-9 lg:col-span-8 lg:grid-cols-4 lg:gap-8">
+        @for (column of columns; track column.title) {
+          <nav [attr.aria-label]="column.title">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">
+              {{ column.title }}
+            </h3>
+            <ul class="mt-4 space-y-2.5">
+              @for (link of column.links; track link.path) {
+                <li>
+                  <a
+                    [routerLink]="link.path"
+                    class="text-sm leading-snug text-mist-500 transition-colors duration-200 hover:text-brand-400"
+                  >
+                    {{ link.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </nav>
+        }
+
+        <nav aria-label="Services">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Services</h3>
+          <ul class="mt-4 space-y-2.5">
+            @for (service of services; track service.slug) {
               <li>
                 <a
-                  [routerLink]="link.path"
-                  class="text-sm text-mist-500 transition-colors duration-200 hover:text-brand-400"
+                  routerLink="/services"
+                  [fragment]="service.slug"
+                  class="text-sm leading-snug text-mist-500 transition-colors duration-200 hover:text-brand-400"
                 >
-                  {{ link.label }}
+                  {{ service.title }}
                 </a>
               </li>
             }
           </ul>
         </nav>
-      }
 
-      <nav class="lg:col-span-2" aria-label="Services">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Services</h3>
-        <ul class="mt-5 space-y-3">
-          @for (service of services; track service.slug) {
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Contact</h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-snug text-mist-500">
             <li>
               <a
-                routerLink="/services"
-                [fragment]="service.slug"
-                class="text-sm text-mist-500 transition-colors duration-200 hover:text-brand-400"
+                [href]="'mailto:' + contact.email"
+                class="break-words transition-colors duration-200 hover:text-brand-400"
               >
-                {{ service.title }}
+                {{ contact.email }}
               </a>
             </li>
-          }
-        </ul>
-      </nav>
-
-      <div class="lg:col-span-2">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Contact</h3>
-        <ul class="mt-5 space-y-3 text-sm text-mist-500">
-          <li>
-            <a
-              [href]="'mailto:' + contact.email"
-              class="transition-colors duration-200 hover:text-brand-400"
-            >
-              {{ contact.email }}
-            </a>
-          </li>
-          <li>
-            <a [href]="phoneHref" class="transition-colors duration-200 hover:text-brand-400">
-              {{ contact.phone }}
-            </a>
-          </li>
-          <li class="leading-relaxed">{{ contact.location }}</li>
-        </ul>
+            <li>
+              <a [href]="phoneHref" class="transition-colors duration-200 hover:text-brand-400">
+                {{ contact.phone }}
+              </a>
+            </li>
+            <li class="break-words">{{ contact.location }}</li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div
-      class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-mist-600 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-mist-600 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {{ year }} {{ brand.legalName }}. All rights reserved.</p>
       <p class="flex items-center gap-2">

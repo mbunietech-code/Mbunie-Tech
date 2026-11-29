@@ -14,7 +14,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div nxReveal>
           <nx-section-heading
             align="center"
-            eyebrow="How we work"
             title="A process built for momentum"
             description="Six stages, visible at every step. You always know what is being built, what it costs and what comes next."
             tone="light"

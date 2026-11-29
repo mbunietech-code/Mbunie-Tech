@@ -14,7 +14,7 @@ import { NxIcon } from '../nx-icon/nx-icon';
         <nx-icon [name]="icon" [size]="22" />
       </span>
       <h3 class="nx-h4 mt-5 text-ink-950">{{ title() }}</h3>
-      <p class="mt-2 text-sm leading-relaxed text-mist-600">{{ message() }}</p>
+      <p class="mt-2 text-center text-sm leading-relaxed text-mist-600">{{ message() }}</p>
       <button type="button" nxButton="ghost-light" nxButtonSize="sm" class="mt-6" (click)="reset.emit()">
         {{ actionLabel() }}
       </button>

@@ -17,7 +17,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           <div class="lg:col-span-5" nxReveal>
             <div class="lg:sticky lg:top-28">
               <nx-section-heading
-                eyebrow="Why choose us"
                 title="Why teams choose Nexora"
                 tone="light"
                 description="Clients stay with us because the work holds up — technically, visually and commercially."

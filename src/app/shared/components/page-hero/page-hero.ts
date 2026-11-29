@@ -17,10 +17,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       <div class="nx-glow nx-glow--iris -bottom-52 left-[-8%] h-[24rem] w-[24rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative pb-16 pt-32 sm:pb-20 sm:pt-40">
-        @if (eyebrow()) {
-          <p class="nx-eyebrow nx-rise">{{ eyebrow() }}</p>
-        }
-        <h1 class="nx-h1 mt-5 max-w-4xl text-white nx-rise" style="--nx-delay: 80ms">{{ title() }}</h1>
+        <h1 class="nx-h1 max-w-4xl text-white nx-rise" style="--nx-delay: 80ms">{{ title() }}</h1>
         @if (description()) {
           <p class="nx-lede mt-6 max-w-2xl text-mist-400 nx-rise" style="--nx-delay: 160ms">
             {{ description() }}
@@ -32,7 +29,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   `,
 })
 export class NxPageHero {
-  readonly eyebrow = input('');
   readonly title = input.required<string>();
   readonly description = input('');
 }

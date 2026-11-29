@@ -1,0 +1,82 @@
+<header
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500"
+  [class.border-b]="scrolled()"
+  [class.border-white/10]="scrolled()"
+  [class.bg-ink-950/85]="scrolled()"
+  [class.backdrop-blur-xl]="scrolled()"
+  [class.shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)]]="scrolled()"
+>
+  <div class="nx-container flex h-20 items-center justify-between gap-6">
+    <a routerLink="/" class="rounded-lg" aria-label="Nexora — home">
+      <nx-logo />
+    </a>
+
+    <nav class="hidden items-center lg:flex" aria-label="Primary">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          class="nx-nav-link"
+          [class.is-active]="isActive(item.path)"
+          [attr.aria-current]="isActive(item.path) ? 'page' : null"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <a nxButton="primary" nxButtonSize="sm" routerLink="/contact">
+        Get in touch
+        <nx-icon name="arrowUpRight" [size]="15" />
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white transition-colors hover:bg-white/10 lg:hidden"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="open() ? 'Close menu' : 'Open menu'"
+    >
+      <nx-icon [name]="open() ? 'x' : 'menu'" [size]="22" />
+    </button>
+  </div>
+</header>
+
+@if (open()) {
+  <div id="mobile-menu" class="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="absolute inset-0 bg-ink-950/95 backdrop-blur-xl" (click)="close()"></div>
+
+    <div class="relative flex h-full flex-col justify-between overflow-y-auto px-6 pb-8 pt-28">
+      <nav aria-label="Mobile">
+        <ul class="flex flex-col">
+          @for (item of navItems; track item.path; let index = $index) {
+            <li class="nx-rise" [style.--nx-delay]="index * 55 + 'ms'">
+              <a
+                [routerLink]="item.path"
+                class="flex items-center justify-between border-b border-white/10 py-5 font-display text-2xl font-medium tracking-tight transition-colors"
+                [class.text-brand-400]="isActive(item.path)"
+                [class.text-white]="!isActive(item.path)"
+                (click)="close()"
+              >
+                {{ item.label }}
+                <nx-icon name="arrowUpRight" [size]="18" class="text-mist-500" />
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="nx-rise space-y-4" style="--nx-delay: 340ms">
+        <a nxButton="primary" routerLink="/contact" class="w-full" (click)="close()">
+          Start a project
+          <nx-icon name="arrowRight" [size]="17" />
+        </a>
+        <p class="text-center text-sm text-mist-500">
+          <a href="mailto:hello@nexora.studio" class="hover:text-brand-400">hello@nexora.studio</a>
+        </p>
+      </div>
+    </div>
+  </div>
+}

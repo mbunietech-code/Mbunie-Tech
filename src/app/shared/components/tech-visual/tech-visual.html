@@ -1,0 +1,346 @@
+<svg viewBox="0 0 480 340" fill="none" aria-hidden="true" class="block h-auto w-full">
+  @let col = c();
+  @let gid = ids();
+
+  <defs>
+    <linearGradient [attr.id]="gid.accent" x1="0" y1="0" x2="480" y2="340" gradientUnits="userSpaceOnUse">
+      <stop [attr.stop-color]="col.accent" />
+      <stop offset="1" [attr.stop-color]="col.accentDeep" />
+    </linearGradient>
+    <linearGradient [attr.id]="gid.fade" x1="0" y1="140" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+      <stop [attr.stop-color]="col.accent" stop-opacity="0.4" />
+      <stop offset="1" [attr.stop-color]="col.accent" stop-opacity="0" />
+    </linearGradient>
+    <pattern [attr.id]="gid.grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" [attr.stroke]="col.grid" stroke-width="1" fill="none" />
+    </pattern>
+  </defs>
+
+  <rect width="480" height="340" rx="18" [attr.fill]="col.bg" />
+  <rect width="480" height="340" rx="18" [attr.fill]="'url(#' + gid.grid + ')'" />
+
+  @switch (variant()) {
+    <!-- ── Analytics dashboard ─────────────────────────────────────── -->
+    @case ('dashboard') {
+      <g>
+        <rect x="44" y="40" width="392" height="260" rx="16" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <circle cx="72" cy="62" r="5" fill="#ef6b6b" opacity="0.85" />
+        <circle cx="92" cy="62" r="5" fill="#f7b955" opacity="0.85" />
+        <circle cx="112" cy="62" r="5" fill="#5ad18b" opacity="0.85" />
+        <path d="M44 82h392" [attr.stroke]="col.stroke" />
+        <path d="M118 82v218" [attr.stroke]="col.stroke" />
+
+        <rect x="60" y="104" width="44" height="9" rx="4.5" [attr.fill]="col.accent" />
+        <rect x="60" y="128" width="44" height="9" rx="4.5" [attr.fill]="col.muted" opacity="0.45" />
+        <rect x="60" y="152" width="44" height="9" rx="4.5" [attr.fill]="col.muted" opacity="0.3" />
+        <rect x="60" y="176" width="44" height="9" rx="4.5" [attr.fill]="col.muted" opacity="0.3" />
+
+        <rect x="138" y="100" width="134" height="54" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
+        <rect x="152" y="114" width="48" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
+        <rect x="152" y="128" width="74" height="11" rx="5.5" [attr.fill]="col.accent" />
+
+        <rect x="288" y="100" width="134" height="54" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
+        <rect x="302" y="114" width="48" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
+        <rect x="302" y="128" width="58" height="11" rx="5.5" [attr.fill]="col.accent2" />
+
+        <rect x="138" y="170" width="284" height="114" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
+        <path
+          d="M156 262 L198 240 L240 248 L282 214 L324 226 L366 194 L406 172 L406 272 L156 272 Z"
+          [attr.fill]="'url(#' + gid.fade + ')'"
+        />
+        <path
+          d="M156 262 L198 240 L240 248 L282 214 L324 226 L366 194 L406 172"
+          [attr.stroke]="col.accent"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle class="nx-pulse-dot" cx="406" cy="172" r="5" [attr.fill]="col.accent2" style="--nx-delay: 400ms" />
+        <rect x="156" y="182" width="52" height="6" rx="3" [attr.fill]="col.muted" opacity="0.45" />
+      </g>
+    }
+
+    <!-- ── Mobile app ──────────────────────────────────────────────── -->
+    @case ('mobile') {
+      <g class="nx-float">
+        <rect
+          x="176"
+          y="30"
+          width="130"
+          height="272"
+          rx="26"
+          [attr.fill]="col.panel"
+          [attr.stroke]="col.stroke"
+          stroke-width="2"
+        />
+        <rect x="188" y="52" width="106" height="228" rx="16" [attr.fill]="col.bg2" />
+        <rect x="220" y="39" width="42" height="7" rx="3.5" [attr.fill]="col.muted" opacity="0.5" />
+
+        <rect x="200" y="66" width="54" height="9" rx="4.5" [attr.fill]="col.muted" opacity="0.7" />
+        <circle cx="280" cy="70" r="9" [attr.fill]="col.accent" opacity="0.9" />
+
+        <rect x="200" y="90" width="82" height="34" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="210" y="100" width="40" height="5" rx="2.5" [attr.fill]="col.muted" opacity="0.55" />
+        <rect x="210" y="111" width="56" height="6" rx="3" [attr.fill]="col.accent2" />
+
+        <rect x="200" y="134" width="82" height="34" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="210" y="144" width="46" height="5" rx="2.5" [attr.fill]="col.muted" opacity="0.55" />
+        <rect x="210" y="155" width="38" height="6" rx="3" [attr.fill]="col.muted" opacity="0.4" />
+
+        <rect x="200" y="178" width="82" height="34" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="210" y="188" width="36" height="5" rx="2.5" [attr.fill]="col.muted" opacity="0.55" />
+        <rect x="210" y="199" width="52" height="6" rx="3" [attr.fill]="col.accent2" />
+
+        <rect x="200" y="238" width="82" height="28" rx="14" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <rect x="224" y="249" width="34" height="6" rx="3" fill="#fff" opacity="0.9" />
+      </g>
+
+      <g>
+        <rect x="52" y="116" width="106" height="80" rx="14" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <circle cx="72" cy="138" r="8" [attr.fill]="col.accent" />
+        <rect x="88" y="134" width="52" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
+        <rect x="66" y="158" width="76" height="7" rx="3.5" [attr.fill]="col.accent2" opacity="0.8" />
+        <rect x="66" y="172" width="58" height="7" rx="3.5" [attr.fill]="col.muted" opacity="0.35" />
+
+        <rect x="322" y="168" width="106" height="96" rx="14" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="336" y="182" width="46" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
+        <rect x="336" y="238" width="12" height="14" rx="3" [attr.fill]="col.muted" opacity="0.35" />
+        <rect x="354" y="226" width="12" height="26" rx="3" [attr.fill]="col.accent2" opacity="0.7" />
+        <rect x="372" y="214" width="12" height="38" rx="3" [attr.fill]="col.accent" />
+        <rect x="390" y="204" width="12" height="48" rx="3" [attr.fill]="col.accent2" />
+
+        <path
+          d="M158 156h16M306 214h14"
+          [attr.stroke]="col.accent"
+          stroke-width="2"
+          stroke-dasharray="4 6"
+          stroke-linecap="round"
+        />
+        <rect x="300" y="72" width="118" height="34" rx="17" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <circle cx="320" cy="89" r="6" [attr.fill]="col.accent" class="nx-pulse-dot" style="--nx-delay: 900ms" />
+        <rect x="334" y="86" width="66" height="6" rx="3" [attr.fill]="col.muted" opacity="0.55" />
+      </g>
+    }
+
+    <!-- ── UI/UX design ────────────────────────────────────────────── -->
+    @case ('design') {
+      <g>
+        <rect x="88" y="42" width="304" height="256" rx="16" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <path d="M88 76h304" [attr.stroke]="col.stroke" />
+        <circle cx="112" cy="59" r="4.5" [attr.fill]="col.muted" opacity="0.5" />
+        <circle cx="130" cy="59" r="4.5" [attr.fill]="col.muted" opacity="0.35" />
+        <circle cx="148" cy="59" r="4.5" [attr.fill]="col.muted" opacity="0.25" />
+
+        <rect x="108" y="94" width="164" height="96" rx="10" [attr.fill]="'url(#' + gid.accent + ')'" opacity="0.9" />
+        <rect x="108" y="94" width="164" height="96" rx="10" fill="none" stroke-dasharray="6 6" [attr.stroke]="col.accent2" />
+
+        <rect x="292" y="94" width="84" height="96" rx="10" [attr.fill]="col.bg2" [attr.stroke]="col.stroke" />
+        <rect x="304" y="108" width="60" height="8" rx="4" [attr.fill]="col.accent2" />
+        <rect x="304" y="124" width="44" height="6" rx="3" [attr.fill]="col.muted" opacity="0.5" />
+        <rect x="304" y="140" width="52" height="6" rx="3" [attr.fill]="col.muted" opacity="0.35" />
+        <rect x="304" y="160" width="36" height="16" rx="8" [attr.fill]="col.accent" />
+
+        <rect x="108" y="208" width="180" height="12" rx="6" [attr.fill]="col.muted" opacity="0.7" />
+        <rect x="108" y="230" width="238" height="8" rx="4" [attr.fill]="col.muted" opacity="0.35" />
+        <rect x="108" y="246" width="206" height="8" rx="4" [attr.fill]="col.muted" opacity="0.35" />
+        <rect x="108" y="262" width="152" height="8" rx="4" [attr.fill]="col.muted" opacity="0.35" />
+
+        <circle cx="300" cy="266" r="11" [attr.fill]="col.accent" />
+        <circle cx="328" cy="266" r="11" [attr.fill]="col.accent2" />
+        <circle cx="356" cy="266" r="11" [attr.fill]="col.accentDeep" />
+        <circle cx="384" cy="266" r="11" [attr.fill]="col.muted" opacity="0.4" />
+
+        <g class="nx-float" style="--nx-delay: 400ms">
+          <path
+            d="M330 214l6.5 34 6.5-9.5 11.5 13 5.5-5-11.5-13 13-3z"
+            [attr.fill]="col.accent"
+            [attr.stroke]="col.bg"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </g>
+
+        <rect x="56" y="120" width="34" height="8" rx="4" [attr.fill]="col.accent" opacity="0.6" />
+        <rect x="56" y="196" width="34" height="8" rx="4" [attr.fill]="col.muted" opacity="0.4" />
+        <path d="M60 96v56M60 172v56" [attr.stroke]="col.accent" stroke-width="1.5" stroke-dasharray="3 5" />
+      </g>
+    }
+
+    <!-- ── Cloud platform ──────────────────────────────────────────── -->
+    @case ('cloud') {
+      <g>
+        <circle cx="196" cy="146" r="34" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <circle cx="244" cy="124" r="44" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <circle cx="292" cy="148" r="32" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <rect x="190" y="148" width="108" height="46" rx="23" [attr.fill]="'url(#' + gid.accent + ')'" />
+
+        <path
+          d="M244 210v24m0 0-9-9m9 9 9-9"
+          [attr.stroke]="col.accent2"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M150 120l-38 14m0 0 8-12m-8 12 13 4"
+          [attr.stroke]="col.accent2"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.75"
+        />
+        <path
+          d="M336 132l38 12m0 0-7-12m7 12-13 4"
+          [attr.stroke]="col.accent2"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity="0.75"
+        />
+
+        <g>
+          <rect x="150" y="248" width="180" height="30" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+          <circle cx="170" cy="263" r="5" [attr.fill]="'#5ad18b'" />
+          <rect x="186" y="257" width="72" height="6" rx="3" [attr.fill]="col.muted" opacity="0.5" />
+          <rect x="186" y="267" width="46" height="4" rx="2" [attr.fill]="col.muted" opacity="0.3" />
+          <rect x="300" y="257" width="16" height="12" rx="3" [attr.fill]="col.accent2" opacity="0.8" />
+        </g>
+        <g>
+          <rect x="150" y="286" width="180" height="30" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+          <circle cx="170" cy="301" r="5" [attr.fill]="col.accent" class="nx-pulse-dot" style="--nx-delay: 700ms" />
+          <rect x="186" y="295" width="58" height="6" rx="3" [attr.fill]="col.muted" opacity="0.5" />
+          <rect x="186" y="305" width="82" height="4" rx="2" [attr.fill]="col.muted" opacity="0.3" />
+          <rect x="300" y="295" width="16" height="12" rx="3" [attr.fill]="col.accent2" opacity="0.8" />
+        </g>
+
+        <rect x="52" y="196" width="72" height="72" rx="14" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="66" y="212" width="44" height="7" rx="3.5" [attr.fill]="col.accent2" opacity="0.85" />
+        <rect x="66" y="228" width="32" height="6" rx="3" [attr.fill]="col.muted" opacity="0.4" />
+        <rect x="66" y="242" width="38" height="6" rx="3" [attr.fill]="col.muted" opacity="0.3" />
+        <path d="M124 232h26" [attr.stroke]="col.accent2" stroke-width="2" stroke-dasharray="4 6" />
+
+        <rect x="356" y="72" width="72" height="72" rx="14" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="370" y="88" width="44" height="7" rx="3.5" [attr.fill]="col.accent2" opacity="0.85" />
+        <rect x="370" y="104" width="30" height="6" rx="3" [attr.fill]="col.muted" opacity="0.4" />
+        <rect x="370" y="118" width="38" height="6" rx="3" [attr.fill]="col.muted" opacity="0.3" />
+        <path d="M356 118h-24" [attr.stroke]="col.accent2" stroke-width="2" stroke-dasharray="4 6" />
+      </g>
+    }
+
+    <!-- ── Applied AI ──────────────────────────────────────────────── -->
+    @case ('neural') {
+      @let net = neural();
+      <g>
+        @for (link of net.links; track $index) {
+          <line
+            [attr.x1]="link.x1"
+            [attr.y1]="link.y1"
+            [attr.x2]="link.x2"
+            [attr.y2]="link.y2"
+            [attr.stroke]="col.accent"
+            stroke-opacity="0.22"
+            stroke-width="1"
+          />
+        }
+      </g>
+      <g>
+        @for (node of net.inputs; track $index) {
+          <circle [attr.cx]="node.x" [attr.cy]="node.y" r="11" [attr.fill]="col.bg2" [attr.stroke]="col.accent2" stroke-width="2" />
+          <circle [attr.cx]="node.x" [attr.cy]="node.y" r="4" [attr.fill]="col.accent2" />
+        }
+        @for (node of net.hidden; track $index) {
+          <circle [attr.cx]="node.x" [attr.cy]="node.y" r="13" [attr.fill]="col.bg2" [attr.stroke]="col.accent" stroke-width="2" />
+          <circle
+            [attr.cx]="node.x"
+            [attr.cy]="node.y"
+            r="5"
+            [attr.fill]="col.accent"
+            class="nx-pulse-dot"
+            [style.--nx-delay]="$index * 320 + 'ms'"
+          />
+        }
+        @for (node of net.outputs; track $index) {
+          <circle
+            [attr.cx]="node.x"
+            [attr.cy]="node.y"
+            r="15"
+            [attr.fill]="'url(#' + gid.accent + ')'"
+          />
+        }
+      </g>
+      <g>
+        <rect x="52" y="42" width="120" height="30" rx="15" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <circle cx="72" cy="57" r="5" [attr.fill]="'#5ad18b'" />
+        <rect x="86" y="54" width="70" height="6" rx="3" [attr.fill]="col.muted" opacity="0.55" />
+        <rect x="336" y="286" width="112" height="30" rx="15" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
+        <rect x="352" y="298" width="56" height="6" rx="3" [attr.fill]="col.accent2" />
+        <rect x="352" y="306" width="34" height="4" rx="2" [attr.fill]="col.muted" opacity="0.35" />
+      </g>
+    }
+
+    <!-- ── Technology network / consultancy ────────────────────────── -->
+    @case ('network') {
+      @let net = network();
+      <g>
+        <circle
+          class="nx-spin-slower"
+          [attr.cx]="net.hub.x"
+          [attr.cy]="net.hub.y"
+          r="118"
+          fill="none"
+          [attr.stroke]="col.accent"
+          stroke-opacity="0.4"
+          stroke-width="1.5"
+          stroke-dasharray="4 10"
+        />
+        <circle
+          class="nx-spin-slow"
+          [attr.cx]="net.hub.x"
+          [attr.cy]="net.hub.y"
+          r="152"
+          fill="none"
+          [attr.stroke]="col.accent2"
+          stroke-opacity="0.22"
+          stroke-width="1.5"
+          stroke-dasharray="2 14"
+        />
+      </g>
+      <g>
+        @for (link of net.links; track $index) {
+          <line
+            [attr.x1]="link.x1"
+            [attr.y1]="link.y1"
+            [attr.x2]="link.x2"
+            [attr.y2]="link.y2"
+            [attr.stroke]="col.accent"
+            stroke-opacity="0.35"
+            stroke-width="1.5"
+          />
+        }
+      </g>
+      <g>
+        <circle [attr.cx]="net.hub.x" [attr.cy]="net.hub.y" r="34" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <circle
+          [attr.cx]="net.hub.x"
+          [attr.cy]="net.hub.y"
+          r="46"
+          fill="none"
+          [attr.stroke]="col.accent"
+          stroke-opacity="0.45"
+          stroke-width="1.5"
+          class="nx-pulse-dot"
+          style="--nx-delay: 300ms"
+        />
+        @for (node of net.satellites; track $index) {
+          <circle [attr.cx]="node.x" [attr.cy]="node.y" r="17" [attr.fill]="col.bg2" [attr.stroke]="col.accent2" stroke-width="2" />
+          <circle
+            [attr.cx]="node.x"
+            [attr.cy]="node.y"
+            r="6"
+            [attr.fill]="col.accent2"
+            class="nx-pulse-dot"
+            [style.--nx-delay]="$index * 400 + 'ms'"
+          />
+        }
+      </g>
+    }
+  }
+</svg>

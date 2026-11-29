@@ -1,0 +1,105 @@
+<section class="relative overflow-hidden bg-ink-950">
+  <div class="absolute inset-0 nx-grid-bg opacity-70" aria-hidden="true"></div>
+  <div class="nx-glow nx-glow--brand -top-44 left-[6%] h-[32rem] w-[32rem]" aria-hidden="true"></div>
+  <div class="nx-glow nx-glow--iris -bottom-56 right-[-8%] h-[28rem] w-[28rem]" aria-hidden="true"></div>
+
+  <div class="nx-container relative pb-16 pt-32 sm:pt-40 lg:pb-24 lg:pt-44">
+    <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-6">
+        <p class="nx-chip nx-rise inline-flex items-center gap-2.5 border border-white/15 bg-white/5 text-mist-300">
+          <span class="nx-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          Booking engagements for Q2 2026
+        </p>
+
+        <h1 class="nx-h1 mt-7 text-white nx-rise" style="--nx-delay: 90ms">
+          Digital products,
+          <br class="hidden sm:block" />
+          engineered for <span class="nx-text-gradient">what comes next.</span>
+        </h1>
+
+        <p class="nx-lede mt-6 max-w-xl text-mist-400 nx-rise" style="--nx-delay: 180ms">
+          Nexora is a product engineering studio. We help startups and enterprise teams design,
+          build and scale web, mobile, cloud and AI systems that hold up under real demand.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center nx-rise" style="--nx-delay: 270ms">
+          <a nxButton="primary" routerLink="/services" class="w-full sm:w-auto">
+            Explore our services
+            <nx-icon name="arrowRight" [size]="17" />
+          </a>
+          <a nxButton="ghost-dark" routerLink="/projects" class="w-full sm:w-auto">View our work</a>
+        </div>
+
+        <div class="mt-14 border-t border-white/10 pt-7 nx-rise" style="--nx-delay: 380ms">
+          <p class="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-mist-600">
+            Selected clients
+          </p>
+          <ul class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3">
+            @for (logo of clients; track logo) {
+              <li
+                class="font-display text-[0.95rem] font-medium tracking-tight text-mist-400 transition-colors duration-300 hover:text-white"
+              >
+                {{ logo }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 nx-fade" style="--nx-delay: 300ms">
+        <div class="relative mx-auto max-w-xl lg:max-w-none">
+          <div class="pointer-events-none absolute -inset-12 hidden lg:block" aria-hidden="true">
+            <svg viewBox="0 0 480 480" fill="none" class="h-full w-full text-brand-400/40">
+              <circle
+                class="nx-spin-slow"
+                cx="240"
+                cy="240"
+                r="212"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 12"
+              />
+              <circle
+                class="nx-spin-slower"
+                cx="240"
+                cy="240"
+                r="164"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="2 10"
+                stroke-opacity="0.7"
+              />
+              <circle cx="452" cy="240" r="5" fill="currentColor" class="nx-pulse-dot" />
+            </svg>
+          </div>
+
+          <div
+            class="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-2.5 shadow-[0_50px_120px_-60px_rgba(47,107,255,0.8)] backdrop-blur-sm"
+          >
+            <div class="overflow-hidden rounded-[1.15rem] border border-white/10">
+              <nx-tech-visual variant="dashboard" tone="dark" />
+            </div>
+          </div>
+
+          <div
+            class="nx-float absolute -right-2 top-6 rounded-xl border border-white/10 bg-ink-900/95 px-4 py-3 shadow-2xl backdrop-blur sm:-right-5"
+          >
+            <p class="text-[0.62rem] font-medium uppercase tracking-[0.14em] text-mist-500">p95 latency</p>
+            <p class="mt-1 text-sm font-semibold text-white">142 ms</p>
+          </div>
+
+          <div
+            class="nx-float absolute -left-2 bottom-8 rounded-xl border border-white/10 bg-ink-900/95 px-4 py-3 shadow-2xl backdrop-blur sm:-left-5"
+            style="--nx-delay: 1.4s"
+          >
+            <p class="flex items-center gap-2 text-sm font-semibold text-white">
+              <span class="inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              Deployment passed
+            </p>
+            <p class="mt-1 text-xs text-mist-500">214 tests · 0 failed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

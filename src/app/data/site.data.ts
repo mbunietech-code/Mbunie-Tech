@@ -30,7 +30,7 @@ export const BRAND = {
   legalName: 'APKnation Technologies Inc.',
   tagline: 'Product engineering for ambitious teams',
   description:
-    'A Tanzanian product engineering studio that designs, builds and manages web, mobile, cloud and AI systems.',
+    'A Tanzanian product engineering studio that designs, builds and manages web, mobile, cloud and data systems.',
   foundedYear: 2014,
 } as const;
 
@@ -157,7 +157,7 @@ export const CORE_VALUES: Value[] = [
   {
     title: 'Curiosity with intent',
     description:
-      'Time is reserved each sprint for evaluating tools, patterns and AI workflows that make delivery faster.',
+      'Time is reserved each sprint for evaluating tools, patterns and workflows that make delivery faster.',
     icon: LucideSparkles,
   },
 ];
@@ -211,9 +211,9 @@ export const STORY_MILESTONES: Milestone[] = [
   },
   {
     year: '2023',
-    title: 'Applied AI lab',
+    title: 'Data & analytics practice',
     description:
-      'A focused team began shipping retrieval, forecasting and document automation products for regulated clients.',
+      'A focused team began shipping reporting, document automation and analytics products for regulated clients.',
   },
   {
     year: '2026',
@@ -249,9 +249,9 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'APKnation | Product Engineering, Cloud & AI Studio, Tanzania',
+  home: 'APKnation | Product Engineering, Cloud & Data Studio, Tanzania',
   about: 'About APKnation | Story, values and team',
-  services: 'Services | Web, Mobile, Cloud, AI & Consultancy | APKnation',
+  services: 'Services | Web, Mobile, Cloud, Data & Consultancy | APKnation',
   projects: 'Projects | Selected work | APKnation',
   contact: 'Contact APKnation | Start a project',
 };

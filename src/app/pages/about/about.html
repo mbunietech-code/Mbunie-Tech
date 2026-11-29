@@ -188,7 +188,7 @@
       />
     </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       @for (member of team; track member.name; let index = $index) {
         <div nxReveal nxRevealDelay="{{ index * 70 }}">
           <nx-team-card [member]="member" />

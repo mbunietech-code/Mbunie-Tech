@@ -1,6 +1,6 @@
 import type { VisualVariant } from './site.model';
 
-export type ProjectCategory = 'Web' | 'Mobile' | 'Cloud' | 'AI' | 'Design';
+export type ProjectCategory = 'Web' | 'Mobile' | 'Cloud' | 'Design';
 
 export interface ProjectOutcome {
   value: string;

@@ -57,7 +57,6 @@ export type VisualVariant =
   | 'mobile'
   | 'design'
   | 'cloud'
-  | 'neural'
   | 'network';
 
 export interface FooterColumn {

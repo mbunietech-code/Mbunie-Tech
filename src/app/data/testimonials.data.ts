@@ -30,7 +30,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      'Their AI team refused to ship anything without an evaluation set. It slowed the first sprint and saved us the next six months of arguing about whether it actually worked.',
+      'Their data team refused to ship anything without a test suite. It slowed the first sprint and saved us the next six months of arguing about whether the numbers were right.',
     author: 'Marcus Lindqvist',
     role: 'Head of Risk',
     company: 'Fintrail',

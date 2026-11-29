@@ -5,7 +5,6 @@ export const PROJECT_CATEGORIES: (ProjectCategory | 'All')[] = [
   'Web',
   'Mobile',
   'Cloud',
-  'AI',
   'Design',
 ];
 
@@ -58,22 +57,22 @@ export const PROJECTS: Project[] = [
     slug: 'fintrail-fraud-detection',
     title: 'Fintrail Fraud Radar',
     client: 'Fintrail',
-    category: 'AI',
+    category: 'Web',
     year: 2024,
-    summary: 'A fraud detection service that reviews transactions in real time.',
+    summary: 'A fraud scoring service that reviews transactions in real time.',
     challenge:
       'Manual screening rules produced a 91% false positive rate. Analysts burned hours each day clearing legitimate payments while genuine fraud slipped through in new patterns.',
     solution:
-      'We shipped a gradient boosted model behind an evaluation harness, with a human review queue for borderline cases and full feature attribution for auditors. Models retrain weekly against confirmed outcomes.',
+      'We shipped a scoring service with a review queue for borderline cases and full decision attribution for auditors. Thresholds are tuned weekly against confirmed outcomes.',
     outcomes: [
       { value: '-71%', label: 'False positives' },
       { value: '40ms', label: 'p95 scoring latency' },
       { value: '3.4×', label: 'Analyst throughput' },
     ],
-    technologies: ['Python', 'PyTorch', 'FastAPI', 'MLflow', 'pgvector', 'AWS'],
-    services: ['Artificial Intelligence', 'Cloud Solutions'],
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'AWS', 'Angular'],
+    services: ['Data & Analytics', 'Cloud Solutions'],
     featured: true,
-    visual: 'neural',
+    visual: 'dashboard',
     accent: 'brand',
   },
   {
@@ -190,9 +189,9 @@ export const PROJECTS: Project[] = [
     slug: 'atlas-demand-forecasting',
     title: 'Atlas Demand Forecasting',
     client: 'Northwind',
-    category: 'AI',
+    category: 'Cloud',
     year: 2022,
-    summary: 'Demand forecasting that cut stock shortages across 300 stores.',
+    summary: 'Demand planning that cut stock shortages across 300 stores.',
     challenge:
       'Buyers relied on spreadsheets and intuition. Stock shortages cost revenue in peak weeks while slow movers tied up working capital the rest of the year.',
     solution:
@@ -202,8 +201,8 @@ export const PROJECTS: Project[] = [
       { value: '19%', label: 'Lower excess inventory' },
       { value: '300', label: 'Stores covered' },
     ],
-    technologies: ['Python', 'PyTorch', 'Airflow', 'FastAPI', 'PostgreSQL', 'Azure'],
-    services: ['Artificial Intelligence', 'IT Consultancy & Managed Support'],
+    technologies: ['Python', 'Airflow', 'FastAPI', 'PostgreSQL', 'Azure', 'Angular'],
+    services: ['Data & Analytics', 'IT Consultancy & Managed Support'],
     featured: false,
     visual: 'network',
     accent: 'iris',

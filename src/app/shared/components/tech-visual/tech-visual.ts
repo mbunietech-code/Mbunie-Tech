@@ -91,18 +91,6 @@ export class NxTechVisual {
     return { accent: `nx-a-${key}`, fade: `nx-f-${key}`, grid: `nx-g-${key}` };
   });
 
-  /** Neural-network node layers. */
-  protected readonly neural = computed(() => {
-    const inputs: Point[] = [90, 150, 210, 270].map((y) => ({ x: 88, y }));
-    const hidden: Point[] = [70, 130, 190, 250, 310].map((y) => ({ x: 236, y }));
-    const outputs: Point[] = [150, 240].map((y) => ({ x: 386, y }));
-    const links: Link[] = [
-      ...inputs.flatMap((a) => hidden.map((b) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y }))),
-      ...hidden.flatMap((a) => outputs.map((b) => ({ x1: a.x, y1: a.y, x2: b.x, y2: b.y }))),
-    ];
-    return { inputs, hidden, outputs, links };
-  });
-
   /** Consultancy network: hub, satellites and a rotating orbit. */
   protected readonly network = computed(() => {
     const hub: Point = { x: 240, y: 170 };

@@ -1,4 +1,4 @@
-import { LucideBrainCircuit, LucideCloud, LucideCodeXml, LucideCompass, LucidePalette, LucideSmartphone } from '@lucide/angular';
+import { LucideCloud, LucideCodeXml, LucideCompass, LucideDatabase, LucidePalette, LucideSmartphone } from '@lucide/angular';
 import type { Service } from '../models/service.model';
 
 export const SERVICES: Service[] = [
@@ -75,22 +75,22 @@ export const SERVICES: Service[] = [
     deliverables: ['Reference architecture', 'IaC modules', 'Observability stack', 'Runbook & handover'],
   },
   {
-    slug: 'artificial-intelligence',
-    title: 'Artificial Intelligence',
+    slug: 'data-analytics',
+    title: 'Data & Analytics',
     summary:
-      'Applied AI that removes real work, retrieval, forecasting and document automation.',
+      'Reliable data pipelines and dashboards that answer real business questions.',
     description:
-      'We build AI features with a measurable job to do: qualify leads, extract documents, forecast demand, answer support questions. Evaluation sets and human reviewed review come as standard, so quality is a number rather than an opinion.',
-    icon: LucideBrainCircuit,
-    visual: 'neural',
+      'We build the data foundations your team relies on: ingestion pipelines, a documented data model and dashboards people actually open. Every number has an owner, a source and a test behind it.',
+    icon: LucideDatabase,
+    visual: 'dashboard',
     benefits: [
-      'Evaluation harness with a baseline before any model change',
-      'Retrieval pipelines with citation and permission controls',
-      'Human review for important decisions',
-      'Cost and latency monitored per request',
+      'One documented source of truth for every reported number',
+      'Automated ingestion with validation and alerting',
+      'Dashboards designed around real decisions, not vanity charts',
+      'Query performance and cost monitored over time',
     ],
-    technologies: ['Python', 'PyTorch', 'LangChain', 'pgvector', 'OpenAI API', 'MLflow', 'FastAPI'],
-    deliverables: ['Prototype & eval set', 'Inference API', 'Monitoring dashboard', 'Model card documentation'],
+    technologies: ['SQL', 'Python', 'PostgreSQL', 'ClickHouse', 'Airflow', 'Power BI'],
+    deliverables: ['Data model', 'Ingestion pipelines', 'Dashboard suite', 'Documentation'],
   },
   {
     slug: 'it-consultancy',

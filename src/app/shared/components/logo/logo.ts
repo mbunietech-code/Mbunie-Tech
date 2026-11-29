@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { BRAND } from '../../../data/site.data';
 
-/** Nexora brand mark + wordmark. */
+/** APKnation brand mark + wordmark. */
 @Component({
   selector: 'nx-logo',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,14 +16,14 @@ import { BRAND } from '../../../data/site.data';
         </defs>
         <rect x="0.5" y="0.5" width="31" height="31" rx="9.5" fill="url(#nx-logo-gradient)" />
         <path
-          d="M10 22.5v-13l12 13v-13"
+          d="M9.5 23 16 9 22.5 23"
           stroke="#fff"
           stroke-width="2.6"
           stroke-linecap="round"
           stroke-linejoin="round"
           fill="none"
         />
-        <circle cx="22" cy="9.5" r="2" fill="#fff" />
+        <path d="M12.2 17.4h7.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
       </svg>
       @if (showWordmark()) {
         <span

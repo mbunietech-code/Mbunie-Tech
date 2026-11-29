@@ -19,7 +19,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
             <nx-section-heading
               title="Engineering partners, not vendors"
               tone="light"
-              description="Nexora has been shipping production software since 2014 — from first prototype to the systems that run a business."
+              description="APKnation has been shipping production software since 2014 — from first prototype to the systems that run a business."
             />
 
             <p class="mt-6 text-[0.97rem] leading-relaxed text-mist-600">
@@ -45,7 +45,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
             </ul>
 
             <a nxLink routerLink="/about" class="mt-9 inline-flex text-sm">
-              More about Nexora
+              More about APKnation
               <nx-icon name="arrowRight" [size]="15" />
             </a>
           </div>

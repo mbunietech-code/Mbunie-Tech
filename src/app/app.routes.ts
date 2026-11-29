@@ -33,7 +33,7 @@ export const routes: Routes = [
       },
       {
         path: 'projects/:slug',
-        title: 'Project case study | Nexora',
+        title: 'Project case study | APKnation',
         loadComponent: () =>
           import('./pages/projects/project-detail/project-detail').then((m) => m.ProjectDetailPage),
       },
@@ -44,7 +44,7 @@ export const routes: Routes = [
       },
       {
         path: '**',
-        title: 'Page not found | Nexora',
+        title: 'Page not found | APKnation',
         loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage),
       },
     ],

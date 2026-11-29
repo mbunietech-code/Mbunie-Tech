@@ -1,82 +1,30 @@
-<!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
-<nx-page-hero
-  title="Tell us what you are building"
-  description="One form, one business day. We reply with a point of view, a rough shape of the work and an honest answer about fit."
-/>
+<!-- ══ Compact header ═════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden border-b border-white/10 bg-ink-950">
+  <div class="absolute inset-0 nx-grid-bg opacity-50" aria-hidden="true"></div>
+  <div class="nx-glow nx-glow--brand -top-40 right-[-10%] h-[22rem] w-[22rem]" aria-hidden="true"></div>
 
-<!-- ══ Info + form ════════════════════════════════════════════════════ -->
-<section class="bg-mist-50 py-16 sm:py-24">
-  <div class="nx-container grid gap-12 lg:grid-cols-12 lg:gap-14">
-    <!-- Contact details -->
-    <div class="lg:col-span-4" nxReveal>
-      <h2 class="nx-h4 text-ink-950">Direct lines</h2>
-      <p class="mt-3 text-sm leading-relaxed text-mist-600">
-        Prefer email or a phone call? Everything below reaches a human, not a ticket queue.
-      </p>
+  <div class="nx-container relative pb-10 pt-28 sm:pb-12 sm:pt-32">
+    <h1 class="nx-h2 max-w-2xl text-white">Tell us what you are building</h1>
+    <p class="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-mist-400">
+      One form, one business day. We reply with a point of view and an honest answer about fit.
+    </p>
+  </div>
+</section>
 
-      <ul class="mt-7 space-y-4">
-        @for (channel of channels; track channel.label) {
-          <li class="nx-card p-5">
-            <div class="flex gap-4">
-              <span
-                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100"
-              >
-                <nx-icon [name]="channel.icon" [size]="18" />
-              </span>
-              <div class="min-w-0">
-                @if (channel.href) {
-                  <a
-                    [href]="channel.href"
-                    class="mt-1 block break-words text-sm font-semibold text-ink-950 transition-colors hover:text-brand-600"
-                  >
-                    {{ channel.value }}
-                  </a>
-                } @else {
-                  <p class="mt-1 text-sm font-semibold leading-snug text-ink-950">
-                    {{ channel.value }}
-                  </p>
-                }
-              </div>
-            </div>
-          </li>
-        }
-      </ul>
-
-      <ul class="mt-5 flex gap-2.5">
-          @for (social of socials; track social.brand) {
-            <li>
-              <a
-                [href]="social.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-full border border-mist-200 bg-white text-mist-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:text-brand-600"
-                [attr.aria-label]="social.label"
-              >
-                <nx-social-icon [name]="social.brand" class="h-4 w-4" />
-              </a>
-            </li>
-          }
-        </ul>
-    </div>
-
-    <!-- Form -->
-    <div class="lg:col-span-8" nxReveal="right" nxRevealDelay="120">
-      <div class="nx-card rounded-[1.5rem] p-6 sm:p-9">
+<!-- ══ Contact content ════════════════════════════════════════════════ -->
+<section class="bg-mist-50 py-10 sm:py-14">
+  <div class="nx-container grid gap-8 lg:grid-cols-12 lg:gap-12">
+    <!-- Form first on mobile, left rail on desktop -->
+    <div class="lg:col-span-8">
+      <div class="nx-card rounded-2xl p-6 sm:p-8" nxReveal>
         @if (!success()) {
-          <div class="flex items-start justify-between gap-6">
-            <div>
-              <h2 class="nx-h3 text-ink-950">Send a message</h2>
-              <p class="mt-2 text-sm text-mist-600">
-                Fields marked with * are required. We usually reply within one business day.
-              </p>
-            </div>
-            <span class="hidden shrink-0 text-brand-500 sm:block" aria-hidden="true">
-              <nx-icon name="send" [size]="26" />
-            </span>
-          </div>
+          <h2 class="nx-h4 text-ink-950">Send a message</h2>
+          <p class="mt-1.5 text-sm text-mist-600">
+            Required fields are marked *. We usually reply within one business day.
+          </p>
 
-          <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="mt-8 space-y-5">
-            <div class="grid gap-5 sm:grid-cols-2">
+          <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="mt-6 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
               <!-- Name -->
               <div>
                 <label class="nx-label" for="contact-name">Full name *</label>
@@ -109,7 +57,7 @@
                   class="nx-field"
                   formControlName="email"
                   autocomplete="email"
-                  placeholder="jordan@company.com"
+                  placeholder="jordan@example.com"
                   [attr.aria-invalid]="invalid(f.email)"
                   [attr.aria-describedby]="invalid(f.email) ? 'contact-email-error' : null"
                 />
@@ -120,94 +68,69 @@
                   </p>
                 }
               </div>
+            </div>
 
-              <!-- Company -->
-              <div>
-                <label class="nx-label" for="contact-company">Company</label>
-                <input
-                  id="contact-company"
-                  name="company"
-                  type="text"
-                  class="nx-field"
-                  formControlName="company"
-                  autocomplete="organization"
-                  placeholder="Acme Inc. (optional)"
-                  [attr.aria-invalid]="invalid(f.company)"
-                />
-              </div>
-
-              <!-- Service -->
-              <div>
-                <label class="nx-label" for="contact-service">What do you need? *</label>
-                <select
-                  id="contact-service"
-                  name="service"
-                  class="nx-field"
-                  formControlName="service"
-                  [attr.aria-invalid]="invalid(f.service)"
-                  [attr.aria-describedby]="invalid(f.service) ? 'contact-service-error' : null"
-                >
-                  <option value="" disabled>Choose a service</option>
-                  @for (service of services; track service) {
-                    <option [value]="service">{{ service }}</option>
-                  }
-                  <option value="Not sure yet">Not sure yet</option>
-                </select>
-                @if (error(f.service, messages['service']); as message) {
-                  <p class="nx-field-error" id="contact-service-error">
-                    <nx-icon name="info" [size]="13" />
-                    {{ message }}
-                  </p>
+            <!-- Service -->
+            <div>
+              <label class="nx-label" for="contact-service">What do you need? *</label>
+              <select
+                id="contact-service"
+                name="service"
+                class="nx-field"
+                formControlName="service"
+                [attr.aria-invalid]="invalid(f.service)"
+                [attr.aria-describedby]="invalid(f.service) ? 'contact-service-error' : null"
+              >
+                <option value="" disabled>Choose a service</option>
+                @for (service of services; track service) {
+                  <option [value]="service">{{ service }}</option>
                 }
-              </div>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+              @if (error(f.service, messages['service']); as message) {
+                <p class="nx-field-error" id="contact-service-error">
+                  <nx-icon name="info" [size]="13" />
+                  {{ message }}
+                </p>
+              }
+            </div>
 
-              <!-- Budget -->
-              <div class="sm:col-span-2">
-                <label class="nx-label" for="contact-budget">Indicative budget</label>
-                <select id="contact-budget" name="budget" class="nx-field" formControlName="budget">
-                  <option value="">Prefer not to say</option>
-                  @for (budget of budgets; track budget) {
-                    <option [value]="budget">{{ budget }}</option>
-                  }
-                </select>
-              </div>
-
-              <!-- Message -->
-              <div class="sm:col-span-2">
-                <label class="nx-label" for="contact-message">Project details *</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  class="nx-field"
-                  formControlName="message"
-                  placeholder="What are you building, what is the constraint, and when does it need to be live?"
-                  [attr.aria-invalid]="invalid(f.message)"
-                  [attr.aria-describedby]="invalid(f.message) ? 'contact-message-error' : null"
-                ></textarea>
-                @if (error(f.message, messages['message']); as message) {
-                  <p class="nx-field-error" id="contact-message-error">
-                    <nx-icon name="info" [size]="13" />
-                    {{ message }}
-                  </p>
-                }
-              </div>
+            <!-- Message -->
+            <div>
+              <label class="nx-label" for="contact-message">Project details *</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                class="nx-field min-h-[7.5rem]"
+                formControlName="message"
+                placeholder="What are you building, what is the constraint, and when does it need to be live?"
+                [attr.aria-invalid]="invalid(f.message)"
+                [attr.aria-describedby]="invalid(f.message) ? 'contact-message-error' : null"
+              ></textarea>
+              @if (error(f.message, messages['message']); as message) {
+                <p class="nx-field-error" id="contact-message-error">
+                  <nx-icon name="info" [size]="13" />
+                  {{ message }}
+                </p>
+              }
             </div>
 
             <!-- Consent -->
             <div>
-              <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-mist-600" for="contact-consent">
+              <label
+                class="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-mist-600"
+                for="contact-consent"
+              >
                 <input
                   id="contact-consent"
                   name="consent"
                   type="checkbox"
-                  class="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 text-brand-600 accent-brand-500"
+                  class="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-brand-500"
                   formControlName="consent"
                   [attr.aria-invalid]="invalid(f.consent)"
                   [attr.aria-describedby]="invalid(f.consent) ? 'contact-consent-error' : null"
                 />
-                <span>
-                  I agree that Nexora may store these details and contact me about this enquiry. *
-                </span>
+                <span>I agree that APKnation may contact me about this enquiry. *</span>
               </label>
               @if (error(f.consent, messages['consent']); as message) {
                 <p class="nx-field-error" id="contact-consent-error">
@@ -217,7 +140,7 @@
               }
             </div>
 
-            <div class="flex flex-col gap-4 border-t border-mist-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-col gap-3 border-t border-mist-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <button type="submit" nxButton="primary" [disabled]="submitting()">
                 @if (submitting()) {
                   <nx-icon name="loader" [size]="17" class="animate-spin" />
@@ -227,52 +150,72 @@
                   <nx-icon name="send" [size]="16" />
                 }
               </button>
-              <p class="text-xs leading-relaxed text-mist-500">
-                No newsletters, no third parties — just a reply to your enquiry.
-              </p>
+              <p class="text-xs text-mist-500">No newsletters, no third parties — just a reply.</p>
             </div>
           </form>
         } @else {
           <!-- Simulated success -->
-          <div class="py-6 text-center">
+          <div class="py-4 text-center">
             <span
-              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-iris-500 text-white shadow-[0_24px_50px_-24px_rgba(47,107,255,0.9)]"
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-iris-500 text-white"
             >
-              <nx-icon name="check" [size]="30" />
+              <nx-icon name="check" [size]="28" />
             </span>
-            <h2 class="nx-h3 mt-6 text-ink-950">Thanks — your message is on its way</h2>
-            <p class="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-mist-600">
-              We have everything we need. A member of the team will reply to you within one
-              business day — usually much sooner.
+            <h2 class="nx-h4 mt-5 text-ink-950">Thanks — your message is in</h2>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-mist-600">
+              A member of the team will reply within one business day.
             </p>
-
-            <div class="mx-auto mt-7 max-w-sm rounded-xl border border-mist-200 bg-mist-50 p-5 text-left">
-              <dl class="space-y-2.5 text-sm">
-                <div class="flex justify-between gap-4">
-                  <dt class="text-mist-500">Service</dt>
-                  <dd class="text-right font-medium text-ink-950">Follow-up call booked by email</dd>
-                </div>
-                <div class="flex justify-between gap-4">
-                  <dt class="text-mist-500">Typical reply</dt>
-                  <dd class="text-right font-medium text-ink-950">Within 1 business day</dd>
-                </div>
-              </dl>
-            </div>
-
-            <button type="button" nxButton="ghost-light" class="mt-7" (click)="reset()">
+            <button type="button" nxButton="ghost-light" nxButtonSize="sm" class="mt-5" (click)="reset()">
               Send another message
             </button>
           </div>
         }
       </div>
     </div>
+
+    <!-- Compact contact details -->
+    <div class="nx-order-first-lg lg:col-span-4">
+      <div class="rounded-2xl border border-mist-200 bg-white p-5 sm:p-6">
+        <ul class="divide-y divide-mist-200">
+          @for (channel of channels; track channel.value) {
+            <li class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+              <span
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"
+              >
+                <nx-icon [name]="channel.icon" [size]="18" />
+              </span>
+              <div class="min-w-0">
+                @if (channel.href) {
+                  <a
+                    [href]="channel.href"
+                    class="block truncate text-sm font-medium text-ink-950 transition-colors hover:text-brand-600"
+                  >
+                    {{ channel.value }}
+                  </a>
+                } @else {
+                  <p class="truncate text-sm text-ink-950">{{ channel.value }}</p>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <ul class="mt-3 flex gap-2 border-t border-mist-200 pt-4">
+          @for (social of socials; track social.brand) {
+            <li>
+              <a
+                [href]="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-mist-200 text-mist-500 transition-colors hover:border-brand-400 hover:text-brand-600"
+                [attr.aria-label]="social.label"
+              >
+                <nx-social-icon [name]="social.brand" class="h-4 w-4" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
-
-<nx-cta-band
-  title="Book a call instead"
-  description="Send us a time that suits you and we will send a calendar invite with a short agenda — no pitch deck, no pressure."
-  primaryLabel="Email the team"
-  [primaryHref]="'mailto:hello@nexora.studio?subject=Intro%20call'"
-  secondaryLabel="View our work"
-/>

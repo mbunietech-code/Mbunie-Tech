@@ -26,8 +26,8 @@ import type {
 } from '../models/site.model';
 
 export const BRAND = {
-  name: 'Nexora',
-  legalName: 'Nexora Technologies Inc.',
+  name: 'APKnation',
+  legalName: 'APKnation Technologies Inc.',
   tagline: 'Product engineering for ambitious teams',
   description:
     'A product engineering studio that designs, builds and scales web, mobile, cloud and AI systems.',
@@ -50,7 +50,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const CONTACT_INFO: ContactInfo = {
-  email: 'hello@nexora.studio',
+  email: 'hello@apknation.studio',
   phone: '+1 (415) 555-0134',
   location: 'Pier 34, Embarcadero — San Francisco, CA',
   hours: 'Monday to Friday · 09:00 – 18:00 PT',
@@ -195,7 +195,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2014',
     title: 'Three engineers, one promise',
     description:
-      'Nexora started in a shared San Francisco office with a simple rule: only ship work we would put our own name on.',
+      'APKnation started in a shared San Francisco office with a simple rule: only ship work we would put our own name on.',
   },
   {
     year: '2017',
@@ -242,16 +242,16 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Case studies', path: '/projects' },
       { label: 'Our process', path: '/#process' },
-      { label: 'Why Nexora', path: '/about' },
+      { label: 'Why APKnation', path: '/about' },
       { label: 'Open roles', path: '/contact' },
     ],
   },
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'Nexora — Product Engineering, Cloud & AI Studio',
-  about: 'About Nexora — Our story, values and team',
-  services: 'Services — Web, Mobile, Cloud, AI & Consultancy | Nexora',
-  projects: 'Projects — Selected work | Nexora',
-  contact: 'Contact Nexora — Start a project',
+  home: 'APKnation — Product Engineering, Cloud & AI Studio',
+  about: 'About APKnation — Our story, values and team',
+  services: 'Services — Web, Mobile, Cloud, AI & Consultancy | APKnation',
+  projects: 'Projects — Selected work | APKnation',
+  contact: 'Contact APKnation — Start a project',
 };

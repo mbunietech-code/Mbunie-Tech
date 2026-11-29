@@ -42,7 +42,7 @@ export class ProjectDetailPage {
   constructor() {
     effect(() => {
       const project = this.project();
-      this.title.setTitle(project ? `${project.title} — Nexora case study` : 'Project not found | Nexora');
+      this.title.setTitle(project ? `${project.title} — APKnation case study` : 'Project not found | APKnation');
     });
   }
 }

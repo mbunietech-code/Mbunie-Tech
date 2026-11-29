@@ -1,14 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ButtonDirective } from '../../core/directives/button.directive';
 import { RevealDirective } from '../../core/directives/reveal.directive';
 import { ICONS } from '../../core/icons';
 import { CONTACT_INFO, SOCIAL_LINKS } from '../../data/site.data';
 import { SERVICES } from '../../data/services.data';
-import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
-import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-icon';
 
 /**
@@ -17,7 +14,7 @@ import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-i
  */
 @Component({
   selector: 'nx-contact-page',
-  imports: [ReactiveFormsModule, ButtonDirective, RevealDirective, NxIcon, NxPageHero, NxSocialIcon, NxCtaBand],
+  imports: [ReactiveFormsModule, ButtonDirective, RevealDirective, NxIcon, NxSocialIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.html',
 })
@@ -26,27 +23,18 @@ export class ContactPage {
   private readonly destroyRef = inject(DestroyRef);
   private timer: ReturnType<typeof setTimeout> | null = null;
 
-  protected readonly contact = CONTACT_INFO;
   protected readonly socials = SOCIAL_LINKS;
   protected readonly services = SERVICES.map((service) => service.title);
-  protected readonly budgets = [
-    'Under $25k',
-    '$25k – $75k',
-    '$75k – $150k',
-    '$150k – $400k',
-    'Not sure yet',
-  ];
 
   protected readonly channels = [
-    { icon: ICONS.mail, label: 'Email', value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+    { icon: ICONS.mail, value: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
     {
       icon: ICONS.phone,
-      label: 'Phone',
       value: CONTACT_INFO.phone,
       href: `tel:${CONTACT_INFO.phone.replace(/[^\d+]/g, '')}`,
     },
-    { icon: ICONS.mapPin, label: 'Studio', value: CONTACT_INFO.location, href: null },
-    { icon: ICONS.clock, label: 'Hours', value: CONTACT_INFO.hours, href: null },
+    { icon: ICONS.mapPin, value: CONTACT_INFO.location, href: null },
+    { icon: ICONS.clock, value: CONTACT_INFO.hours, href: null },
   ];
 
   /** Error copy per control, keyed by validator name. */
@@ -72,14 +60,10 @@ export class ContactPage {
   protected readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
     email: ['', [Validators.required, Validators.email]],
-    company: ['', Validators.maxLength(80)],
     service: ['', Validators.required],
-    budget: [''],
     message: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(2000)]],
     consent: [false, Validators.requiredTrue],
   });
-
-  protected readonly status = toSignal(this.form.statusChanges, { initialValue: this.form.status });
 
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
@@ -95,10 +79,7 @@ export class ContactPage {
     return this.form.controls;
   }
 
-  /**
-   * First failing validator's message, but only once the field has been
-   * interacted with (or the form was submitted).
-   */
+  /** First failing validator's message, shown only after interaction. */
   protected error(
     control: AbstractControl | null,
     messages: Record<string, string> = {},
@@ -130,17 +111,9 @@ export class ContactPage {
     this.timer = setTimeout(() => {
       this.submitting.set(false);
       this.success.set(true);
-      this.form.reset({
-        name: '',
-        email: '',
-        company: '',
-        service: '',
-        budget: '',
-        message: '',
-        consent: false,
-      });
+      this.form.reset({ name: '', email: '', service: '', message: '', consent: false });
       this.submitted.set(false);
-    }, 950);
+    }, 900);
   }
 
   protected reset(): void {

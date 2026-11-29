@@ -19,13 +19,12 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
             <nx-section-heading
               title="Engineering partners, not vendors"
               tone="light"
-              description="APKnation has been shipping production software since 2014 — from first prototype to the systems that run a business."
+              description="Shipping production software since 2014."
             />
 
-            <p class="mt-6 text-[0.97rem] leading-relaxed text-mist-600">
-              We work as one team with yours: product designers, staff engineers and platform
-              specialists who stay on the engagement from discovery to hand-over. Small senior
-              teams, short feedback loops, and decisions you can trace back to a reason.
+            <p class="mt-5 text-[0.92rem] leading-relaxed text-mist-600">
+              Senior designers and engineers who stay from discovery to hand-over. Small teams, short
+              feedback loops.
             </p>
 
             <ul class="mt-8 space-y-5">

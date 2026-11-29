@@ -15,7 +15,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           <nx-section-heading
             align="center"
             title="A process built for momentum"
-            description="Six stages, visible at every step. You always know what is being built, what it costs and what comes next."
+            description="Six stages, visible at every step."
             tone="light"
           />
         </div>

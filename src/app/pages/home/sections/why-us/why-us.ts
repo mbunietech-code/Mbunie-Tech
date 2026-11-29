@@ -19,7 +19,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
               <nx-section-heading
                 title="Why teams choose APKnation"
                 tone="light"
-                description="Clients stay with us because the work holds up — technically, visually and commercially."
+                description="Clients stay because the work holds up."
               />
               <a nxButton="primary" routerLink="/contact" class="mt-8">
                 Talk to our team

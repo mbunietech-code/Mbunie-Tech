@@ -20,8 +20,7 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
           This page took a different route
         </h1>
         <p class="nx-lede mx-auto mt-5 max-w-lg text-center text-mist-400 nx-rise" style="--nx-delay: 200ms">
-          The link may be outdated or the page may have moved. The homepage and all our work are
-          one click away.
+          That page has moved. These links will get you back on track.
         </p>
 
         <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row nx-rise" style="--nx-delay: 260ms">

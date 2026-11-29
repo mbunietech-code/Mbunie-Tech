@@ -20,7 +20,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" nxReveal>
           <nx-section-heading
             title="Capabilities that cover the whole build"
-            description="Six practices, one accountable team. Pick a single service or let us run the entire product."
+            description="Pick one service or let us run the whole product."
           />
           <a nxLink routerLink="/services" class="shrink-0 text-sm">
             All services

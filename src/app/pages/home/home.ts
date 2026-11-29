@@ -34,7 +34,7 @@ import { WhyUsSection } from './sections/why-us/why-us';
     <nx-home-testimonials />
     <nx-cta-band
       title="Tell us what you are building"
-      description="A 30-minute call is enough for us to tell you whether we are the right team — and what it would take."
+      description="A 30-minute call tells us whether we are a fit."
       primaryLabel="Get in touch"
       secondaryLabel="See our projects"
     />

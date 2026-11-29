@@ -20,7 +20,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" nxReveal>
           <nx-section-heading
             title="Products we have shipped"
-            description="A snapshot of recent engagements — measured outcomes, not mood boards."
+            description="Recent work, with the outcomes attached."
           />
           <a nxLink routerLink="/projects" class="shrink-0 text-sm">
             All projects

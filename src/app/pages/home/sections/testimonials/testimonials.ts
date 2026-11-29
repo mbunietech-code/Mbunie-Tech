@@ -15,7 +15,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           <nx-section-heading
             align="center"
             title="What working with us feels like"
-            description="Four engagements, four teams who kept our number in their contacts."
+            description="The teams we built with, in their words."
             tone="light"
           />
         </div>

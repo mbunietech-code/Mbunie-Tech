@@ -11,13 +11,9 @@
       <stop [attr.stop-color]="col.accent" stop-opacity="0.4" />
       <stop offset="1" [attr.stop-color]="col.accent" stop-opacity="0" />
     </linearGradient>
-    <pattern [attr.id]="gid.grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0v40" [attr.stroke]="col.grid" stroke-width="1" fill="none" />
-    </pattern>
   </defs>
 
   <rect width="480" height="340" rx="18" [attr.fill]="col.bg" />
-  <rect width="480" height="340" rx="18" [attr.fill]="'url(#' + gid.grid + ')'" />
 
   @switch (variant()) {
     <!-- ── Analytics dashboard ─────────────────────────────────────── -->
@@ -55,14 +51,14 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <circle class="nx-pulse-dot" cx="406" cy="172" r="5" [attr.fill]="col.accent2" style="--nx-delay: 400ms" />
+        <circle cx="406" cy="172" r="5" [attr.fill]="col.accent2" style="--nx-delay: 400ms" />
         <rect x="156" y="182" width="52" height="6" rx="3" [attr.fill]="col.muted" opacity="0.45" />
       </g>
     }
 
     <!-- ── Mobile app ──────────────────────────────────────────────── -->
     @case ('mobile') {
-      <g class="nx-float">
+      <g>
         <rect
           x="176"
           y="30"
@@ -117,7 +113,7 @@
           stroke-linecap="round"
         />
         <rect x="300" y="72" width="118" height="34" rx="17" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
-        <circle cx="320" cy="89" r="6" [attr.fill]="col.accent" class="nx-pulse-dot" style="--nx-delay: 900ms" />
+        <circle cx="320" cy="89" r="6" [attr.fill]="col.accent" style="--nx-delay: 900ms" />
         <rect x="334" y="86" width="66" height="6" rx="3" [attr.fill]="col.muted" opacity="0.55" />
       </g>
     }
@@ -150,7 +146,7 @@
         <circle cx="356" cy="266" r="11" [attr.fill]="col.accentDeep" />
         <circle cx="384" cy="266" r="11" [attr.fill]="col.muted" opacity="0.4" />
 
-        <g class="nx-float" style="--nx-delay: 400ms">
+        <g style="--nx-delay: 400ms">
           <path
             d="M330 214l6.5 34 6.5-9.5 11.5 13 5.5-5-11.5-13 13-3z"
             [attr.fill]="col.accent"
@@ -205,7 +201,7 @@
         </g>
         <g>
           <rect x="150" y="286" width="180" height="30" rx="9" [attr.fill]="col.panel" [attr.stroke]="col.stroke" />
-          <circle cx="170" cy="301" r="5" [attr.fill]="col.accent" class="nx-pulse-dot" style="--nx-delay: 700ms" />
+          <circle cx="170" cy="301" r="5" [attr.fill]="col.accent" style="--nx-delay: 700ms" />
           <rect x="186" y="295" width="58" height="6" rx="3" [attr.fill]="col.muted" opacity="0.5" />
           <rect x="186" y="305" width="82" height="4" rx="2" [attr.fill]="col.muted" opacity="0.3" />
           <rect x="300" y="295" width="16" height="12" rx="3" [attr.fill]="col.accent2" opacity="0.8" />
@@ -230,7 +226,7 @@
       @let net = network();
       <g>
         <circle
-          class="nx-spin-slower"
+         
           [attr.cx]="net.hub.x"
           [attr.cy]="net.hub.y"
           r="118"
@@ -241,7 +237,7 @@
           stroke-dasharray="4 10"
         />
         <circle
-          class="nx-spin-slow"
+         
           [attr.cx]="net.hub.x"
           [attr.cy]="net.hub.y"
           r="152"
@@ -275,7 +271,7 @@
           [attr.stroke]="col.accent"
           stroke-opacity="0.45"
           stroke-width="1.5"
-          class="nx-pulse-dot"
+         
           style="--nx-delay: 300ms"
         />
         @for (node of net.satellites; track $index) {
@@ -285,7 +281,7 @@
             [attr.cy]="node.y"
             r="6"
             [attr.fill]="col.accent2"
-            class="nx-pulse-dot"
+           
             [style.--nx-delay]="$index * 400 + 'ms'"
           />
         }

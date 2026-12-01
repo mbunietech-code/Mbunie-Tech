@@ -1,7 +1,7 @@
 <!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
 <nx-page-hero
-  title="Six ways we can build with you"
-  description="Six practices, one accountable team."
+  [title]="t.hero.title"
+  [description]="t.hero.description"
 />
 
 <!-- ══ Jump bar ═══════════════════════════════════════════════════════ -->
@@ -60,10 +60,10 @@
 
             <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a nxButton="primary" routerLink="/contact">
-                Discuss this service
+                {{ t.discussLabel }}
                 <nx-icon name="arrowRight" [size]="17" />
               </a>
-              <a nxLink routerLink="/projects">See related projects</a>
+              <a nxLink routerLink="/projects">{{ t.relatedLabel }}</a>
             </div>
           </div>
 
@@ -89,8 +89,8 @@
 </section>
 
 <nx-cta-band
-  title="Describe the problem, we will map it to a service"
-  description="Bring us the constraint and we will bring the options."
-  primaryLabel="Get in touch"
-  secondaryLabel="View our work"
+  [title]="t.cta.title"
+  [description]="t.cta.description"
+  [primaryLabel]="t.cta.primaryLabel"
+  [secondaryLabel]="t.cta.secondaryLabel"
 />

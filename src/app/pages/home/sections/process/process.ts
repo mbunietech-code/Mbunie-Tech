@@ -3,6 +3,7 @@ import { RevealDirective } from '../../../../core/directives/reveal.directive';
 import { ProcessStep } from '../../../../components/process-step/process-step';
 import { PROCESS_STEPS } from '../../../../data/site.data';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-process',
@@ -14,8 +15,8 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div nxReveal>
           <nx-section-heading
             align="center"
-            title="A process built for momentum"
-            description="Six stages, visible at every step."
+            [title]="t.title"
+            [description]="t.description"
             tone="light"
           />
         </div>
@@ -32,5 +33,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class ProcessSection {
+  protected readonly t = HOME.process;
   protected readonly steps = PROCESS_STEPS;
 }

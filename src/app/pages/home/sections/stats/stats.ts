@@ -9,8 +9,6 @@ import { STATS } from '../../../../data/site.data';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="relative overflow-hidden bg-ink-900 py-10 sm:py-14">
-      <div class="absolute inset-0 nx-grid-bg opacity-30" aria-hidden="true"></div>
-      <div class="nx-glow nx-glow--brand right-[10%] top-[-60%] h-[24rem] w-[24rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative">
         <div

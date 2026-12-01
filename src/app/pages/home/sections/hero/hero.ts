@@ -4,6 +4,7 @@ import { ButtonDirective } from '../../../../core/directives/button.directive';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-visual';
 import { CLIENT_LOGOS } from '../../../../data/site.data';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-hero',
@@ -12,5 +13,6 @@ import { CLIENT_LOGOS } from '../../../../data/site.data';
   templateUrl: './hero.html',
 })
 export class HeroSection {
+  protected readonly t = HOME.hero;
   protected readonly clients = CLIENT_LOGOS;
 }

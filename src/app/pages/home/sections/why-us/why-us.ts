@@ -5,6 +5,7 @@ import { RevealDirective } from '../../../../core/directives/reveal.directive';
 import { WHY_US } from '../../../../data/site.data';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-why-us',
@@ -17,12 +18,12 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
           <div class="lg:col-span-5" nxReveal>
             <div class="lg:sticky lg:top-28">
               <nx-section-heading
-                title="Why teams choose APKnation"
+                [title]="t.title"
                 tone="light"
-                description="Clients stay because the work holds up."
+                [description]="t.description"
               />
               <a nxButton="primary" routerLink="/contact" class="mt-8">
-                Talk to our team
+                {{ t.buttonLabel }}
                 <nx-icon name="arrowRight" [size]="17" />
               </a>
             </div>
@@ -37,7 +38,7 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
               >
                 <div class="flex gap-5">
                   <span
-                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-iris-500 text-white shadow-[0_16px_30px_-18px_rgba(47,107,255,0.9)]"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white"
                   >
                     <nx-icon [name]="item.icon" [size]="20" />
                   </span>
@@ -57,5 +58,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class WhyUsSection {
+  protected readonly t = HOME.why;
   protected readonly values = WHY_US;
 }

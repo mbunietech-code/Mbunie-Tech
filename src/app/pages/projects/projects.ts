@@ -6,6 +6,7 @@ import type { ProjectCategory } from '../../models/project.model';
 import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { NxEmptyState } from '../../shared/components/empty-state/empty-state';
 import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
+import { PROJECTS_PAGE } from '../../data/page-content.data';
 
 type Filter = ProjectCategory | 'All';
 
@@ -16,6 +17,7 @@ type Filter = ProjectCategory | 'All';
   templateUrl: './projects.html',
 })
 export class ProjectsPage {
+  protected readonly t = PROJECTS_PAGE;
   protected readonly categories = PROJECT_CATEGORIES;
   protected readonly active = signal<Filter>('All');
 

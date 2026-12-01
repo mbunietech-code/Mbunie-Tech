@@ -4,4 +4,5 @@ export interface TeamMember {
   bio: string;
   initials: string;
   expertise: string[];
+  photo?: string;
 }

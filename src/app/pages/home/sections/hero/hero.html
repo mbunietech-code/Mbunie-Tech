@@ -1,38 +1,26 @@
 <section class="relative overflow-hidden bg-ink-950">
-  <div class="nx-glow nx-glow--brand -top-44 left-[6%] h-[32rem] w-[32rem]" aria-hidden="true"></div>
-  <div class="nx-glow nx-glow--iris -bottom-56 right-[-8%] h-[28rem] w-[28rem]" aria-hidden="true"></div>
 
   <div class="nx-container relative pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-32">
     <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
         <h1 class="nx-h1 text-white nx-rise" style="--nx-delay: 90ms">
-          We build the technology your
-          <span class="nx-text-gradient">business runs on.</span>
+          {{ t.titleStart }}
+          <span class="text-brand-400">{{ t.titleHighlight }}</span>
         </h1>
 
         <p class="nx-lede mt-6 max-w-xl text-mist-400 nx-rise" style="--nx-delay: 180ms">
-          APKnation designs, builds and manages web, mobile, cloud and data systems for businesses
-          across Tanzania and East Africa.
+          {{ t.subtitle }}
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center nx-rise" style="--nx-delay: 270ms">
-          <a nxButton="primary" routerLink="/services" class="w-full sm:w-auto">
-            Explore our services
+          <a nxButton="primary" [routerLink]="t.primaryLink" class="w-full sm:w-auto">
+            {{ t.primaryLabel }}
             <nx-icon name="arrowRight" [size]="17" />
           </a>
-          <a nxButton="ghost-dark" routerLink="/projects" class="w-full sm:w-auto">View our work</a>
+          <a nxButton="ghost-dark" [routerLink]="t.secondaryLink" class="w-full sm:w-auto">{{ t.secondaryLabel }}</a>
         </div>
 
-        <p class="mt-5 text-sm text-mist-400">
-          <a
-            routerLink="/contact"
-            class="font-semibold text-brand-400 transition-colors hover:text-brand-300"
-            >Let's connect.</a
-          >
-          Building the digital world.
-        </p>
-
-        <div class="mt-10 border-t border-white/10 pt-7 nx-rise" style="--nx-delay: 380ms">
+        <div class="mt-10 border-t border-white/10 pt-7 nx-rise" style="--nx-delay: 380ms" [hidden]="!clients.length">
           <ul class="flex flex-wrap items-center gap-x-8 gap-y-3">
             @for (logo of clients; track logo) {
               <li
@@ -47,33 +35,8 @@
 
       <div class="lg:col-span-5 nx-fade" style="--nx-delay: 300ms">
         <div class="relative mx-auto max-w-xl lg:max-w-none">
-          <div class="pointer-events-none absolute -inset-12 hidden lg:block" aria-hidden="true">
-            <svg viewBox="0 0 480 480" fill="none" class="h-full w-full text-brand-400/40">
-              <circle
-                class="nx-spin-slow"
-                cx="240"
-                cy="240"
-                r="212"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-dasharray="3 12"
-              />
-              <circle
-                class="nx-spin-slower"
-                cx="240"
-                cy="240"
-                r="164"
-                stroke="currentColor"
-                stroke-width="1"
-                stroke-dasharray="2 10"
-                stroke-opacity="0.7"
-              />
-              <circle cx="452" cy="240" r="5" fill="currentColor" class="nx-pulse-dot" />
-            </svg>
-          </div>
-
           <div
-            class="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-2.5 shadow-[0_50px_120px_-60px_rgba(47,107,255,0.8)] backdrop-blur-sm"
+            class="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-2.5"
           >
             <div class="overflow-hidden rounded-[1.15rem] border border-white/10">
               <nx-tech-visual variant="dashboard" tone="dark" />

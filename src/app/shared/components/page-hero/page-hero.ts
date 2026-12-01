@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Shared header for inner pages, dark surface, drifting grid, soft glow.
+ * Shared header for inner pages, dark surface, plain dark surface.
  * Keeps every secondary page visually consistent.
  */
 @Component({
@@ -9,12 +9,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="relative overflow-hidden border-b border-white/10 bg-ink-950">
-      <div class="absolute inset-0 nx-grid-bg opacity-60"></div>
-      <div
-        class="nx-glow nx-glow--brand -top-40 right-[-10%] h-[26rem] w-[26rem]"
-        aria-hidden="true"
-      ></div>
-      <div class="nx-glow nx-glow--iris -bottom-52 left-[-8%] h-[24rem] w-[24rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative pb-10 pt-28 sm:pb-12 sm:pt-32">
         <h1 class="nx-h1 max-w-4xl text-white nx-rise" style="--nx-delay: 80ms">{{ title() }}</h1>

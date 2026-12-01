@@ -6,6 +6,7 @@ import { ServiceCard } from '../../../../components/service-card/service-card';
 import { SERVICES } from '../../../../data/services.data';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-services-overview',
@@ -13,17 +14,15 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
-      <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
-      <div class="nx-glow nx-glow--iris right-[-12%] top-1/4 h-[26rem] w-[26rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" nxReveal>
           <nx-section-heading
-            title="Capabilities that cover the whole build"
-            description="Pick one service or let us run the whole product."
+            [title]="t.title"
+            [description]="t.description"
           />
           <a nxLink routerLink="/services" class="shrink-0 text-sm">
-            All services
+            {{ t.linkLabel }}
             <nx-icon name="arrowRight" [size]="15" />
           </a>
         </div>
@@ -40,5 +39,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class ServicesOverviewSection {
+  protected readonly t = HOME.services;
   protected readonly services = SERVICES;
 }

@@ -16,7 +16,7 @@ import type { ProcessStep as ProcessStepData } from '../../models/site.model';
           <nx-icon [name]="step().icon" [size]="18" />
         </span>
         @if (!last()) {
-          <span class="hidden h-px flex-1 bg-gradient-to-r from-brand-500/50 to-ink-950/10 2xl:block" aria-hidden="true"></span>
+          <span class="hidden h-px flex-1 bg-ink-950/10 2xl:block" aria-hidden="true"></span>
         }
       </div>
 

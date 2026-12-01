@@ -6,6 +6,7 @@ import { ProjectCard } from '../../../../components/project-card/project-card';
 import { FEATURED_PROJECTS } from '../../../../data/projects.data';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-featured-projects',
@@ -13,17 +14,15 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
-      <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
-      <div class="nx-glow nx-glow--brand left-[-14%] top-1/3 h-[26rem] w-[26rem]" aria-hidden="true"></div>
 
       <div class="nx-container relative">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" nxReveal>
           <nx-section-heading
-            title="Products we have shipped"
-            description="Recent work, with the outcomes attached."
+            [title]="t.title"
+            [description]="t.description"
           />
           <a nxLink routerLink="/projects" class="shrink-0 text-sm">
-            All projects
+            {{ t.linkLabel }}
             <nx-icon name="arrowRight" [size]="15" />
           </a>
         </div>
@@ -40,5 +39,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class FeaturedProjectsSection {
+  protected readonly t = HOME.featured;
   protected readonly projects = FEATURED_PROJECTS.slice(0, 3);
 }

@@ -3,6 +3,7 @@ import { RevealDirective } from '../../../../core/directives/reveal.directive';
 import { TestimonialCard } from '../../../../components/testimonial-card/testimonial-card';
 import { TESTIMONIALS } from '../../../../data/testimonials.data';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-testimonials',
@@ -14,8 +15,8 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
         <div nxReveal>
           <nx-section-heading
             align="center"
-            title="What working with us feels like"
-            description="The teams we built with, in their words."
+            [title]="t.title"
+            [description]="t.description"
             tone="light"
           />
         </div>
@@ -32,5 +33,6 @@ import { NxSectionHeading } from '../../../../shared/components/section-heading/
   `,
 })
 export class TestimonialsSection {
+  protected readonly t = HOME.testimonials;
   protected readonly testimonials = TESTIMONIALS;
 }

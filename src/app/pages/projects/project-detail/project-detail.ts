@@ -8,6 +8,8 @@ import { PROJECTS, findProjectBySlug } from '../../../data/projects.data';
 import { NxCtaBand } from '../../../shared/components/cta-band/cta-band';
 import { NxIcon } from '../../../shared/components/nx-icon/nx-icon';
 import { NxTechVisual } from '../../../shared/components/tech-visual/tech-visual';
+import { PROJECT_DETAIL } from '../../../data/page-content.data';
+import { BRAND } from '../../../data/site.data';
 
 @Component({
   selector: 'nx-project-detail-page',
@@ -25,6 +27,7 @@ import { NxTechVisual } from '../../../shared/components/tech-visual/tech-visual
   templateUrl: './project-detail.html',
 })
 export class ProjectDetailPage {
+  protected readonly t = PROJECT_DETAIL;
   /** Bound from the `:slug` route parameter. */
   readonly slug = input<string>('');
 
@@ -42,7 +45,7 @@ export class ProjectDetailPage {
   constructor() {
     effect(() => {
       const project = this.project();
-      this.title.setTitle(project ? `${project.title} | APKnation case study` : 'Project not found | APKnation');
+      this.title.setTitle(project ? `${project.title} | ${BRAND.name} case study` : `Project not found | ${BRAND.name}`);
     });
   }
 }

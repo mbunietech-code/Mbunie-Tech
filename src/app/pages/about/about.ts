@@ -8,6 +8,7 @@ import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { NxSectionHeading } from '../../shared/components/section-heading/section-heading';
 import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
 import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
+import { ABOUT } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-about-page',
@@ -16,6 +17,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
   templateUrl: './about.html',
 })
 export class AboutPage {
+  protected readonly t = ABOUT;
   protected readonly milestones = STORY_MILESTONES;
   protected readonly values = CORE_VALUES;
   protected readonly approach = APPROACH;

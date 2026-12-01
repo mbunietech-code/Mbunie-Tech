@@ -26,18 +26,20 @@ import type {
 } from '../models/site.model';
 
 export const BRAND = {
-  name: 'APKnation',
-  legalName: 'APKnation Technologies Inc.',
+  name: 'MbunieTech',
+  legalName: 'MbunieTech',
   tagline: 'Product engineering for ambitious teams',
   description:
     'A Tanzanian product engineering studio that designs, builds and manages web, mobile, cloud and data systems.',
   foundedYear: 2014,
-} as const;
+  logo: '/images/logo-192.png',
+};
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
+  { label: 'Products', path: '/products' },
   { label: 'Projects', path: '/projects' },
   { label: 'Contact', path: '/contact' },
 ];
@@ -50,7 +52,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const CONTACT_INFO: ContactInfo = {
-  email: 'hello@apknation.co.tz',
+  email: 'hello@mbunietech.co.tz',
   phone: '+255 22 123 4567',
   location: 'Sam Nujoma Road, Dar es Salaam, Tanzania',
   hours: 'Monday to Friday · 08:00 to 17:00 EAT',
@@ -195,7 +197,7 @@ export const STORY_MILESTONES: Milestone[] = [
     year: '2014',
     title: 'Three engineers, one promise',
     description:
-      'APKnation started in a small office in Dar es Salaam with a simple rule: only ship work we would put our own name on.',
+      'MbunieTech started in a small office in Dar es Salaam with a simple rule: only ship work we would put our own name on.',
   },
   {
     year: '2017',
@@ -242,16 +244,17 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Case studies', path: '/projects' },
       { label: 'Our process', path: '/#process' },
-      { label: 'Why APKnation', path: '/about' },
+      { label: 'Why MbunieTech', path: '/about' },
       { label: 'Open roles', path: '/contact' },
     ],
   },
 ];
 
 export const PAGE_TITLES: Record<string, string> = {
-  home: 'APKnation | Product Engineering, Cloud & Data Studio, Tanzania',
-  about: 'About APKnation | Story, values and team',
-  services: 'Services | Web, Mobile, Cloud, Data & Consultancy | APKnation',
-  projects: 'Projects | Selected work | APKnation',
-  contact: 'Contact APKnation | Start a project',
+  home: 'MbunieTech | Product Engineering, Cloud & Data Studio, Tanzania',
+  about: 'About MbunieTech | Story, values and team',
+  services: 'Services | Web, Mobile, Cloud, Data & Consultancy | MbunieTech',
+  products: 'Products | MbunieTech',
+  projects: 'Projects | Selected work | MbunieTech',
+  contact: 'Contact MbunieTech | Start a project',
 };

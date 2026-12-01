@@ -18,6 +18,9 @@ import {
   LucideDatabase,
   LucideExternalLink,
   LucideEye,
+  LucideFlaskConical,
+  LucideGauge,
+  LucideWrench,
   LucideFilter,
   LucideGitBranch,
   LucideGlobe,
@@ -30,6 +33,7 @@ import {
   LucideMail,
   LucideMapPin,
   LucideMenu,
+  LucideMessageCircle,
   LucideMessageSquareQuote,
   LucideMonitor,
   LucideNetwork,
@@ -80,6 +84,9 @@ export const ICONS = {
   database: LucideDatabase,
   externalLink: LucideExternalLink,
   eye: LucideEye,
+  flask: LucideFlaskConical,
+  gauge: LucideGauge,
+  wrench: LucideWrench,
   filter: LucideFilter,
   gitBranch: LucideGitBranch,
   globe: LucideGlobe,
@@ -93,6 +100,7 @@ export const ICONS = {
   mapPin: LucideMapPin,
   menu: LucideMenu,
   message: LucideMessageSquareQuote,
+  chat: LucideMessageCircle,
   monitor: LucideMonitor,
   network: LucideNetwork,
   palette: LucidePalette,
@@ -117,3 +125,8 @@ export const ICONS = {
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;
+
+/** Icon chosen by name in the admin system; unknown names get a neutral one. */
+export function iconByName(name: string): LucideIcon {
+  return Object.hasOwn(ICONS, name) ? ICONS[name as IconName] : ICONS.sparkles;
+}

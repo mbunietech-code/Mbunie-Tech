@@ -16,7 +16,11 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
           <div
             class="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
           >
-            <nx-tech-visual [variant]="project().visual" [accent]="project().accent" tone="dark" />
+            @if (project().image) {
+              <img [src]="project().image" [alt]="project().title" class="block aspect-[480/340] w-full object-cover" />
+            } @else {
+              <nx-tech-visual [variant]="project().visual" [accent]="project().accent" tone="dark" />
+            }
           </div>
         </div>
 

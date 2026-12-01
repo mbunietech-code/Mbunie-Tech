@@ -8,6 +8,7 @@ import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
+import { SERVICES_PAGE } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-services-page',
@@ -25,6 +26,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
   templateUrl: './services.html',
 })
 export class ServicesPage {
+  protected readonly t = SERVICES_PAGE;
   protected readonly services = SERVICES;
 
   protected isEven(index: number): boolean {

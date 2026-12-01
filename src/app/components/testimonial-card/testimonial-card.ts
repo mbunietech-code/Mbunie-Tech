@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import type { Testimonial } from '../../models/testimonial.model';
 
@@ -18,12 +18,16 @@ import type { Testimonial } from '../../models/testimonial.model';
       </blockquote>
 
       <figcaption class="mt-6 flex items-center gap-4 border-t border-mist-200 pt-5">
+        @if (testimonial().photo) {
+          <img [src]="testimonial().photo" alt="" class="h-11 w-11 shrink-0 rounded-full object-cover" />
+        } @else {
         <span
-          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-iris-500 text-sm font-semibold text-white"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white"
           aria-hidden="true"
         >
           {{ testimonial().initials }}
         </span>
+        }
         <span class="min-w-0">
           <span class="block truncate text-sm font-semibold text-ink-950">{{ testimonial().author }}</span>
           <span class="block truncate text-xs text-mist-500">
@@ -31,7 +35,7 @@ import type { Testimonial } from '../../models/testimonial.model';
           </span>
         </span>
         <span class="ml-auto flex gap-0.5 text-brand-500" [attr.aria-label]="testimonial().rating + ' out of 5 stars'">
-          @for (star of stars; track $index) {
+          @for (star of stars(); track star) {
             <nx-icon name="star" [size]="14" [filled]="true" />
           }
         </span>
@@ -41,5 +45,7 @@ import type { Testimonial } from '../../models/testimonial.model';
 })
 export class TestimonialCard {
   readonly testimonial = input.required<Testimonial>();
-  protected readonly stars = [1, 2, 3, 4, 5];
+  protected readonly stars = computed(() =>
+    Array.from({ length: Math.min(5, Math.max(0, this.testimonial().rating)) }, (_, i) => i),
+  );
 }

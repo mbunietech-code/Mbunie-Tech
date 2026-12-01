@@ -25,4 +25,6 @@ export interface Project {
   visual: VisualVariant;
   /** Accent used by the generated cover artwork. */
   accent: 'brand' | 'iris';
+  /** Uploaded cover; generated artwork is used when empty. */
+  image?: string;
 }

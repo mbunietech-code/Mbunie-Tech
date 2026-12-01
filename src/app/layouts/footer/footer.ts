@@ -4,6 +4,7 @@ import { NxLogo } from '../../shared/components/logo/logo';
 import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-icon';
 import { BRAND, CONTACT_INFO, FOOTER_COLUMNS, SOCIAL_LINKS } from '../../data/site.data';
 import { SERVICES } from '../../data/services.data';
+import { FOOTER_TEXT } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-footer',
@@ -12,6 +13,7 @@ import { SERVICES } from '../../data/services.data';
   templateUrl: './footer.html',
 })
 export class NxFooter {
+  protected readonly text = FOOTER_TEXT;
   protected readonly brand = BRAND;
   protected readonly contact = CONTACT_INFO;
   protected readonly columns = FOOTER_COLUMNS;

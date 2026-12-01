@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LinkDirective } from '../../../../core/directives/button.directive';
 import { RevealDirective } from '../../../../core/directives/reveal.directive';
-import { ICONS } from '../../../../core/icons';
+import { iconByName } from '../../../../core/icons';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
 import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-visual';
+import { HOME } from '../../../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-intro',
@@ -17,14 +18,13 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
         <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div nxReveal>
             <nx-section-heading
-              title="Engineering partners, not vendors"
+              [title]="t.title"
               tone="light"
-              description="Shipping production software since 2014."
+              [description]="t.description"
             />
 
             <p class="mt-5 text-[0.92rem] leading-relaxed text-mist-600">
-              Senior designers and engineers who stay from discovery to hand-over. Small teams, short
-              feedback loops.
+              {{ t.body }}
             </p>
 
             <ul class="mt-8 space-y-5">
@@ -33,7 +33,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
                   <span
                     class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-100"
                   >
-                    <nx-icon [name]="item.icon" [size]="17" />
+                    <nx-icon [name]="icon(item.icon)" [size]="17" />
                   </span>
                   <div class="min-w-0">
                     <p class="text-sm font-semibold text-ink-950">{{ item.title }}</p>
@@ -44,7 +44,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
             </ul>
 
             <a nxLink routerLink="/about" class="mt-9 inline-flex text-sm">
-              More about APKnation
+              {{ t.linkLabel }}
               <nx-icon name="arrowRight" [size]="15" />
             </a>
           </div>
@@ -60,21 +60,7 @@ import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-vis
   `,
 })
 export class IntroSection {
-  protected readonly highlights = [
-    {
-      icon: ICONS.users,
-      title: 'Senior teams, end to end',
-      text: 'The people who scope your project are the people who build it, no hand-off to a junior bench.',
-    },
-    {
-      icon: ICONS.gitBranch,
-      title: 'Delivery you can watch',
-      text: 'Weekly demos, an open board and a preview environment for every branch you approve.',
-    },
-    {
-      icon: ICONS.shield,
-      title: 'Built to be handed over',
-      text: 'Tests, documentation and runbooks are part of the definition of done, not an afterthought.',
-    },
-  ];
+  protected readonly t = HOME.intro;
+  protected readonly highlights = HOME.intro.highlights;
+  protected readonly icon = iconByName;
 }

@@ -6,4 +6,5 @@ export interface Testimonial {
   /** Initials used for the generated avatar. */
   initials: string;
   rating: number;
+  photo?: string;
 }

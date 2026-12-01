@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
 import { ButtonDirective } from '../../core/directives/button.directive';
 import { RevealDirective } from '../../core/directives/reveal.directive';
@@ -7,11 +7,9 @@ import { CONTACT_INFO, SOCIAL_LINKS } from '../../data/site.data';
 import { SERVICES } from '../../data/services.data';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-icon';
+import { CONTACT_PAGE } from '../../data/page-content.data';
 
-/**
- * Contact page, 100% client-side. The form validates in the browser and
- * simulates a short round-trip; no network request is ever made.
- */
+/** Contact page. Enquiries are delivered to the admin system's inbox. */
 @Component({
   selector: 'nx-contact-page',
   imports: [ReactiveFormsModule, ButtonDirective, RevealDirective, NxIcon, NxSocialIcon],
@@ -20,8 +18,7 @@ import { NxSocialIcon } from '../../shared/components/nx-social-icon/nx-social-i
 })
 export class ContactPage {
   private readonly fb = inject(FormBuilder);
-  private readonly destroyRef = inject(DestroyRef);
-  private timer: ReturnType<typeof setTimeout> | null = null;
+  protected readonly t = CONTACT_PAGE;
 
   protected readonly socials = SOCIAL_LINKS;
   protected readonly services = SERVICES.map((service) => service.title);
@@ -68,12 +65,7 @@ export class ContactPage {
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
   protected readonly success = signal(false);
-
-  constructor() {
-    this.destroyRef.onDestroy(() => {
-      if (this.timer) clearTimeout(this.timer);
-    });
-  }
+  protected readonly failure = signal('');
 
   protected get f(): typeof this.form.controls {
     return this.form.controls;
@@ -105,15 +97,31 @@ export class ContactPage {
       return;
     }
 
+    if (this.submitting()) return;
     this.submitting.set(true);
+    this.failure.set('');
+    void this.send();
+  }
 
-    // Simulated delivery, this project is frontend-only, so no API call.
-    this.timer = setTimeout(() => {
-      this.submitting.set(false);
+  private async send(): Promise<void> {
+    const website = document.querySelector<HTMLInputElement>('#contact-website')?.value ?? '';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...this.form.getRawValue(), website }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+
       this.success.set(true);
       this.form.reset({ name: '', email: '', service: '', message: '', consent: false });
       this.submitted.set(false);
-    }, 900);
+    } catch {
+      this.failure.set(`Your message was not sent. Please try again, or email ${CONTACT_INFO.email}.`);
+    } finally {
+      this.submitting.set(false);
+    }
   }
 
   protected reset(): void {

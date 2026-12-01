@@ -1,7 +1,7 @@
 <!-- ══ Hero ═══════════════════════════════════════════════════════════ -->
 <nx-page-hero
-  title="We build software that earns its place."
-  description="A product engineering studio based in Dar es Salaam, Tanzania."
+  [title]="t.hero.title"
+  [description]="t.hero.description"
 />
 
 <!-- ══ Overview ═══════════════════════════════════════════════════════ -->
@@ -10,28 +10,21 @@
     <div class="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
       <div nxReveal>
         <nx-section-heading
-          title="Three engineers, one stubborn rule"
+          [title]="t.overview.title"
           tone="light"
-          description="Founded in 2014 on one rule: only ship work we would maintain."
+          [description]="t.overview.description"
         />
         <p class="mt-5 text-[0.92rem] leading-relaxed text-mist-600">
-          We work with startups and enterprise teams to remove risk, keep momentum and leave the
-          team stronger than we found it.
+          {{ t.overview.body }}
         </p>
 
         <dl class="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-3">
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">Founded</dt>
-            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">2014</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">Team</dt>
-            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">42 people</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">Based in</dt>
-            <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">Dar es Salaam</dd>
-          </div>
+          @for (fact of t.overview.facts; track fact.label) {
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">{{ fact.label }}</dt>
+              <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">{{ fact.value }}</dd>
+            </div>
+          }
         </dl>
       </div>
 
@@ -46,9 +39,6 @@
 
 <!-- ══ Mission & vision ═══════════════════════════════════════════════ -->
 <section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
-  <div class="absolute inset-0 nx-grid-bg opacity-40" aria-hidden="true"></div>
-  <div class="nx-glow nx-glow--brand left-[-10%] top-0 h-[24rem] w-[24rem]" aria-hidden="true"></div>
-  <div class="nx-glow nx-glow--iris right-[-10%] bottom-0 h-[24rem] w-[24rem]" aria-hidden="true"></div>
 
   <div class="nx-container relative">
     <div class="grid gap-6 lg:grid-cols-2">
@@ -57,11 +47,10 @@
           <nx-icon name="target" [size]="22" />
         </span>
         <h2 class="nx-h3 mt-7 text-white">
-          Turn ambitious ideas into software people rely on every day.
+          {{ t.mission.title }}
         </h2>
         <p class="mt-4 text-[0.95rem] leading-relaxed text-mist-400">
-          We measure ourselves by what happens after launch: adoption, uptime, speed, and whether
-          your team can keep shipping without us.
+          {{ t.mission.body }}
         </p>
       </article>
 
@@ -70,11 +59,10 @@
           <nx-icon name="eye" [size]="22" />
         </span>
         <h2 class="nx-h3 mt-7 text-white">
-          An industry where clients finally get predictability from software teams.
+          {{ t.vision.title }}
         </h2>
         <p class="mt-4 text-[0.95rem] leading-relaxed text-mist-400">
-          Clear scope, visible progress, honest trade-offs. Delivery should feel like a
-          partnership with a shared scoreboard, not a black box with an invoice.
+          {{ t.vision.body }}
         </p>
       </article>
     </div>
@@ -87,14 +75,14 @@
     <div nxReveal>
       <nx-section-heading
         align="center"
-        title="Twelve years, in five chapters"
+        [title]="t.timelineTitle"
         tone="light"
       />
     </div>
 
     <ol class="relative mx-auto mt-14 max-w-3xl">
       <span
-        class="absolute left-[1.4rem] top-2 h-full w-px bg-gradient-to-b from-brand-500/60 via-mist-200 to-transparent sm:left-[1.55rem]"
+        class="absolute left-[1.4rem] top-2 h-full w-px bg-mist-200 sm:left-[1.55rem]"
         aria-hidden="true"
       ></span>
       @for (milestone of milestones; track milestone.year; let index = $index) {
@@ -122,8 +110,8 @@
     <div nxReveal>
       <nx-section-heading
         align="center"
-        title="What we optimise for"
-        description="Four principles we hire by and work by."
+        [title]="t.values.title"
+        [description]="t.values.description"
         tone="light"
       />
     </div>
@@ -149,8 +137,8 @@
       <div class="lg:col-span-4" nxReveal>
         <div class="lg:sticky lg:top-28">
           <nx-section-heading
-            title="How we think about technology"
-            description="Five habits that shape every engagement."
+            [title]="t.approach.title"
+            [description]="t.approach.description"
           />
         </div>
       </div>
@@ -178,13 +166,12 @@
 
 <!-- ══ Team ═══════════════════════════════════════════════════════════ -->
 <section class="relative overflow-hidden bg-ink-900 py-12 sm:py-16">
-  <div class="absolute inset-0 nx-grid-bg opacity-30" aria-hidden="true"></div>
 
   <div class="nx-container relative">
     <div nxReveal>
       <nx-section-heading
-        title="People you will actually work with"
-        description="You talk to the people building the product."
+        [title]="t.team.title"
+        [description]="t.team.description"
       />
     </div>
 
@@ -199,8 +186,8 @@
 </section>
 
 <nx-cta-band
-  title="Bring us the problem you keep postponing"
-  description="Tell us what is stuck. We will reply with a plan."
-  primaryLabel="Start a conversation"
-  secondaryLabel="Explore services"
+  [title]="t.cta.title"
+  [description]="t.cta.description"
+  [primaryLabel]="t.cta.primaryLabel"
+  [secondaryLabel]="t.cta.secondaryLabel"
 />

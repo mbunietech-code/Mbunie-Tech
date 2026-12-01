@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './layouts/main-layout/main-layout';
-import { PAGE_TITLES } from './data/site.data';
+import { BRAND, PAGE_TITLES } from './data/site.data';
 
 /**
  * All page routes are lazy-loaded so each page arrives as its own chunk.
@@ -27,13 +27,18 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/services/services').then((m) => m.ServicesPage),
       },
       {
+        path: 'products',
+        title: PAGE_TITLES['products'],
+        loadComponent: () => import('./pages/products/products').then((m) => m.ProductsPage),
+      },
+      {
         path: 'projects',
         title: PAGE_TITLES['projects'],
         loadComponent: () => import('./pages/projects/projects').then((m) => m.ProjectsPage),
       },
       {
         path: 'projects/:slug',
-        title: 'Project case study | APKnation',
+        title: `Project case study | ${BRAND.name}`,
         loadComponent: () =>
           import('./pages/projects/project-detail/project-detail').then((m) => m.ProjectDetailPage),
       },
@@ -44,7 +49,7 @@ export const routes: Routes = [
       },
       {
         path: '**',
-        title: 'Page not found | APKnation',
+        title: `Page not found | ${BRAND.name}`,
         loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage),
       },
     ],

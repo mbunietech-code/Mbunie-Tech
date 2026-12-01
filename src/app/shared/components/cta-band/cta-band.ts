@@ -10,8 +10,6 @@ import { NxIcon } from '../nx-icon/nx-icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="relative overflow-hidden bg-ink-950">
-      <div class="absolute inset-0 nx-grid-bg opacity-50" aria-hidden="true"></div>
-      <div class="nx-glow nx-glow--brand left-1/2 top-[-45%] h-[30rem] w-[30rem] -translate-x-1/2" aria-hidden="true"></div>
 
       <div class="nx-container relative py-12 sm:py-16">
         <div class="nx-card-dark relative overflow-hidden rounded-[2rem] px-6 py-10 text-center sm:px-12 sm:py-12">

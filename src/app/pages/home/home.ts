@@ -8,6 +8,7 @@ import { ServicesOverviewSection } from './sections/services-overview/services-o
 import { StatsSection } from './sections/stats/stats';
 import { TestimonialsSection } from './sections/testimonials/testimonials';
 import { WhyUsSection } from './sections/why-us/why-us';
+import { HOME } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-page',
@@ -25,19 +26,37 @@ import { WhyUsSection } from './sections/why-us/why-us';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nx-home-hero />
-    <nx-home-intro />
-    <nx-services-overview />
-    <nx-why-us />
-    <nx-featured-projects />
-    <nx-home-process />
-    <nx-home-stats />
-    <nx-home-testimonials />
-    <nx-cta-band
-      title="Tell us what you are building"
-      description="A 30-minute call tells us whether we are a fit."
-      primaryLabel="Get in touch"
-      secondaryLabel="See our projects"
-    />
+    @if (home.intro.visible) {
+      <nx-home-intro />
+    }
+    @if (home.services.visible) {
+      <nx-services-overview />
+    }
+    @if (home.why.visible) {
+      <nx-why-us />
+    }
+    @if (home.featured.visible) {
+      <nx-featured-projects />
+    }
+    @if (home.process.visible) {
+      <nx-home-process />
+    }
+    @if (home.stats.visible) {
+      <nx-home-stats />
+    }
+    @if (home.testimonials.visible) {
+      <nx-home-testimonials />
+    }
+    @if (home.cta.visible) {
+      <nx-cta-band
+        [title]="home.cta.title"
+        [description]="home.cta.description"
+        [primaryLabel]="home.cta.primaryLabel"
+        [secondaryLabel]="home.cta.secondaryLabel"
+      />
+    }
   `,
 })
-export class HomePage {}
+export class HomePage {
+  protected readonly home = HOME;
+}

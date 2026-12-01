@@ -3,7 +3,7 @@
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Brand -->
       <div class="lg:col-span-4">
-        <a routerLink="/" class="inline-flex rounded-lg" aria-label="APKnation home">
+        <a routerLink="/" class="inline-flex rounded-lg" [attr.aria-label]="brand.name + ' home'">
           <nx-logo />
         </a>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-mist-500">
@@ -34,7 +34,7 @@
               {{ column.title }}
             </h3>
             <ul class="mt-4 space-y-2.5">
-              @for (link of column.links; track link.path) {
+              @for (link of column.links; track link.label) {
                 <li>
                   <a
                     [routerLink]="link.path"
@@ -48,8 +48,8 @@
           </nav>
         }
 
-        <nav aria-label="Services">
-          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Services</h3>
+        <nav [attr.aria-label]="text.servicesTitle">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">{{ text.servicesTitle }}</h3>
           <ul class="mt-4 space-y-2.5">
             @for (service of services; track service.slug) {
               <li>
@@ -66,7 +66,7 @@
         </nav>
 
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">Contact</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">{{ text.contactTitle }}</h3>
           <ul class="mt-4 space-y-2.5 text-sm leading-snug text-mist-500">
             <li>
               <a
@@ -90,10 +90,10 @@
     <div
       class="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-mist-600 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>© {{ year }} {{ brand.legalName }}. All rights reserved.</p>
+      <p>© {{ year }} {{ brand.legalName }}. {{ text.rights }}</p>
       <p class="flex items-center gap-2">
         <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
-        Designed &amp; engineered in Dar es Salaam, Tanzania
+        {{ text.note }}
       </p>
     </div>
   </div>

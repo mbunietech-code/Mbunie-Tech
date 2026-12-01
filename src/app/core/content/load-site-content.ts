@@ -1,0 +1,167 @@
+/**
+ * Loads the content managed in the admin system and lays it over the built-in
+ * defaults. It runs before the application starts, so every page simply reads
+ * the data modules. If the system cannot be reached, the last copy this browser
+ * received is used, and failing that the defaults: the site never goes blank.
+ */
+import { PRODUCTS } from '../../data/products.data';
+import { PROJECTS, PROJECT_CATEGORIES, FEATURED_PROJECTS } from '../../data/projects.data';
+import { SERVICES } from '../../data/services.data';
+import * as page from '../../data/page-content.data';
+import * as site from '../../data/site.data';
+import { TEAM } from '../../data/team.data';
+import { TESTIMONIALS } from '../../data/testimonials.data';
+import type { ProjectCategory } from '../../models/project.model';
+import { iconByName } from '../icons';
+
+const URL = '/api/site';
+const CACHE_KEY = 'site-content-v1';
+const TIMEOUT_MS = 3000;
+
+type Dict = Record<string, unknown>;
+
+const isObject = (value: unknown): value is Dict =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Overwrites `target` in place. Lists are replaced whole; objects merge. */
+function overlay(target: object, source: unknown): void {
+  if (!isObject(source)) return;
+  const out = target as Dict;
+  for (const [key, value] of Object.entries(source)) {
+    const current = out[key];
+    if (Array.isArray(current)) {
+      if (Array.isArray(value)) current.splice(0, current.length, ...value);
+    } else if (isObject(current)) {
+      overlay(current, value);
+    } else if (key in out && typeof value === typeof current) {
+      out[key] = value;
+    }
+  }
+}
+
+function replaceList<T>(target: T[], section: unknown, map: (item: Dict) => T = (item) => item as T): void {
+  const items = isObject(section) ? section['items'] : undefined;
+  if (Array.isArray(items)) target.splice(0, target.length, ...items.map((item) => map(item as Dict)));
+}
+
+const withIcon = <T>(item: Dict): T => ({ ...item, icon: iconByName(String(item['icon'] ?? '')) }) as T;
+
+export function applySiteContent(data: Dict): void {
+  overlay(site.BRAND, data['brand']);
+  overlay(site.PAGE_TITLES, data['seo']);
+
+  const navigation = data['navigation'];
+  if (isObject(navigation)) {
+    replaceList(site.NAV_ITEMS, navigation);
+    overlay(page.NAV_ACTIONS, { ctaLabel: navigation['ctaLabel'], mobileCtaLabel: navigation['mobileCtaLabel'] });
+  }
+
+  const contact = data['contact_info'];
+  if (isObject(contact)) {
+    overlay(site.CONTACT_INFO, contact);
+    replaceList(site.SOCIAL_LINKS, { items: contact['socials'] });
+  }
+
+  const footer = data['footer'];
+  if (isObject(footer)) {
+    overlay(page.FOOTER_TEXT, footer);
+    if (Array.isArray(footer['columns'])) {
+      site.FOOTER_COLUMNS.splice(0, site.FOOTER_COLUMNS.length, ...(footer['columns'] as typeof site.FOOTER_COLUMNS));
+    }
+  }
+
+  overlay(page.APPEARANCE, data['appearance']);
+  overlay(page.WHATSAPP, data['whatsapp']);
+  overlay(page.HOME, data['home']);
+  overlay(page.ABOUT, data['about']);
+  overlay(page.SERVICES_PAGE, data['services_page']);
+  overlay(page.PROJECTS_PAGE, data['projects_page']);
+  overlay(page.PROJECT_DETAIL, data['project_detail']);
+  overlay(page.PRODUCTS_PAGE, data['products_page']);
+  overlay(page.CONTACT_PAGE, data['contact_page']);
+  overlay(page.NOT_FOUND, data['not_found']);
+
+  const clients = data['clients'];
+  if (isObject(clients) && Array.isArray(clients['items'])) {
+    site.CLIENT_LOGOS.splice(0, site.CLIENT_LOGOS.length, ...(clients['items'] as string[]));
+  }
+
+  replaceList(site.WHY_US, data['why_us'], withIcon);
+  replaceList(site.PROCESS_STEPS, data['process_steps'], withIcon);
+  replaceList(site.CORE_VALUES, data['core_values'], withIcon);
+  replaceList(SERVICES, data['services'], withIcon);
+  replaceList(site.STATS, data['stats']);
+  replaceList(site.STORY_MILESTONES, data['milestones']);
+  replaceList(site.APPROACH, data['approach']);
+  replaceList(TEAM, data['team']);
+  replaceList(TESTIMONIALS, data['testimonials']);
+  replaceList(PRODUCTS, data['products']);
+  replaceList(PROJECTS, data['projects']);
+
+  // Lists derived from the projects.
+  FEATURED_PROJECTS.splice(0, FEATURED_PROJECTS.length, ...PROJECTS.filter((project) => project.featured));
+  const categories = [...new Set(PROJECTS.map((project) => project.category))] as ProjectCategory[];
+  PROJECT_CATEGORIES.splice(0, PROJECT_CATEGORIES.length, 'All', ...categories);
+}
+
+/** Recolours the accent from one admin-chosen colour. Empty keeps the design's own. */
+function applyAccent(color: string): void {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+  const shades: Record<string, string> = {
+    '300': `color-mix(in srgb, ${color} 55%, white)`,
+    '400': `color-mix(in srgb, ${color} 80%, white)`,
+    '500': `color-mix(in srgb, ${color} 92%, white)`,
+    '600': color,
+    '700': `color-mix(in srgb, ${color} 80%, black)`,
+  };
+  for (const [shade, value] of Object.entries(shades)) {
+    document.documentElement.style.setProperty(`--color-brand-${shade}`, value);
+  }
+}
+
+function applyDocument(data: Dict): void {
+  applyAccent(page.APPEARANCE.accentColor);
+
+  const description = isObject(data['seo']) ? data['seo']['description'] : undefined;
+  if (typeof description === 'string' && description) {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  }
+  document.querySelector('link[rel="icon"]')?.setAttribute('href', site.BRAND.logo);
+}
+
+function readCache(): Dict | null {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
+    return isObject(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadSiteContent(): Promise<void> {
+  let data: Dict | null = null;
+
+  try {
+    const response = await fetch(URL, {
+      cache: 'no-cache',
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const body: unknown = await response.json();
+    if (!isObject(body)) throw new Error('unexpected response');
+    data = body;
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    } catch {
+      // Private windows may refuse storage.
+    }
+  } catch {
+    data = readCache();
+  }
+
+  if (data) {
+    applySiteContent(data);
+    applyDocument(data);
+  }
+}

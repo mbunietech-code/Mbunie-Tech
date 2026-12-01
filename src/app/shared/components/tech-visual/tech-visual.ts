@@ -11,7 +11,6 @@ interface Palette {
   panel2: string;
   stroke: string;
   muted: string;
-  grid: string;
   accent: string;
   accent2: string;
   accentDeep: string;
@@ -30,10 +29,9 @@ const DARK: Palette = {
   panel2: 'rgba(255,255,255,0.065)',
   stroke: 'rgba(255,255,255,0.14)',
   muted: '#94a1b8',
-  grid: 'rgba(255,255,255,0.05)',
   accent: '#2f6bff',
   accent2: '#5a86ff',
-  accentDeep: '#7c5cff',
+  accentDeep: '#2f6bff',
 };
 
 const LIGHT: Palette = {
@@ -43,13 +41,12 @@ const LIGHT: Palette = {
   panel2: '#ffffff',
   stroke: 'rgba(7,11,22,0.12)',
   muted: '#94a1b8',
-  grid: 'rgba(7,11,22,0.06)',
   accent: '#2f6bff',
   accent2: '#5a86ff',
-  accentDeep: '#7c5cff',
+  accentDeep: '#2f6bff',
 };
 
-const IRIS_DARK: Partial<Palette> = { accent: '#7c5cff', accent2: '#a78bfa', accentDeep: '#5a86ff' };
+const IRIS_DARK: Partial<Palette> = { accent: '#7c5cff', accent2: '#a78bfa', accentDeep: '#7c5cff' };
 const IRIS_LIGHT: Partial<Palette> = { accent: '#6242e6', accent2: '#7c5cff', accentDeep: '#2f6bff' };
 
 interface Point {
@@ -88,7 +85,7 @@ export class NxTechVisual {
 
   protected readonly ids = computed(() => {
     const key = `${this.variant()}-${this.tone()}-${this.accent()}`;
-    return { accent: `nx-a-${key}`, fade: `nx-f-${key}`, grid: `nx-g-${key}` };
+    return { accent: `nx-a-${key}`, fade: `nx-f-${key}` };
   });
 
   /** Consultancy network: hub, satellites and a rotating orbit. */

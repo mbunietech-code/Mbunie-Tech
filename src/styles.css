@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   APKnation design system, dark navy foundation, white surfaces,
-   electric blue + violet accents.
+   MbunieTech design system, dark navy foundation, white surfaces,
+   blue accent.
    ========================================================================== */
 
 @theme {
@@ -206,32 +206,20 @@
   }
 
   .nx-btn--primary {
-    background: linear-gradient(180deg, var(--color-brand-400), var(--color-brand-600));
+    background: var(--color-brand-600);
     color: #fff;
-    box-shadow:
-      0 14px 34px -16px rgba(47, 107, 255, 0.95),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
   .nx-btn--primary:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 22px 44px -18px rgba(47, 107, 255, 1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-
-  .nx-btn--primary:active {
-    transform: translateY(0);
+    background: var(--color-brand-700);
   }
 
   .nx-btn--on-dark {
     background: #fff;
     color: var(--color-ink-950);
-    box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.8);
   }
 
   .nx-btn--on-dark:hover {
-    transform: translateY(-2px);
     background: var(--color-brand-50);
   }
 
@@ -239,11 +227,9 @@
     background: rgba(255, 255, 255, 0.04);
     border-color: rgba(255, 255, 255, 0.18);
     color: #fff;
-    backdrop-filter: blur(8px);
   }
 
   .nx-btn--ghost-dark:hover {
-    transform: translateY(-2px);
     border-color: rgba(255, 255, 255, 0.42);
     background: rgba(255, 255, 255, 0.09);
   }
@@ -255,7 +241,6 @@
   }
 
   .nx-btn--ghost-light:hover {
-    transform: translateY(-2px);
     border-color: rgba(4, 7, 15, 0.38);
     background: rgba(4, 7, 15, 0.05);
   }
@@ -286,13 +271,6 @@
     transform: translateX(5px);
   }
 
-  .nx-text-gradient {
-    background: linear-gradient(100deg, #ffffff 8%, var(--color-brand-300) 52%, var(--color-iris-400) 96%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   /* --- surfaces ----------------------------------------------------- */
   .nx-card {
     position: relative;
@@ -306,51 +284,17 @@
   }
 
   .nx-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 28px 60px -34px rgba(7, 11, 22, 0.45);
+    box-shadow: 0 10px 24px -18px rgba(7, 11, 22, 0.3);
     border-color: var(--color-brand-200);
   }
 
   .nx-card-dark {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    background: var(--color-ink-900);
     border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .nx-card-dark:hover {
     border-color: rgba(90, 134, 255, 0.5);
-    box-shadow: 0 30px 70px -40px rgba(47, 107, 255, 0.9);
-  }
-
-  /* --- decorative backgrounds --------------------------------------- */
-  .nx-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 64px 64px;
-    animation: nx-grid-drift 32s linear infinite;
-  }
-
-  .nx-grid-bg-light {
-    background-image:
-      linear-gradient(to right, rgba(7, 11, 22, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(7, 11, 22, 0.06) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  .nx-glow {
-    position: absolute;
-    border-radius: 999px;
-    filter: blur(90px);
-    pointer-events: none;
-    opacity: 0.55;
-  }
-
-  .nx-glow--brand {
-    background: radial-gradient(circle, rgba(47, 107, 255, 0.55), transparent 68%);
-  }
-
-  .nx-glow--iris {
-    background: radial-gradient(circle, rgba(124, 92, 255, 0.45), transparent 68%);
   }
 
   /* --- reveal animation (driven by nxReveal directive) --------------- */
@@ -383,26 +327,6 @@
 
   .nx-fade {
     animation: nx-fade 1.2s var(--ease-out-expo) both;
-    animation-delay: var(--nx-delay, 0ms);
-  }
-
-  .nx-float {
-    animation: nx-float 7s ease-in-out infinite;
-    animation-delay: var(--nx-delay, 0ms);
-  }
-
-  .nx-spin-slow {
-    animation: nx-spin 26s linear infinite;
-    transform-origin: center;
-  }
-
-  .nx-spin-slower {
-    animation: nx-spin 44s linear infinite reverse;
-    transform-origin: center;
-  }
-
-  .nx-pulse-dot {
-    animation: nx-pulse 3.4s ease-in-out infinite;
     animation-delay: var(--nx-delay, 0ms);
   }
 
@@ -463,7 +387,7 @@
     bottom: 0.1rem;
     height: 2px;
     border-radius: 2px;
-    background: linear-gradient(90deg, var(--color-brand-500), var(--color-iris-500));
+    background: var(--color-brand-500);
   }
 
   /* --- form controls -------------------------------------------------- */
@@ -586,58 +510,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes nx-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -16px, 0);
-  }
-}
-
-@keyframes nx-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes nx-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes nx-grid-drift {
-  to {
-    background-position:
-      64px 64px,
-      64px 64px;
-  }
-}
-
-@keyframes nx-dash {
-  to {
-    stroke-dashoffset: -240;
-  }
-}
-
-@keyframes nx-bounce-sm {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
   }
 }
 

@@ -33,15 +33,25 @@ import { CONTACT_INFO } from '../../data/site.data';
       aria-label="Quick actions"
     >
       @for (action of actions; track action.label) {
-        <a
-          [href]="action.href"
-          [routerLink]="action.link"
-          class="group flex h-11 w-11 items-center justify-center transition-colors hover:bg-brand-400 hover:text-ink-950"
-          [attr.aria-label]="action.label"
-          [title]="action.label"
-        >
-          <nx-icon [name]="action.icon" [size]="18" />
-        </a>
+        @if (action.link) {
+          <a
+            [routerLink]="action.link"
+            class="flex h-11 w-11 items-center justify-center text-inherit transition-colors hover:bg-brand-400 hover:text-ink-950"
+            [attr.aria-label]="action.label"
+            [title]="action.label"
+          >
+            <nx-icon [name]="action.icon" [size]="18" />
+          </a>
+        } @else {
+          <a
+            [href]="action.href"
+            class="flex h-11 w-11 items-center justify-center text-inherit transition-colors hover:bg-brand-400 hover:text-ink-950"
+            [attr.aria-label]="action.label"
+            [title]="action.label"
+          >
+            <nx-icon [name]="action.icon" [size]="18" />
+          </a>
+        }
       }
       @if (progress() > 0.08) {
         <button
@@ -97,8 +107,11 @@ export class MainLayout {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => setTimeout(onScroll, 350));
-    setTimeout(onScroll, 350);
+      .subscribe(() => setTimeout(() => this.sampleBackground(), 350));
+    setTimeout(() => this.sampleBackground(), 350);
+    // Lazy pages and entrance animations settle after navigation, so keep the check cheap and frequent.
+    const timer = setInterval(() => this.sampleBackground(), 400);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
   /** Reads the first opaque background found behind the rail and picks the rail's colours to contrast with it. */
@@ -110,9 +123,13 @@ export class MainLayout {
     const y = box.top + box.height / 2;
     for (const el of document.elementsFromPoint(x, y)) {
       if (rail.contains(el)) continue;
-      const match = getComputedStyle(el).backgroundColor.match(/rgba?\(([^)]+)\)/);
+      const css = getComputedStyle(el).backgroundColor;
+      const match = css.match(/(rgba?|color)\(([^)]+)\)/);
       if (!match) continue;
-      const [r, g, b, a = 1] = match[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+      const nums = match[2].replace('srgb', '').split(/[ ,/]+/).filter(Boolean).map(Number);
+      const scale = match[1] === 'color' ? 255 : 1; // color(srgb 1 1 1) uses 0..1
+      const [r, g, b] = nums.slice(0, 3).map((n) => n * scale);
+      const a = nums[3] ?? 1;
       if (a < 0.6) continue;
       const lin = (v: number): number => {
         const c = v / 255;

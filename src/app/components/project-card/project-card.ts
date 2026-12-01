@@ -25,7 +25,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
         </div>
 
         <div class="p-6">
-          <p class="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-mist-500">
+          <p class="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-mist-600">
             {{ project().category }} · {{ project().client }} · {{ project().year }}
           </p>
 
@@ -35,7 +35,7 @@ import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
 
           <p class="mt-2.5 text-sm leading-relaxed text-mist-600">{{ project().summary }}</p>
 
-          <p class="mt-4 text-xs leading-relaxed text-mist-500">{{ technologies() }}</p>
+          <p class="mt-4 text-xs leading-relaxed text-mist-600">{{ technologies() }}</p>
 
           <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-600">
             View project

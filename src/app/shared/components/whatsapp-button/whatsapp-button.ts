@@ -29,5 +29,5 @@ export class NxWhatsappButton {
   protected readonly settings = WHATSAPP;
   protected readonly link = inject(ContentService).whatsappLink();
   protected readonly classes =
-    'fixed bottom-5 right-5 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-[#128c4a] px-4 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#0f773f] print:hidden';
+    'fixed bottom-5 right-5 lg:right-14 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-lg bg-[#128c4a] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#0f773f] print:hidden';
 }

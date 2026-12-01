@@ -5,7 +5,7 @@
 />
 
 <!-- ══ Overview ═══════════════════════════════════════════════════════ -->
-<section class="bg-white py-12 sm:py-16">
+<section class="bg-white py-9 sm:py-12">
   <div class="nx-container">
     <div class="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
       <div nxReveal>
@@ -21,7 +21,7 @@
         <dl class="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-3">
           @for (fact of t.overview.facts; track fact.label) {
             <div>
-              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-500">{{ fact.label }}</dt>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-mist-600">{{ fact.label }}</dt>
               <dd class="mt-1.5 font-display text-2xl font-semibold text-ink-950">{{ fact.value }}</dd>
             </div>
           }
@@ -29,7 +29,7 @@
       </div>
 
       <div class="relative" nxReveal="right" nxRevealDelay="140">
-        <div class="overflow-hidden rounded-[1.5rem] border border-mist-200 bg-white shadow-[0_40px_90px_-60px_rgba(7,11,22,0.55)]">
+        <div class="overflow-hidden rounded-lg border border-mist-200 bg-white">
           <nx-tech-visual variant="design" tone="light" />
         </div>
       </div>
@@ -38,11 +38,11 @@
 </section>
 
 <!-- ══ Mission & vision ═══════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-ink-950 py-12 sm:py-16">
+<section class="relative overflow-hidden bg-ink-950 py-9 sm:py-12">
 
   <div class="nx-container relative">
     <div class="grid gap-6 lg:grid-cols-2">
-      <article class="nx-card-dark rounded-[1.5rem] p-8 sm:p-10" nxReveal>
+      <article class="nx-card-dark rounded-lg p-8 sm:p-10" nxReveal>
         <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/15 text-brand-400 ring-1 ring-brand-400/30">
           <nx-icon name="target" [size]="22" />
         </span>
@@ -54,7 +54,7 @@
         </p>
       </article>
 
-      <article class="nx-card-dark rounded-[1.5rem] p-8 sm:p-10" nxReveal="up" nxRevealDelay="120">
+      <article class="nx-card-dark rounded-lg p-8 sm:p-10" nxReveal="up" nxRevealDelay="120">
         <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-iris-500/15 text-iris-400 ring-1 ring-iris-400/30">
           <nx-icon name="eye" [size]="22" />
         </span>
@@ -70,7 +70,7 @@
 </section>
 
 <!-- ══ Timeline ═══════════════════════════════════════════════════════ -->
-<section class="bg-mist-50 py-12 sm:py-16">
+<section class="bg-mist-50 py-9 sm:py-12">
   <div class="nx-container">
     <div nxReveal>
       <nx-section-heading
@@ -105,7 +105,7 @@
 </section>
 
 <!-- ══ Values ═════════════════════════════════════════════════════════ -->
-<section class="bg-white py-12 sm:py-16">
+<section class="bg-white py-9 sm:py-12">
   <div class="nx-container">
     <div nxReveal>
       <nx-section-heading
@@ -131,7 +131,7 @@
 </section>
 
 <!-- ══ Approach ═══════════════════════════════════════════════════════ -->
-<section class="bg-ink-950 py-12 sm:py-16">
+<section class="bg-ink-950 py-9 sm:py-12">
   <div class="nx-container">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4" nxReveal>
@@ -165,7 +165,7 @@
 </section>
 
 <!-- ══ Team ═══════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-ink-900 py-12 sm:py-16">
+<section class="relative overflow-hidden bg-ink-900 py-9 sm:py-12">
 
   <div class="nx-container relative">
     <div nxReveal>

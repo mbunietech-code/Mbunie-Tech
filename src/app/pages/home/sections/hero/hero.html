@@ -1,49 +1,74 @@
-<section class="relative overflow-hidden bg-ink-950">
+<section class="nx-hero-bg relative overflow-hidden" style="--arch-color: var(--color-ink-950)">
+  <div class="nx-container relative pb-16 pt-28 lg:pb-24 lg:pt-32">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Words, left -->
+      <div class="lg:col-span-6">
+        <p class="nx-eyebrow nx-eyebrow--plain nx-rise" style="--nx-delay: 40ms">{{ brand.tagline }}</p>
 
-  <div class="nx-container relative pb-10 pt-28 sm:pt-32 lg:pb-14 lg:pt-32">
-    <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-7">
-        <h1 class="nx-h1 text-white nx-rise" style="--nx-delay: 90ms">
+        <h1 class="nx-h1 mt-4 text-white nx-rise" style="--nx-delay: 110ms">
           {{ t.titleStart }}
           <span class="text-brand-400">{{ t.titleHighlight }}</span>
         </h1>
 
-        <p class="nx-lede mt-6 max-w-xl text-mist-400 nx-rise" style="--nx-delay: 180ms">
+        <p class="nx-lede mt-5 max-w-xl text-mist-300 nx-rise" style="--nx-delay: 190ms">
           {{ t.subtitle }}
         </p>
 
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center nx-rise" style="--nx-delay: 270ms">
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row nx-rise" style="--nx-delay: 270ms">
           <a nxButton="primary" [routerLink]="t.primaryLink" class="w-full sm:w-auto">
             {{ t.primaryLabel }}
-            <nx-icon name="arrowRight" [size]="17" />
+            <nx-icon name="arrowRight" [size]="16" />
           </a>
           <a nxButton="ghost-dark" [routerLink]="t.secondaryLink" class="w-full sm:w-auto">{{ t.secondaryLabel }}</a>
         </div>
 
-        <div class="mt-10 border-t border-white/10 pt-7 nx-rise" style="--nx-delay: 380ms" [hidden]="!clients.length">
-          <ul class="flex flex-wrap items-center gap-x-8 gap-y-3">
-            @for (logo of clients; track logo) {
-              <li
-                class="font-display text-[0.95rem] font-medium tracking-tight text-mist-400 transition-colors duration-300 hover:text-white"
-              >
-                {{ logo }}
-              </li>
-            }
-          </ul>
-        </div>
+        <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4 nx-fade" style="--nx-delay: 400ms">
+          @for (s of stats; track s.label) {
+            <div>
+              <dd class="text-3xl font-extrabold text-brand-400">{{ s.value }}{{ s.suffix }}</dd>
+              <dt class="mt-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-mist-400">{{ s.label }}</dt>
+            </div>
+          }
+        </dl>
       </div>
 
-      <div class="lg:col-span-5 nx-fade" style="--nx-delay: 300ms">
-        <div class="relative mx-auto max-w-xl lg:max-w-none">
-          <div
-            class="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-2.5"
-          >
-            <div class="overflow-hidden rounded-[1.15rem] border border-white/10">
-              <nx-tech-visual variant="dashboard" tone="dark" />
+      <!-- Images, right -->
+      <div class="relative nx-fade lg:col-span-6" style="--nx-delay: 300ms" aria-hidden="true">
+        <div class="relative mx-auto max-w-xl pb-16 pr-10 sm:pb-20 sm:pr-16 lg:max-w-none">
+          <div class="nx-device">
+            <div class="flex items-center gap-1.5 px-1 pb-2">
+              <span class="h-2 w-2 rounded-full bg-mist-300"></span>
+              <span class="h-2 w-2 rounded-full bg-mist-300"></span>
+              <span class="h-2 w-2 rounded-full bg-mist-300"></span>
             </div>
+            <div class="nx-device__screen"><nx-tech-visual variant="dashboard" tone="dark" /></div>
+          </div>
+
+          <div class="nx-device nx-float absolute bottom-0 left-[-6%] w-[44%] rounded-lg" style="animation-delay: -2s">
+            <div class="nx-device__screen rounded-md"><nx-tech-visual variant="network" tone="dark" accent="iris" /></div>
+          </div>
+          <div class="nx-device nx-float absolute bottom-6 right-0 w-[40%] rounded-lg" style="animation-delay: -4s">
+            <div class="nx-device__screen rounded-md"><nx-tech-visual variant="dashboard" tone="light" /></div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <div class="nx-arch"></div>
 </section>
+
+<!-- Clients: first name flush with the left edge of the content, last flush with the right -->
+@if (clients.length) {
+  <section class="bg-ink-950 pb-1 pt-4" aria-label="Clients">
+    <div class="nx-container">
+      <ul class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+        @for (logo of clients; track logo) {
+          <li class="text-sm font-extrabold uppercase tracking-[0.18em] text-mist-400 transition-colors hover:text-brand-400">
+            {{ logo }}
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

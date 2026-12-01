@@ -10,7 +10,7 @@ import { NxIcon } from '../nx-icon/nx-icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-md rounded-2xl border border-dashed border-mist-300 bg-white px-6 py-14 text-center">
-      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mist-100 text-mist-500">
+      <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mist-100 text-mist-600">
         <nx-icon [name]="icon" [size]="22" />
       </span>
       <h3 class="nx-h4 mt-5 text-ink-950">{{ title() }}</h3>

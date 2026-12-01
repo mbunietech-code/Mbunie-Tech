@@ -8,7 +8,7 @@ import { STATS } from '../../../../data/site.data';
   imports: [RevealDirective, StatCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-900 py-10 sm:py-14">
+    <section class="relative overflow-hidden bg-ink-700 py-8 sm:py-10">
 
       <div class="nx-container relative">
         <div

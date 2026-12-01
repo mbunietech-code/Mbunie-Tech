@@ -12,7 +12,7 @@ import { HOME } from '../../../../data/page-content.data';
   imports: [RouterLink, ButtonDirective, RevealDirective, NxIcon, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="bg-white py-12 sm:py-16">
+    <section class="bg-white py-9 sm:py-12">
       <div class="nx-container">
         <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5" nxReveal>

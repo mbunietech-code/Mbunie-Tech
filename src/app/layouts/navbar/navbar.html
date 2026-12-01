@@ -2,7 +2,7 @@
   class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500"
   [class.border-b]="scrolled()"
   [class.border-white/10]="scrolled()"
-  [class.bg-ink-950/85]="scrolled()"
+  [class.bg-ink-950/90]="scrolled()"
   [class.backdrop-blur-xl]="scrolled()"
   [class.shadow-[0_18px_40px_-30px_rgba(0,0,0,0.9)]]="scrolled()"
 >
@@ -11,7 +11,7 @@
       <nx-logo />
     </a>
 
-    <nav class="hidden items-center lg:flex" aria-label="Primary">
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
       @for (item of navItems; track item.path) {
         <a
           [routerLink]="item.path"
@@ -25,10 +25,9 @@
     </nav>
 
     <div class="hidden lg:block">
-      <a nxButton="primary" nxButtonSize="sm" routerLink="/contact">
+      <a nxButton="outline" nxButtonSize="sm" routerLink="/contact" class="nx-btn--pill">
         {{ actions.ctaLabel }}
-        <nx-icon name="arrowUpRight" [size]="15" />
-      </a>
+        </a>
     </div>
 
     <button
@@ -55,7 +54,7 @@
             <li class="nx-rise" [style.--nx-delay]="index * 55 + 'ms'">
               <a
                 [routerLink]="item.path"
-                class="flex items-center justify-between border-b border-white/10 py-5 font-display text-2xl font-medium tracking-tight transition-colors"
+                class="flex items-center justify-between border-b border-white/10 py-5 font-display text-2xl font-extrabold uppercase tracking-tight transition-colors"
                 [class.text-brand-400]="isActive(item.path)"
                 [class.text-white]="!isActive(item.path)"
                 (click)="close()"

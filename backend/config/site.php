@@ -176,6 +176,6 @@ return [
     // Names the website knows how to draw (src/app/core/icons.ts).
     'icons' => ['arrowRight', 'award', 'boxes', 'briefcase', 'calendar', 'check', 'circleCheck', 'clock', 'cloud', 'code', 'compass', 'cpu',
         'database', 'eye', 'flask', 'gauge', 'gitBranch', 'globe', 'heart', 'home', 'info', 'layers', 'lightbulb', 'mail', 'mapPin', 'message',
-        'monitor', 'network', 'palette', 'phone', 'rocket', 'search', 'send', 'settings', 'shield', 'smartphone', 'sparkles', 'star', 'target',
+        'monitor', 'network', 'palette', 'phone', 'rocket', 'search', 'send', 'settings', 'shield', 'smartphone', 'handshake', 'star', 'target',
         'terminal', 'trendingUp', 'users', 'workflow', 'wrench', 'zap'],
 ];

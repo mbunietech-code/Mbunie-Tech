@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ButtonDirective } from '../../../../core/directives/button.directive';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
 import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-visual';
-import { CLIENT_LOGOS } from '../../../../data/site.data';
+import { BRAND, CLIENT_LOGOS, STATS } from '../../../../data/site.data';
 import { HOME } from '../../../../data/page-content.data';
 
 @Component({
@@ -14,5 +14,7 @@ import { HOME } from '../../../../data/page-content.data';
 })
 export class HeroSection {
   protected readonly t = HOME.hero;
+  protected readonly brand = BRAND;
+  protected readonly stats = STATS;
   protected readonly clients = CLIENT_LOGOS;
 }

@@ -10,7 +10,7 @@ import { HOME } from '../../../../data/page-content.data';
   imports: [RevealDirective, ProcessStep, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="process" class="bg-mist-50 py-12 sm:py-16">
+    <section id="process" class="bg-mist-50 py-9 sm:py-12">
       <div class="nx-container">
         <div nxReveal>
           <nx-section-heading

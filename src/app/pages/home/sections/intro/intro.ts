@@ -1,58 +1,46 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LinkDirective } from '../../../../core/directives/button.directive';
+import { ButtonDirective } from '../../../../core/directives/button.directive';
 import { RevealDirective } from '../../../../core/directives/reveal.directive';
 import { iconByName } from '../../../../core/icons';
 import { NxIcon } from '../../../../shared/components/nx-icon/nx-icon';
-import { NxSectionHeading } from '../../../../shared/components/section-heading/section-heading';
-import { NxTechVisual } from '../../../../shared/components/tech-visual/tech-visual';
 import { HOME } from '../../../../data/page-content.data';
 
+/** "Who we are": narrow heading column with the cyan dash, copy and pillars to the right. */
 @Component({
   selector: 'nx-home-intro',
-  imports: [RouterLink, LinkDirective, RevealDirective, NxIcon, NxSectionHeading, NxTechVisual],
+  imports: [RouterLink, ButtonDirective, RevealDirective, NxIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative bg-white py-12 sm:py-16">
+    <section class="relative bg-ink-950 py-10 sm:py-14">
       <div class="nx-container">
-        <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div nxReveal>
-            <nx-section-heading
-              [title]="t.title"
-              tone="light"
-              [description]="t.description"
-            />
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4" nxReveal>
+            <h2 class="nx-h2 text-white">{{ t.title }}</h2>
+          </div>
 
-            <p class="mt-5 text-[0.92rem] leading-relaxed text-mist-600">
-              {{ t.body }}
-            </p>
+          <div class="lg:col-span-8" nxReveal nxRevealDelay="100">
+            <p class="text-lg font-semibold leading-relaxed text-white">{{ t.description }}</p>
+            <p class="mt-4 max-w-2xl leading-relaxed text-mist-300">{{ t.body }}</p>
 
-            <ul class="mt-8 space-y-5">
+            <ul class="mt-8 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 md:grid-cols-3">
               @for (item of highlights; track item.title) {
-                <li class="flex gap-4">
+                <li class="group bg-ink-950 p-6 transition-colors duration-300 hover:bg-ink-900">
                   <span
-                    class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600 ring-1 ring-brand-100"
+                    class="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-400/40 text-brand-400 transition-colors duration-300 group-hover:bg-brand-400 group-hover:text-ink-950"
                   >
-                    <nx-icon [name]="icon(item.icon)" [size]="17" />
+                    <nx-icon [name]="icon(item.icon)" [size]="20" />
                   </span>
-                  <div class="min-w-0">
-                    <p class="text-sm font-semibold text-ink-950">{{ item.title }}</p>
-                    <p class="mt-1 text-sm leading-relaxed text-mist-600">{{ item.text }}</p>
-                  </div>
+                  <h3 class="nx-h4 mt-5 text-white">{{ item.title }}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-mist-400">{{ item.text }}</p>
                 </li>
               }
             </ul>
 
-            <a nxLink routerLink="/about" class="mt-9 inline-flex text-sm">
+            <a nxButton="outline" routerLink="/about" class="mt-10">
               {{ t.linkLabel }}
-              <nx-icon name="arrowRight" [size]="15" />
+              <nx-icon name="arrowRight" [size]="16" />
             </a>
-          </div>
-
-          <div class="relative" nxReveal="right" nxRevealDelay="140">
-            <div class="overflow-hidden rounded-[1.5rem] border border-mist-200 bg-white shadow-[0_40px_90px_-60px_rgba(7,11,22,0.55)]">
-              <nx-tech-visual variant="network" tone="light" accent="iris" />
-            </div>
           </div>
         </div>
       </div>

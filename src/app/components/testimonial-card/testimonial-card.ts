@@ -30,7 +30,7 @@ import type { Testimonial } from '../../models/testimonial.model';
         }
         <span class="min-w-0">
           <span class="block truncate text-sm font-semibold text-ink-950">{{ testimonial().author }}</span>
-          <span class="block truncate text-xs text-mist-500">
+          <span class="block truncate text-xs text-mist-600">
             {{ testimonial().role }}, {{ testimonial().company }}
           </span>
         </span>

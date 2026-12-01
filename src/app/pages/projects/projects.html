@@ -15,7 +15,7 @@
             class="border-b-2 pb-1 text-sm font-medium transition-colors duration-300 hover:text-brand-400"
             [class.border-transparent]="active() !== category"
             [class.border-brand-500]="active() === category"
-            [class.text-mist-500]="active() !== category"
+            [class.text-mist-600]="active() !== category"
             [class.text-brand-600]="active() === category"
             [attr.aria-pressed]="active() === category"
             (click)="select(category)"
@@ -26,7 +26,7 @@
         }
       </div>
 
-      <p class="text-sm text-mist-500" aria-live="polite">
+      <p class="text-sm text-mist-600" aria-live="polite">
         Showing {{ filtered().length }}
         {{ filtered().length === 1 ? 'project' : 'projects' }}
       </p>

@@ -47,7 +47,6 @@ import {
   LucideSettings,
   LucideShieldCheck,
   LucideSmartphone,
-  LucideSparkles,
   LucideStar,
   LucideTarget,
   LucideTerminal,
@@ -113,7 +112,7 @@ export const ICONS = {
   settings: LucideSettings,
   shield: LucideShieldCheck,
   smartphone: LucideSmartphone,
-  sparkles: LucideSparkles,
+  handshake: LucideHeartHandshake,
   star: LucideStar,
   target: LucideTarget,
   terminal: LucideTerminal,
@@ -128,5 +127,5 @@ export type IconName = keyof typeof ICONS;
 
 /** Icon chosen by name in the admin system; unknown names get a neutral one. */
 export function iconByName(name: string): LucideIcon {
-  return Object.hasOwn(ICONS, name) ? ICONS[name as IconName] : ICONS.sparkles;
+  return Object.hasOwn(ICONS, name) ? ICONS[name as IconName] : ICONS.handshake;
 }

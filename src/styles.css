@@ -1,51 +1,58 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   MbunieTech design system, dark navy foundation, white surfaces,
-   blue accent.
+   MbunieTech design system: navy foundation, white surfaces, cyan
+   primary, blue-cyan accents. Flat, sharp-cornered, Raleway throughout.
    ========================================================================== */
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Raleway', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Raleway', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Ink, dark navy / black foundation */
-  --color-ink-950: #04070f;
-  --color-ink-900: #070b16;
-  --color-ink-850: #0a101f;
-  --color-ink-800: #0d1424;
-  --color-ink-700: #131c30;
-  --color-ink-600: #1c2740;
-  --color-ink-500: #2a3855;
+  /* Ink: the navy foundation, hero (800) down to the darkest band (950) */
+  --color-ink-950: #021d44;
+  --color-ink-900: #032557;
+  --color-ink-850: #043068;
+  --color-ink-800: #063a78;
+  --color-ink-700: #0a4a92;
+  --color-ink-600: #1260ad;
+  --color-ink-500: #2a78c0;
 
-  /* Mist, light surfaces & muted text */
-  --color-mist-50: #f7f9fc;
-  --color-mist-100: #eef2f8;
-  --color-mist-200: #e0e7f1;
-  --color-mist-300: #c6d0e0;
-  --color-mist-400: #94a1b8;
-  --color-mist-500: #66748c;
-  --color-mist-600: #47536a;
-  --color-mist-700: #2c3648;
+  /* Mist: blue-tinted greys for light surfaces and muted text */
+  --color-mist-50: #f4f8fc;
+  --color-mist-100: #e8f0f8;
+  --color-mist-200: #d6e2ef;
+  --color-mist-300: #b4c7dc;
+  --color-mist-400: #8ea6c2;
+  --color-mist-500: #7b95b3;
+  --color-mist-600: #4b6280;
+  --color-mist-700: #2c3f58;
 
-  /* Brand, electric blue */
-  --color-brand-50: #edf3ff;
-  --color-brand-100: #dbe6ff;
-  --color-brand-200: #b9cdff;
-  --color-brand-300: #8aa9ff;
-  --color-brand-400: #5a86ff;
-  --color-brand-500: #2f6bff;
-  --color-brand-600: #1b51ef;
-  --color-brand-700: #1640bd;
+  /* Brand: cyan. 400 is the signature #00DEFF; 600/700 are the deeper
+     steps that stay readable as text on white. */
+  --color-brand-50: #e6fcff;
+  --color-brand-100: #c2f7ff;
+  --color-brand-200: #8aeeff;
+  --color-brand-300: #4de6ff;
+  --color-brand-400: #00deff;
+  --color-brand-500: #00c4e3;
+  --color-brand-600: #00809a;
+  --color-brand-700: #00657a;
 
-  /* Iris, violet accent */
-  --color-iris-300: #c4b5fd;
-  --color-iris-400: #a78bfa;
-  --color-iris-500: #7c5cff;
-  --color-iris-600: #6242e6;
+  /* "iris" is the secondary accent slot: lighter steps of the same cyan-blue family */
+  --color-iris-300: #8aeeff;
+  --color-iris-400: #4de6ff;
+  --color-iris-500: #2a78c0;
+  --color-iris-600: #1260ad;
 
   /* Functional feedback */
   --color-danger: #e5484d;
+
+  /* Sharp, flat geometry: 3-8px radii only */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.5rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -83,27 +90,25 @@
   h4,
   h5 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   p,
   blockquote {
-    text-align: justify;
-    text-justify: inter-word;
     text-wrap: pretty;
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--color-brand-500) 40%, transparent);
-    color: #fff;
+    background-color: var(--color-brand-400);
+    color: var(--color-ink-950);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-brand-400);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 3px;
   }
 
   ::-webkit-scrollbar {
@@ -133,33 +138,35 @@
   }
 
   .nx-section {
-    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
     position: relative;
   }
 
   /* --- typography --------------------------------------------------- */
   .nx-h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 1.4rem + 3.8vw, 4.2rem);
-    line-height: 1.03;
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.1rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
   }
 
   .nx-h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.85rem, 1.3rem + 2vw, 2.85rem);
+    font-size: clamp(1.75rem, 1.25rem + 1.9vw, 2.6rem);
     line-height: 1.1;
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
   }
 
   .nx-h3 {
     font-family: var(--font-display);
     font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
     line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .nx-h4 {
@@ -171,7 +178,7 @@
   }
 
   .nx-lede {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.7;
   }
 
@@ -182,11 +189,12 @@
     justify-content: center;
     gap: 0.6rem;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 3px;
     font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     line-height: 1;
     padding: 1rem 1.6rem;
     cursor: pointer;
@@ -206,12 +214,28 @@
   }
 
   .nx-btn--primary {
-    background: var(--color-brand-600);
-    color: #fff;
+    background: var(--color-brand-400);
+    color: var(--color-ink-950);
   }
 
   .nx-btn--primary:hover {
-    background: var(--color-brand-700);
+    background: var(--color-brand-300);
+    transform: translateY(-2px);
+  }
+
+  .nx-btn--pill {
+    border-radius: 999px;
+  }
+
+  .nx-btn--outline {
+    background: transparent;
+    border-color: var(--color-brand-400);
+    color: #fff;
+  }
+
+  .nx-btn--outline:hover {
+    background: var(--color-brand-400);
+    color: var(--color-ink-950);
   }
 
   .nx-btn--on-dark {
@@ -271,10 +295,19 @@
     transform: translateX(5px);
   }
 
+  /* cyan fails contrast on white, so links on light surfaces use the deeper step */
+  :is(.bg-white, .bg-mist-50, .bg-mist-100) .nx-link {
+    color: var(--color-brand-700);
+  }
+
+  :is(.bg-white, .bg-mist-50, .bg-mist-100) .nx-link:hover {
+    color: var(--color-ink-950);
+  }
+
   /* --- surfaces ----------------------------------------------------- */
   .nx-card {
     position: relative;
-    border-radius: 1.25rem;
+    border-radius: 0.5rem;
     background: #fff;
     border: 1px solid var(--color-mist-200);
     transition:
@@ -284,17 +317,17 @@
   }
 
   .nx-card:hover {
-    box-shadow: 0 10px 24px -18px rgba(7, 11, 22, 0.3);
-    border-color: var(--color-brand-200);
+    border-color: var(--color-brand-400);
+    transform: translateY(-4px);
   }
 
   .nx-card-dark {
     background: var(--color-ink-900);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .nx-card-dark:hover {
-    border-color: rgba(90, 134, 255, 0.5);
+    border-color: var(--color-brand-400);
   }
 
   /* --- reveal animation (driven by nxReveal directive) --------------- */
@@ -363,31 +396,29 @@
   .nx-nav-link {
     position: relative;
     padding: 0.5rem 0.8rem;
-    border-radius: 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--color-mist-300);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fff;
     transition: color 0.25s ease;
   }
 
-  .nx-nav-link:hover {
-    color: #fff;
-  }
-
+  .nx-nav-link:hover,
   .nx-nav-link.is-active {
-    color: #fff;
+    color: var(--color-brand-400);
   }
 
-  .nx-nav-link.is-active::after {
+  /* the cyan tick above the active item, as on the reference header */
+  .nx-nav-link.is-active::before {
     content: '';
     position: absolute;
-    left: 0.8rem;
-    right: 0.8rem;
-    bottom: 0.1rem;
+    left: 50%;
+    top: -1.35rem;
+    width: 2.75rem;
     height: 2px;
-    border-radius: 2px;
-    background: var(--color-brand-500);
+    transform: translateX(-50%);
+    background: var(--color-brand-400);
   }
 
   /* --- form controls -------------------------------------------------- */
@@ -402,7 +433,7 @@
 
   .nx-field {
     width: 100%;
-    border-radius: 0.75rem;
+    border-radius: 0.375rem;
     border: 1px solid var(--color-mist-200);
     background: #fff;
     padding: 0.8rem 1rem;
@@ -422,7 +453,7 @@
   .nx-field:focus {
     outline: none;
     border-color: var(--color-brand-400);
-    box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.14);
+    box-shadow: 0 0 0 3px rgba(0, 222, 255, 0.28);
   }
 
   .nx-field[aria-invalid='true'] {
@@ -462,6 +493,173 @@
     color: var(--color-danger);
   }
 
+  /* --- per-service colour (set via --svc / --svc-bg / --svc-fg) ---- */
+  .nx-svc-card {
+    position: relative;
+    background: var(--color-ink-900);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 3px solid var(--svc);
+    transition:
+      transform 0.4s var(--ease-out-expo),
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .nx-svc-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--svc);
+    background: var(--color-ink-950);
+  }
+
+  .nx-svc-icon {
+    color: var(--svc);
+    border: 1px solid color-mix(in srgb, var(--svc) 45%, transparent);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .nx-svc-card:hover .nx-svc-icon {
+    background: var(--svc);
+    color: var(--color-ink-950);
+  }
+
+  .nx-svc-link {
+    color: var(--svc);
+  }
+
+  .nx-svc-card:hover .nx-svc-link nx-icon {
+    transform: translateX(5px);
+  }
+
+  /* full-width service section: navy / cyan / white tones from the home page */
+  .nx-svc-band {
+    background: var(--svc-bg);
+    color: var(--svc-fg);
+    border-top: 6px solid var(--svc-fg);
+  }
+
+  .nx-svc-band .nx-svc-tile {
+    background: var(--svc-fg);
+    color: var(--svc-bg);
+    border-color: transparent;
+  }
+
+  .nx-svc-band .nx-svc-btn {
+    background: var(--svc-fg);
+    color: var(--svc-bg);
+  }
+
+  .nx-svc-band .nx-svc-btn:hover {
+    background: var(--svc);
+    color: var(--color-ink-950);
+  }
+
+  .nx-svc-band .nx-svc-textlink,
+  .nx-svc-band .nx-svc-textlink:hover {
+    color: var(--svc-fg);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nx-svc-tile {
+    background: var(--svc-fg);
+    color: var(--svc-bg);
+  }
+
+  /* --- signature elements -------------------------------------------- */
+  /* eyebrow label with the cyan dash */
+  .nx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brand-400);
+  }
+
+  .nx-eyebrow::before {
+    content: '';
+    width: 2.8rem;
+    height: 3px;
+    background: var(--color-brand-400);
+  }
+
+  .nx-eyebrow--plain::before {
+    display: none;
+  }
+
+  .nx-eyebrow--light {
+    color: var(--color-brand-600);
+  }
+
+  .nx-eyebrow--light::before {
+    background: var(--color-brand-600);
+  }
+
+  /* plain navy gradient behind the hero */
+  .nx-hero-bg {
+    background-color: var(--color-ink-800);
+    background-image: linear-gradient(180deg, var(--color-ink-800), var(--color-ink-900));
+  }
+
+  /* the arched edge that lets the hero flow into the next band */
+  .nx-arch {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: clamp(1.5rem, 3.5vw, 3rem);
+    background: var(--arch-color, var(--color-ink-950));
+    clip-path: ellipse(75% 100% at 50% 100%);
+  }
+
+  /* floating device frames in the hero */
+  .nx-device {
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .nx-device__screen {
+    overflow: hidden;
+    border-radius: 0.25rem;
+    background: var(--color-ink-900);
+  }
+
+  .nx-float {
+    animation: nx-float 7s ease-in-out infinite;
+  }
+
+  /* continuous logo ticker */
+  .nx-marquee {
+    display: flex;
+    width: max-content;
+    gap: 4rem;
+    animation: nx-marquee 38s linear infinite;
+  }
+
+  .nx-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .nx-marquee-mask {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  /* top-of-page reading progress */
+  .nx-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    transform-origin: left;
+    background: var(--color-brand-400);
+    pointer-events: none;
+  }
+
   /* --- layout helpers ------------------------------------------------- */
   @media (min-width: 64rem) {
     .nx-order-first-lg {
@@ -476,7 +674,7 @@
     left: 0.75rem;
     z-index: 100;
     padding: 0.7rem 1.1rem;
-    border-radius: 999px;
+    border-radius: 3px;
     background: #fff;
     color: var(--color-ink-950);
     font-size: 0.875rem;
@@ -501,6 +699,22 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nx-marquee {
+  to {
+    transform: translateX(calc(-50% - 2rem));
   }
 }
 
@@ -533,6 +747,10 @@
   .nx-reveal[data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .nx-marquee {
+    animation: none;
   }
 }
 

@@ -10,7 +10,7 @@ import { HOME } from '../../../../data/page-content.data';
   imports: [RevealDirective, TestimonialCard, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="bg-white py-12 sm:py-16">
+    <section class="bg-white py-9 sm:py-12">
       <div class="nx-container">
         <div nxReveal>
           <nx-section-heading

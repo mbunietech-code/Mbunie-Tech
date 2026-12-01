@@ -11,8 +11,8 @@ import { NxIcon } from '../nx-icon/nx-icon';
   template: `
     <section class="relative overflow-hidden bg-ink-950">
 
-      <div class="nx-container relative py-12 sm:py-16">
-        <div class="nx-card-dark relative overflow-hidden rounded-[2rem] px-6 py-10 text-center sm:px-12 sm:py-12">
+      <div class="nx-container relative py-9 sm:py-12">
+        <div class="nx-card-dark relative overflow-hidden rounded-lg px-6 py-10 text-center sm:px-12 sm:py-12">
           <h2 class="nx-h2 mx-auto max-w-3xl text-white">{{ title() }}</h2>
           <p class="nx-lede text-center mx-auto mt-5 max-w-2xl text-mist-400">{{ description() }}</p>
 

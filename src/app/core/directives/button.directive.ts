@@ -1,6 +1,6 @@
 import { Directive, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'on-dark' | 'ghost-dark' | 'ghost-light';
+export type ButtonVariant = 'primary' | 'outline' | 'on-dark' | 'ghost-dark' | 'ghost-light';
 export type ButtonSize = 'sm' | 'md';
 
 /**
@@ -16,6 +16,7 @@ export type ButtonSize = 'sm' | 'md';
   host: {
     class: 'nx-btn',
     '[class.nx-btn--primary]': 'variant() === "primary"',
+    '[class.nx-btn--outline]': 'variant() === "outline"',
     '[class.nx-btn--on-dark]': 'variant() === "on-dark"',
     '[class.nx-btn--ghost-dark]': 'variant() === "ghost-dark"',
     '[class.nx-btn--ghost-light]': 'variant() === "ghost-light"',

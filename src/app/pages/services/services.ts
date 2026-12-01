@@ -1,3 +1,4 @@
+import { serviceStyle } from '../../core/service-colors';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonDirective, LinkDirective } from '../../core/directives/button.directive';
@@ -29,12 +30,23 @@ export class ServicesPage {
   protected readonly t = SERVICES_PAGE;
   protected readonly services = SERVICES;
 
+  protected readonly style = serviceStyle;
+
   protected isEven(index: number): boolean {
     return index % 2 === 0;
   }
 
   protected anchor(service: Service): string {
-    return `#${service.slug}`;
+    return `/services#${service.slug}`;
+  }
+
+  /** Smooth-scrolls to a service. A bare `#id` href would resolve against <base href="/"> and load the home page. */
+  protected go(event: Event, service: Service): void {
+    event.preventDefault();
+    const target = document.getElementById(service.slug);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(history.state, '', `/services#${service.slug}`);
   }
 
   protected techList(service: Service): string {

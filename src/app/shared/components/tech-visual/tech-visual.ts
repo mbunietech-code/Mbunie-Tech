@@ -23,31 +23,31 @@ interface Palette {
  * reliably in every browser.
  */
 const DARK: Palette = {
-  bg: '#0a101f',
-  bg2: '#0d1424',
+  bg: '#043068',
+  bg2: '#063a78',
   panel: 'rgba(255,255,255,0.045)',
   panel2: 'rgba(255,255,255,0.065)',
   stroke: 'rgba(255,255,255,0.14)',
-  muted: '#94a1b8',
-  accent: '#2f6bff',
-  accent2: '#5a86ff',
-  accentDeep: '#2f6bff',
+  muted: '#8ea6c2',
+  accent: '#00deff',
+  accent2: '#4de6ff',
+  accentDeep: '#00deff',
 };
 
 const LIGHT: Palette = {
-  bg: '#f7f9fc',
-  bg2: '#eef2f8',
+  bg: '#f4f8fc',
+  bg2: '#e8f0f8',
   panel: '#ffffff',
   panel2: '#ffffff',
-  stroke: 'rgba(7,11,22,0.12)',
-  muted: '#94a1b8',
-  accent: '#2f6bff',
-  accent2: '#5a86ff',
-  accentDeep: '#2f6bff',
+  stroke: 'rgba(2,29,68,0.14)',
+  muted: '#8ea6c2',
+  accent: '#00b4d2',
+  accent2: '#00deff',
+  accentDeep: '#00809a',
 };
 
-const IRIS_DARK: Partial<Palette> = { accent: '#7c5cff', accent2: '#a78bfa', accentDeep: '#7c5cff' };
-const IRIS_LIGHT: Partial<Palette> = { accent: '#6242e6', accent2: '#7c5cff', accentDeep: '#2f6bff' };
+const IRIS_DARK: Partial<Palette> = { accent: '#8aeeff', accent2: '#c2f7ff', accentDeep: '#4de6ff' };
+const IRIS_LIGHT: Partial<Palette> = { accent: '#1260ad', accent2: '#2a78c0', accentDeep: '#00809a' };
 
 interface Point {
   x: number;

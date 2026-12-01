@@ -10,7 +10,7 @@ import {
   LucideRocket,
   LucideSearch,
   LucideShieldCheck,
-  LucideSparkles,
+  LucideHeartHandshake,
   LucideTarget,
   LucideWrench,
 } from '@lucide/angular';
@@ -160,7 +160,7 @@ export const CORE_VALUES: Value[] = [
     title: 'Curiosity with intent',
     description:
       'Time is reserved each sprint for evaluating tools, patterns and workflows that make delivery faster.',
-    icon: LucideSparkles,
+    icon: LucideHeartHandshake,
   },
 ];
 

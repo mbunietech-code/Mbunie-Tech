@@ -135,7 +135,7 @@ return [
             'outcomes' => $list('Outcomes', 'outcome', 'label', ['value' => $req('Figure'), 'label' => $req('What it measures')]),
             'technologies' => $strings('Technologies'), 'services' => $strings('Services provided'),
             'image' => $image('Cover picture (optional)', 'Empty keeps the drawn illustration.'), 'visual' => $visuals,
-            'accent' => $select('Illustration colour', ['brand' => 'Blue', 'iris' => 'Violet']),
+            'accent' => $select('Illustration colour', ['brand' => 'Blue', 'iris' => 'Light blue']),
         ])]],
         'projects_page' => ['label' => 'Projects page headings', 'help' => 'Wording around the portfolio.', 'fields' => ['hero' => $heading('Top of the page'), 'cta' => $cta]],
         'project_detail' => ['label' => 'Case study page wording', 'help' => 'Headings used on every case study.', 'fields' => [

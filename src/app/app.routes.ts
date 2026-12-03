@@ -7,6 +7,8 @@ import { BRAND, PAGE_TITLES } from './data/site.data';
  * The shell (navbar + footer) is eager to avoid a flash of unstyled chrome.
  */
 export const routes: Routes = [
+  // The dashboard has its own shell, so it sits outside the public layout.
+  { path: 'admin', loadChildren: () => import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES) },
   {
     path: '',
     component: MainLayout,

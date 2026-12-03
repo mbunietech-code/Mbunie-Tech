@@ -1,0 +1,125 @@
+/**
+ * Everything the dashboard asks of the server. The contract is documented for
+ * backend developers in docs/ADMIN_API.md — change both together.
+ */
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+
+export type FieldType =
+  | 'text' | 'textarea' | 'email' | 'link' | 'image' | 'color' | 'number'
+  | 'toggle' | 'select' | 'icon' | 'slug' | 'strings' | 'group' | 'list';
+
+export interface Field {
+  type: FieldType;
+  label: string;
+  help?: string;
+  required?: boolean;
+  min?: number;
+  max?: number;
+  options?: Record<string, string>;
+  fields?: Record<string, Field>;
+  /** list: singular noun, and the child field used as each entry's heading */
+  item?: string;
+  title?: string;
+}
+
+export interface Section { label: string; help?: string; fields: Record<string, Field>; }
+
+export interface Schema {
+  siteUrl: string;
+  groups: Record<string, string[]>;
+  sections: Record<string, Section>;
+  icons: string[];
+}
+
+export type Data = Record<string, unknown>;
+export interface Content { key: string; data: Data; updatedAt: string | null; updatedBy: string | null; }
+export interface Version { id: number; createdAt: string; user: string | null; note: string | null; }
+export interface User { id: number; name: string; email: string; permissions: string[]; }
+
+export const MESSAGE_STATUSES = ['new', 'in_progress', 'replied', 'closed', 'spam'] as const;
+export type MessageStatus = (typeof MESSAGE_STATUSES)[number];
+
+export interface Message {
+  id: number; name: string; email: string; service: string | null; message: string;
+  status: MessageStatus; notes: string | null; createdAt: string;
+}
+
+export interface Account {
+  id: number; name: string; email: string; status: 'active' | 'invited' | 'suspended';
+  roles: Role[]; lastLoginAt: string | null;
+}
+export interface Role { id: number; name: string; }
+export interface Page<T> { data: T[]; meta: { currentPage: number; lastPage: number; total: number }; }
+
+export interface Overview {
+  counts: { newMessages: number; services: number; projects: number; products: number };
+  recentMessages: Message[];
+  recentActivity: { id: number; action: string; user: string | null; createdAt: string }[];
+}
+
+const BASE = '/api/admin';
+
+@Injectable()
+export class AdminApi {
+  private readonly http = inject(HttpClient);
+
+  private get<T>(path: string, params?: Record<string, string | number>): Promise<T> {
+    let query = new HttpParams();
+    for (const [key, value] of Object.entries(params ?? {})) if (value !== '') query = query.set(key, value);
+    return firstValueFrom(this.http.get<T>(BASE + path, { params: query }));
+  }
+  private post<T>(path: string, body: unknown = {}): Promise<T> {
+    return firstValueFrom(this.http.post<T>(BASE + path, body));
+  }
+  private put<T>(path: string, body: unknown): Promise<T> {
+    return firstValueFrom(this.http.put<T>(BASE + path, body));
+  }
+
+  csrf = () => this.get<void>('/csrf');
+  me = () => this.get<{ user: User }>('/me');
+  login = (email: string, password: string, remember: boolean) => this.post<{ user: User }>('/login', { email, password, remember });
+  logout = () => this.post<void>('/logout');
+  password = (body: { current_password: string; password: string; password_confirmation: string }) => this.put<void>('/password', body);
+
+  overview = () => this.get<Overview>('/overview');
+  schema = () => this.get<Schema>('/schema');
+  content = (key: string) => this.get<Content>(`/content/${key}`);
+  publish = (key: string, data: Data) => this.put<Content>(`/content/${key}`, { data });
+  versions = (key: string) => this.get<{ versions: Version[] }>(`/content/${key}/versions`);
+  restore = (key: string, id: number) => this.post<Content>(`/content/${key}/versions/${id}/restore`);
+  reset = (key: string) => this.post<Content>(`/content/${key}/reset`);
+  upload(file: File): Promise<{ url: string }> {
+    const body = new FormData();
+    body.append('file', file);
+    return this.post<{ url: string }>('/media', body);
+  }
+
+  messages = (params: { status: string; q: string; page: number }) => this.get<Page<Message>>('/messages', params);
+  updateMessage = (id: number, status: MessageStatus, notes: string) => this.put<Message>(`/messages/${id}`, { status, notes });
+
+  users = (params: { q: string; page: number }) => this.get<Page<Account>>('/users', params);
+  roles = () => this.get<{ data: Role[] }>('/roles');
+  invite = (name: string, email: string) => this.post<{ user: Account; inviteLink: string }>('/users', { name, email });
+  reinvite = (id: number) => this.post<{ inviteLink: string }>(`/users/${id}/invite`);
+  setStatus = (id: number, status: 'active' | 'suspended') => this.put<Account>(`/users/${id}/status`, { status });
+  setRoles = (id: number, roles: number[]) => this.put<Account>(`/users/${id}/roles`, { roles });
+}
+
+/** Field errors from a 422, keyed by path (e.g. `data.items.0.title`). */
+export function fieldErrors(error: unknown): Record<string, string> {
+  if (!(error instanceof HttpErrorResponse) || error.status !== 422) return {};
+  const errors = (error.error?.errors ?? {}) as Record<string, string | string[]>;
+  return Object.fromEntries(Object.entries(errors).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+}
+
+export function errorText(error: unknown): string {
+  if (!(error instanceof HttpErrorResponse)) return 'Something went wrong. Please try again.';
+  if (error.status === 0 || error.status >= 500) return 'The server cannot be reached. Check that the backend is running.';
+  if (error.status === 403) return error.error?.message ?? 'You do not have permission to do that.';
+  if (error.status === 419) return 'Your session expired. Reload the page and sign in again.';
+  if (error.status === 429) return 'Too many attempts. Wait a minute and try again.';
+  const first = Object.values(fieldErrors(error))[0];
+  return first ?? error.error?.message ?? `Request failed (${error.status}).`;
+}

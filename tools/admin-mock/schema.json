@@ -1,0 +1,1514 @@
+{
+    "siteUrl": "/",
+    "groups": {
+        "Whole website": [
+            "brand",
+            "appearance",
+            "navigation",
+            "contact_info",
+            "whatsapp",
+            "footer",
+            "seo"
+        ],
+        "Home page": [
+            "home",
+            "clients",
+            "why_us",
+            "process_steps",
+            "stats",
+            "testimonials"
+        ],
+        "Products, services and work": [
+            "products",
+            "products_page",
+            "services",
+            "services_page",
+            "projects",
+            "projects_page",
+            "project_detail"
+        ],
+        "About page": [
+            "about",
+            "team",
+            "milestones",
+            "core_values",
+            "approach"
+        ],
+        "Other pages": [
+            "contact_page",
+            "not_found"
+        ]
+    },
+    "sections": {
+        "brand": {
+            "label": "Company and logo",
+            "help": "Name, logo and short description.",
+            "fields": {
+                "name": {
+                    "type": "text",
+                    "label": "Company name",
+                    "required": true
+                },
+                "legalName": {
+                    "type": "text",
+                    "label": "Legal name (footer)",
+                    "required": true
+                },
+                "tagline": {
+                    "type": "text",
+                    "label": "Tagline"
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Footer description"
+                },
+                "logo": {
+                    "type": "image",
+                    "label": "Logo",
+                    "help": "Square works best. PNG, JPG or WebP, up to 3 MB."
+                }
+            }
+        },
+        "appearance": {
+            "label": "Accent colour",
+            "help": "The blue used for buttons and highlights.",
+            "fields": {
+                "accentColor": {
+                    "type": "color",
+                    "label": "Accent colour",
+                    "help": "Format #1b51ef. Leave empty to keep the original design."
+                }
+            }
+        },
+        "navigation": {
+            "label": "Menu",
+            "help": "Top menu links and buttons.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Menu links",
+                    "item": "link",
+                    "title": "label",
+                    "fields": {
+                        "label": {
+                            "type": "text",
+                            "label": "Label",
+                            "required": true
+                        },
+                        "path": {
+                            "type": "link",
+                            "label": "Goes to",
+                            "required": true
+                        }
+                    }
+                },
+                "ctaLabel": {
+                    "type": "text",
+                    "label": "Top-right button text",
+                    "required": true
+                },
+                "mobileCtaLabel": {
+                    "type": "text",
+                    "label": "Phone menu button text",
+                    "required": true
+                }
+            }
+        },
+        "contact_info": {
+            "label": "Contact details and social media",
+            "help": "Shown on the Contact page and footer.",
+            "fields": {
+                "email": {
+                    "type": "email",
+                    "label": "Email",
+                    "required": true
+                },
+                "phone": {
+                    "type": "text",
+                    "label": "Phone"
+                },
+                "location": {
+                    "type": "text",
+                    "label": "Address"
+                },
+                "hours": {
+                    "type": "text",
+                    "label": "Working hours"
+                },
+                "socials": {
+                    "type": "list",
+                    "label": "Social media",
+                    "item": "account",
+                    "title": "label",
+                    "fields": {
+                        "label": {
+                            "type": "text",
+                            "label": "Name",
+                            "required": true
+                        },
+                        "brand": {
+                            "type": "select",
+                            "label": "Icon",
+                            "options": {
+                                "github": "GitHub",
+                                "linkedin": "LinkedIn",
+                                "x": "X",
+                                "instagram": "Instagram"
+                            }
+                        },
+                        "url": {
+                            "type": "link",
+                            "label": "Profile address",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "whatsapp": {
+            "label": "WhatsApp button",
+            "help": "The floating chat button.",
+            "fields": {
+                "enabled": {
+                    "type": "toggle",
+                    "label": "Show the button"
+                },
+                "number": {
+                    "type": "text",
+                    "label": "WhatsApp number",
+                    "help": "With country code, for example 2557XXXXXXXX. While empty, the button opens the Contact page.",
+                    "pattern": "/^(\\+?[0-9 ]{10,18})?$/"
+                },
+                "message": {
+                    "type": "text",
+                    "label": "Opening message"
+                },
+                "label": {
+                    "type": "text",
+                    "label": "Button text",
+                    "required": true
+                }
+            }
+        },
+        "footer": {
+            "label": "Footer",
+            "help": "Link columns and closing lines.",
+            "fields": {
+                "columns": {
+                    "type": "list",
+                    "label": "Link columns",
+                    "item": "column",
+                    "title": "title",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Column title",
+                            "required": true
+                        },
+                        "links": {
+                            "type": "list",
+                            "label": "Links",
+                            "item": "link",
+                            "title": "label",
+                            "fields": {
+                                "label": {
+                                    "type": "text",
+                                    "label": "Label",
+                                    "required": true
+                                },
+                                "path": {
+                                    "type": "link",
+                                    "label": "Goes to",
+                                    "required": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "servicesTitle": {
+                    "type": "text",
+                    "label": "Services column title",
+                    "required": true
+                },
+                "contactTitle": {
+                    "type": "text",
+                    "label": "Contact column title",
+                    "required": true
+                },
+                "rights": {
+                    "type": "text",
+                    "label": "Copyright wording"
+                },
+                "note": {
+                    "type": "text",
+                    "label": "Closing line"
+                }
+            }
+        },
+        "seo": {
+            "label": "Search engines and tab titles",
+            "help": "Browser titles and the search description.",
+            "fields": {
+                "home": {
+                    "type": "text",
+                    "label": "Home title",
+                    "required": true
+                },
+                "about": {
+                    "type": "text",
+                    "label": "About title",
+                    "required": true
+                },
+                "services": {
+                    "type": "text",
+                    "label": "Services title",
+                    "required": true
+                },
+                "products": {
+                    "type": "text",
+                    "label": "Products title",
+                    "required": true
+                },
+                "projects": {
+                    "type": "text",
+                    "label": "Projects title",
+                    "required": true
+                },
+                "contact": {
+                    "type": "text",
+                    "label": "Contact title",
+                    "required": true
+                },
+                "description": {
+                    "type": "textarea",
+                    "label": "Search engine description"
+                }
+            }
+        },
+        "home": {
+            "label": "Home page headings",
+            "help": "Top banner, section headings, and which sections show.",
+            "fields": {
+                "hero": {
+                    "type": "group",
+                    "label": "Top banner",
+                    "fields": {
+                        "titleStart": {
+                            "type": "text",
+                            "label": "Heading, first part",
+                            "required": true
+                        },
+                        "titleHighlight": {
+                            "type": "text",
+                            "label": "Heading, coloured part"
+                        },
+                        "subtitle": {
+                            "type": "textarea",
+                            "label": "Text under the heading"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "primaryLink": {
+                            "type": "link",
+                            "label": "Main button goes to",
+                            "help": "A page on this site such as /contact, or a full https:// address."
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        },
+                        "secondaryLink": {
+                            "type": "link",
+                            "label": "Second button goes to",
+                            "help": "A page on this site such as /contact, or a full https:// address."
+                        }
+                    }
+                },
+                "intro": {
+                    "type": "group",
+                    "label": "Introduction",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "body": {
+                            "type": "textarea",
+                            "label": "Paragraph"
+                        },
+                        "linkLabel": {
+                            "type": "text",
+                            "label": "Link text",
+                            "required": true
+                        },
+                        "highlights": {
+                            "type": "list",
+                            "label": "Highlights",
+                            "item": "highlight",
+                            "title": "title",
+                            "fields": {
+                                "icon": {
+                                    "type": "icon",
+                                    "label": "Icon"
+                                },
+                                "title": {
+                                    "type": "text",
+                                    "label": "Title",
+                                    "required": true
+                                },
+                                "text": {
+                                    "type": "textarea",
+                                    "label": "Text"
+                                }
+                            }
+                        }
+                    }
+                },
+                "services": {
+                    "type": "group",
+                    "label": "Services preview",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "linkLabel": {
+                            "type": "text",
+                            "label": "Link text",
+                            "required": true
+                        }
+                    }
+                },
+                "why": {
+                    "type": "group",
+                    "label": "Why choose us",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "buttonLabel": {
+                            "type": "text",
+                            "label": "Button text",
+                            "required": true
+                        }
+                    }
+                },
+                "featured": {
+                    "type": "group",
+                    "label": "Featured projects",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "linkLabel": {
+                            "type": "text",
+                            "label": "Link text",
+                            "required": true
+                        }
+                    }
+                },
+                "process": {
+                    "type": "group",
+                    "label": "Process",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "stats": {
+                    "type": "group",
+                    "label": "Numbers",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        }
+                    }
+                },
+                "testimonials": {
+                    "type": "group",
+                    "label": "Testimonials",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action",
+                    "fields": {
+                        "visible": {
+                            "type": "toggle",
+                            "label": "Show this section"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "clients": {
+            "label": "Client names",
+            "help": "Names under the top banner. Empty hides the row.",
+            "fields": {
+                "items": {
+                    "type": "strings",
+                    "label": "Client names",
+                    "help": "One per line."
+                }
+            }
+        },
+        "why_us": {
+            "label": "Reasons to choose us",
+            "help": "The \"Why us\" list.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Reasons",
+                    "item": "reason",
+                    "title": "title",
+                    "fields": {
+                        "icon": {
+                            "type": "icon",
+                            "label": "Icon"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description"
+                        }
+                    }
+                }
+            }
+        },
+        "process_steps": {
+            "label": "Process steps",
+            "help": "Steps of how you work.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Steps",
+                    "item": "step",
+                    "title": "title",
+                    "fields": {
+                        "step": {
+                            "type": "text",
+                            "label": "Number, e.g. 01",
+                            "required": true
+                        },
+                        "icon": {
+                            "type": "icon",
+                            "label": "Icon"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description"
+                        }
+                    }
+                }
+            }
+        },
+        "stats": {
+            "label": "Numbers",
+            "help": "The animated figures. Use real ones.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Figures",
+                    "item": "figure",
+                    "title": "label",
+                    "fields": {
+                        "value": {
+                            "type": "number",
+                            "label": "Number",
+                            "required": true
+                        },
+                        "suffix": {
+                            "type": "text",
+                            "label": "After the number (+, %)"
+                        },
+                        "label": {
+                            "type": "text",
+                            "label": "Label",
+                            "required": true
+                        },
+                        "hint": {
+                            "type": "text",
+                            "label": "Small print"
+                        }
+                    }
+                }
+            }
+        },
+        "testimonials": {
+            "label": "Testimonials",
+            "help": "Client quotes. Publish only real ones, with permission.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Testimonials",
+                    "item": "testimonial",
+                    "title": "author",
+                    "fields": {
+                        "author": {
+                            "type": "text",
+                            "label": "Person",
+                            "required": true
+                        },
+                        "role": {
+                            "type": "text",
+                            "label": "Job title"
+                        },
+                        "company": {
+                            "type": "text",
+                            "label": "Company"
+                        },
+                        "initials": {
+                            "type": "text",
+                            "label": "Initials"
+                        },
+                        "rating": {
+                            "type": "number",
+                            "label": "Stars (1 to 5)",
+                            "min": 1,
+                            "max": 5
+                        },
+                        "photo": {
+                            "type": "image",
+                            "label": "Photo (optional)",
+                            "help": "PNG, JPG or WebP, up to 3 MB."
+                        },
+                        "quote": {
+                            "type": "textarea",
+                            "label": "Quote",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "products": {
+            "label": "Products",
+            "help": "Add, edit, order or hide your products.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Products",
+                    "item": "product",
+                    "title": "name",
+                    "fields": {
+                        "name": {
+                            "type": "text",
+                            "label": "Name",
+                            "required": true
+                        },
+                        "slug": {
+                            "type": "slug",
+                            "label": "Short ID",
+                            "from": "name"
+                        },
+                        "published": {
+                            "type": "toggle",
+                            "label": "Published on the website"
+                        },
+                        "summary": {
+                            "type": "textarea",
+                            "label": "Short description",
+                            "help": "Empty shows the \"coming soon\" text."
+                        },
+                        "features": {
+                            "type": "strings",
+                            "label": "Features",
+                            "help": "One per line."
+                        },
+                        "url": {
+                            "type": "link",
+                            "label": "Product website (optional)",
+                            "help": "A page on this site such as /contact, or a full https:// address."
+                        },
+                        "image": {
+                            "type": "image",
+                            "label": "Picture (optional)",
+                            "help": "PNG, JPG or WebP, up to 3 MB."
+                        }
+                    }
+                }
+            }
+        },
+        "products_page": {
+            "label": "Products page headings",
+            "help": "Wording around the product list.",
+            "fields": {
+                "hero": {
+                    "type": "group",
+                    "label": "Top of the page",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "comingSoon": {
+                    "type": "text",
+                    "label": "Text for products without a description",
+                    "required": true
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action at the bottom",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "services": {
+            "label": "Services",
+            "help": "Your services, also listed in the footer and contact form.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Services",
+                    "item": "service",
+                    "title": "title",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Name",
+                            "required": true
+                        },
+                        "slug": {
+                            "type": "slug",
+                            "label": "Short ID",
+                            "from": "title"
+                        },
+                        "icon": {
+                            "type": "icon",
+                            "label": "Icon"
+                        },
+                        "visual": {
+                            "type": "select",
+                            "label": "Illustration",
+                            "options": {
+                                "dashboard": "Dashboard",
+                                "mobile": "Mobile",
+                                "design": "Design",
+                                "cloud": "Cloud",
+                                "network": "Network"
+                            }
+                        },
+                        "summary": {
+                            "type": "textarea",
+                            "label": "Short description"
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Full description"
+                        },
+                        "benefits": {
+                            "type": "strings",
+                            "label": "Benefits",
+                            "help": "One per line."
+                        },
+                        "technologies": {
+                            "type": "strings",
+                            "label": "Technologies",
+                            "help": "One per line."
+                        },
+                        "deliverables": {
+                            "type": "strings",
+                            "label": "Deliverables",
+                            "help": "One per line."
+                        }
+                    }
+                }
+            }
+        },
+        "services_page": {
+            "label": "Services page headings",
+            "help": "Wording around the services.",
+            "fields": {
+                "hero": {
+                    "type": "group",
+                    "label": "Top of the page",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "discussLabel": {
+                    "type": "text",
+                    "label": "Button on each service",
+                    "required": true
+                },
+                "relatedLabel": {
+                    "type": "text",
+                    "label": "Link on each service",
+                    "required": true
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action at the bottom",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "projects": {
+            "label": "Projects and case studies",
+            "help": "Your portfolio. \"Featured\" ones appear on the home page (first three).",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Projects",
+                    "item": "project",
+                    "title": "title",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Name",
+                            "required": true
+                        },
+                        "slug": {
+                            "type": "slug",
+                            "label": "Web address ID",
+                            "from": "title"
+                        },
+                        "client": {
+                            "type": "text",
+                            "label": "Client"
+                        },
+                        "category": {
+                            "type": "text",
+                            "label": "Category",
+                            "required": true,
+                            "help": "The filter buttons are built from these, e.g. Web, Mobile."
+                        },
+                        "year": {
+                            "type": "number",
+                            "label": "Year",
+                            "required": true,
+                            "min": 1990,
+                            "max": 2100
+                        },
+                        "featured": {
+                            "type": "toggle",
+                            "label": "Featured on the home page"
+                        },
+                        "summary": {
+                            "type": "textarea",
+                            "label": "One-line summary"
+                        },
+                        "challenge": {
+                            "type": "textarea",
+                            "label": "Challenge"
+                        },
+                        "solution": {
+                            "type": "textarea",
+                            "label": "Solution"
+                        },
+                        "outcomes": {
+                            "type": "list",
+                            "label": "Outcomes",
+                            "item": "outcome",
+                            "title": "label",
+                            "fields": {
+                                "value": {
+                                    "type": "text",
+                                    "label": "Figure",
+                                    "required": true
+                                },
+                                "label": {
+                                    "type": "text",
+                                    "label": "What it measures",
+                                    "required": true
+                                }
+                            }
+                        },
+                        "technologies": {
+                            "type": "strings",
+                            "label": "Technologies",
+                            "help": "One per line."
+                        },
+                        "services": {
+                            "type": "strings",
+                            "label": "Services provided",
+                            "help": "One per line."
+                        },
+                        "image": {
+                            "type": "image",
+                            "label": "Cover picture (optional)",
+                            "help": "Empty keeps the drawn illustration."
+                        },
+                        "visual": {
+                            "type": "select",
+                            "label": "Illustration",
+                            "options": {
+                                "dashboard": "Dashboard",
+                                "mobile": "Mobile",
+                                "design": "Design",
+                                "cloud": "Cloud",
+                                "network": "Network"
+                            }
+                        },
+                        "accent": {
+                            "type": "select",
+                            "label": "Illustration colour",
+                            "options": {
+                                "brand": "Blue",
+                                "iris": "Light blue"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "projects_page": {
+            "label": "Projects page headings",
+            "help": "Wording around the portfolio.",
+            "fields": {
+                "hero": {
+                    "type": "group",
+                    "label": "Top of the page",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action at the bottom",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "project_detail": {
+            "label": "Case study page wording",
+            "help": "Headings used on every case study.",
+            "fields": {
+                "challengeTitle": {
+                    "type": "text",
+                    "label": "Challenge heading",
+                    "required": true
+                },
+                "solutionTitle": {
+                    "type": "text",
+                    "label": "Solution heading",
+                    "required": true
+                },
+                "outcomesTitle": {
+                    "type": "text",
+                    "label": "Outcomes heading",
+                    "required": true
+                },
+                "technologyTitle": {
+                    "type": "text",
+                    "label": "Technology heading",
+                    "required": true
+                },
+                "servicesTitle": {
+                    "type": "text",
+                    "label": "Services heading",
+                    "required": true
+                },
+                "buttonLabel": {
+                    "type": "text",
+                    "label": "Button text",
+                    "required": true
+                },
+                "moreTitle": {
+                    "type": "text",
+                    "label": "Related projects heading",
+                    "required": true
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action at the bottom",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "about": {
+            "label": "About page wording",
+            "help": "Introduction, mission, vision and headings.",
+            "fields": {
+                "hero": {
+                    "type": "group",
+                    "label": "Top of the page",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "overview": {
+                    "type": "group",
+                    "label": "Company overview",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "body": {
+                            "type": "textarea",
+                            "label": "Paragraph"
+                        },
+                        "facts": {
+                            "type": "list",
+                            "label": "Key facts",
+                            "item": "fact",
+                            "title": "label",
+                            "fields": {
+                                "label": {
+                                    "type": "text",
+                                    "label": "Label",
+                                    "required": true
+                                },
+                                "value": {
+                                    "type": "text",
+                                    "label": "Value",
+                                    "required": true
+                                }
+                            }
+                        }
+                    }
+                },
+                "mission": {
+                    "type": "group",
+                    "label": "Mission",
+                    "fields": {
+                        "title": {
+                            "type": "textarea",
+                            "label": "Statement",
+                            "required": true
+                        },
+                        "body": {
+                            "type": "textarea",
+                            "label": "Explanation"
+                        }
+                    }
+                },
+                "vision": {
+                    "type": "group",
+                    "label": "Vision",
+                    "fields": {
+                        "title": {
+                            "type": "textarea",
+                            "label": "Statement",
+                            "required": true
+                        },
+                        "body": {
+                            "type": "textarea",
+                            "label": "Explanation"
+                        }
+                    }
+                },
+                "timelineTitle": {
+                    "type": "text",
+                    "label": "History heading",
+                    "required": true
+                },
+                "values": {
+                    "type": "group",
+                    "label": "Values heading",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "approach": {
+                    "type": "group",
+                    "label": "Approach heading",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "team": {
+                    "type": "group",
+                    "label": "Team heading",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        }
+                    }
+                },
+                "cta": {
+                    "type": "group",
+                    "label": "Call to action at the bottom",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Heading",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "text",
+                            "label": "Supporting line"
+                        },
+                        "primaryLabel": {
+                            "type": "text",
+                            "label": "Main button",
+                            "required": true
+                        },
+                        "secondaryLabel": {
+                            "type": "text",
+                            "label": "Second button",
+                            "required": true
+                        }
+                    }
+                }
+            }
+        },
+        "team": {
+            "label": "Team",
+            "help": "People shown on the About page. Separate from staff accounts.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Team members",
+                    "item": "person",
+                    "title": "name",
+                    "fields": {
+                        "name": {
+                            "type": "text",
+                            "label": "Name",
+                            "required": true
+                        },
+                        "role": {
+                            "type": "text",
+                            "label": "Job title"
+                        },
+                        "initials": {
+                            "type": "text",
+                            "label": "Initials"
+                        },
+                        "photo": {
+                            "type": "image",
+                            "label": "Photo (optional)",
+                            "help": "PNG, JPG or WebP, up to 3 MB."
+                        },
+                        "bio": {
+                            "type": "textarea",
+                            "label": "Short biography"
+                        },
+                        "expertise": {
+                            "type": "strings",
+                            "label": "Skills",
+                            "help": "One per line."
+                        }
+                    }
+                }
+            }
+        },
+        "milestones": {
+            "label": "Company history",
+            "help": "The timeline.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Milestones",
+                    "item": "milestone",
+                    "title": "title",
+                    "fields": {
+                        "year": {
+                            "type": "text",
+                            "label": "Year",
+                            "required": true
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description"
+                        }
+                    }
+                }
+            }
+        },
+        "core_values": {
+            "label": "Core values",
+            "help": "What the company stands for.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Values",
+                    "item": "value",
+                    "title": "title",
+                    "fields": {
+                        "icon": {
+                            "type": "icon",
+                            "label": "Icon"
+                        },
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description"
+                        }
+                    }
+                }
+            }
+        },
+        "approach": {
+            "label": "Approach",
+            "help": "How you work with technology.",
+            "fields": {
+                "items": {
+                    "type": "list",
+                    "label": "Principles",
+                    "item": "principle",
+                    "title": "title",
+                    "fields": {
+                        "title": {
+                            "type": "text",
+                            "label": "Title",
+                            "required": true
+                        },
+                        "description": {
+                            "type": "textarea",
+                            "label": "Description"
+                        }
+                    }
+                }
+            }
+        },
+        "contact_page": {
+            "label": "Contact page wording",
+            "help": "Form headings and messages.",
+            "fields": {
+                "title": {
+                    "type": "text",
+                    "label": "Heading",
+                    "required": true
+                },
+                "subtitle": {
+                    "type": "text",
+                    "label": "Supporting line"
+                },
+                "formTitle": {
+                    "type": "text",
+                    "label": "Form heading",
+                    "required": true
+                },
+                "formNote": {
+                    "type": "text",
+                    "label": "Form note"
+                },
+                "messagePlaceholder": {
+                    "type": "text",
+                    "label": "Hint inside the message box"
+                },
+                "consent": {
+                    "type": "text",
+                    "label": "Consent sentence",
+                    "required": true
+                },
+                "buttonLabel": {
+                    "type": "text",
+                    "label": "Send button",
+                    "required": true
+                },
+                "footnote": {
+                    "type": "text",
+                    "label": "Note beside the button"
+                },
+                "successTitle": {
+                    "type": "text",
+                    "label": "Thank-you heading",
+                    "required": true
+                },
+                "successText": {
+                    "type": "text",
+                    "label": "Thank-you text"
+                }
+            }
+        },
+        "not_found": {
+            "label": "\"Page not found\"",
+            "help": "Shown for wrong addresses.",
+            "fields": {
+                "title": {
+                    "type": "text",
+                    "label": "Heading",
+                    "required": true
+                },
+                "description": {
+                    "type": "text",
+                    "label": "Text"
+                }
+            }
+        }
+    },
+    "icons": [
+        "arrowRight",
+        "award",
+        "boxes",
+        "briefcase",
+        "calendar",
+        "check",
+        "circleCheck",
+        "clock",
+        "cloud",
+        "code",
+        "compass",
+        "cpu",
+        "database",
+        "eye",
+        "flask",
+        "gauge",
+        "gitBranch",
+        "globe",
+        "heart",
+        "home",
+        "info",
+        "layers",
+        "lightbulb",
+        "mail",
+        "mapPin",
+        "message",
+        "monitor",
+        "network",
+        "palette",
+        "phone",
+        "rocket",
+        "search",
+        "send",
+        "settings",
+        "shield",
+        "smartphone",
+        "handshake",
+        "star",
+        "target",
+        "terminal",
+        "trendingUp",
+        "users",
+        "workflow",
+        "wrench",
+        "zap"
+    ]
+}

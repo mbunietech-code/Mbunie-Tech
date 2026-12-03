@@ -1,0 +1,34 @@
+import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
+import type { Routes } from '@angular/router';
+import { AdminApi } from './admin-api';
+import { expiredSession, signedIn } from './session';
+
+/** The dashboard is a separate lazy bundle: public visitors never download it. */
+export const ADMIN_ROUTES: Routes = [
+  {
+    path: '',
+    providers: [
+      provideHttpClient(
+        withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' }),
+        withInterceptors([expiredSession]),
+      ),
+      AdminApi,
+    ],
+    children: [
+      { path: 'login', title: 'Sign in | Admin', loadComponent: () => import('./pages/login').then((m) => m.LoginPage) },
+      {
+        path: '',
+        canActivate: [signedIn],
+        loadComponent: () => import('./admin-layout').then((m) => m.AdminLayout),
+        children: [
+          { path: '', title: 'Dashboard | Admin', loadComponent: () => import('./pages/overview').then((m) => m.OverviewPage) },
+          { path: 'content/:key', title: 'Edit content | Admin', loadComponent: () => import('./pages/content').then((m) => m.ContentPage) },
+          { path: 'messages', title: 'Messages | Admin', loadComponent: () => import('./pages/messages').then((m) => m.MessagesPage) },
+          { path: 'users', title: 'Users | Admin', loadComponent: () => import('./pages/users').then((m) => m.UsersPage) },
+          { path: 'account', title: 'My account | Admin', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
+          { path: '**', redirectTo: '' },
+        ],
+      },
+    ],
+  },
+];

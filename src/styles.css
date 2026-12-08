@@ -602,7 +602,13 @@
   /* plain navy gradient behind the hero */
   .nx-hero-bg {
     background-color: var(--color-ink-800);
-    background-image: linear-gradient(180deg, var(--color-ink-800), var(--color-ink-900));
+    /* the network photo sits under a navy veil that keeps the original gradient's tone */
+    background-image:
+      linear-gradient(180deg, rgba(6, 58, 120, 0.42), rgba(3, 37, 87, 0.62)),
+      url('/images/bg-network.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   /* the arched edge that lets the hero flow into the next band */
@@ -759,5 +765,363 @@
   .nx-reveal[data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Admin dashboard (/admin). Additive: nothing above is changed.
+   ========================================================================== */
+@layer components {
+  .adm-card {
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-mist-200);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(2, 29, 68, 0.05), 0 4px 16px -8px rgba(2, 29, 68, 0.08);
+  }
+
+  .adm-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-ink-950);
+  }
+
+  .adm-sub {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--color-mist-600);
+  }
+
+  .adm-section-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-mist-600);
+  }
+
+  /* status badges */
+  .adm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+    background: var(--color-mist-100);
+    color: var(--color-mist-700);
+  }
+  .adm-badge::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .adm-badge--new,
+  .adm-badge--invited { background: #fff4d6; color: #8a5a00; }
+  .adm-badge--in_progress { background: #e0ecff; color: #1250b0; }
+  .adm-badge--replied,
+  .adm-badge--active { background: #dcf7e8; color: #0b6b3a; }
+  .adm-badge--closed { background: var(--color-mist-100); color: var(--color-mist-700); }
+  .adm-badge--spam,
+  .adm-badge--suspended { background: #fde4e5; color: #b3242a; }
+
+  .adm-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--color-ink-900);
+    color: var(--color-brand-400);
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .adm-iconbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.375rem;
+    color: var(--color-mist-600);
+    font-size: 1rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .adm-iconbtn:hover:not(:disabled) { background: var(--color-mist-100); color: var(--color-ink-950); }
+  .adm-iconbtn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .adm-linkbtn {
+    border-radius: 0.375rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-brand-700);
+    transition: background-color 0.15s ease;
+  }
+  .adm-linkbtn:hover:not(:disabled) { background: var(--color-brand-50); }
+  .adm-linkbtn--danger { color: #b3242a; }
+  .adm-linkbtn--danger:hover:not(:disabled) { background: #fde4e5; }
+
+  .adm-tab {
+    border-radius: 999px;
+    border: 1px solid var(--color-mist-200);
+    background: #fff;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--color-mist-700);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .adm-tab:hover { border-color: var(--color-brand-500); }
+  .adm-tab[aria-pressed='true'] { background: var(--color-ink-950); border-color: var(--color-ink-950); color: #fff; }
+
+  /* on/off switch used for toggles */
+  .adm-switch {
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 1.4rem;
+    appearance: none;
+    border-radius: 999px;
+    background: var(--color-mist-300);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .adm-switch::after {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s var(--ease-out-expo);
+  }
+  .adm-switch:checked { background: var(--color-brand-600); }
+  .adm-switch:checked::after { transform: translateX(1.1rem); }
+  .adm-switch:focus-visible { outline: 3px solid rgba(0, 222, 255, 0.5); outline-offset: 2px; }
+
+  .adm-toast {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    max-width: min(26rem, calc(100vw - 2rem));
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--color-brand-500);
+    background: var(--color-ink-950);
+    color: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 12px 32px -8px rgba(2, 29, 68, 0.45);
+    animation: adm-in 0.3s var(--ease-out-expo);
+  }
+  .adm-toast--error { border-left-color: var(--color-danger); }
+  @keyframes adm-in { from { opacity: 0; transform: translateY(0.75rem); } }
+
+  .adm-skeleton {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--color-mist-100), var(--color-mist-50), var(--color-mist-100));
+    background-size: 200% 100%;
+    animation: adm-shimmer 1.3s linear infinite;
+  }
+  @keyframes adm-shimmer { to { background-position: -200% 0; } }
+
+  /* keyboard focus that is visible on both the dark sidebar and white cards */
+  .adm-root :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid rgba(0, 222, 255, 0.6);
+    outline-offset: 2px;
+  }
+}
+
+/* Dark navy sections: network photo under a navy veil so text keeps its contrast. */
+@layer components {
+  .nx-photo-bg {
+    background-image:
+      linear-gradient(rgba(2, 29, 68, 0.5), rgba(2, 29, 68, 0.72)),
+      url('/images/bg-network.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Calm picture for sections that carry a lot of reading (footer, call-to-action, intro). */
+@layer components {
+  .nx-photo-bg--calm {
+    background-image:
+      linear-gradient(180deg, rgba(2, 29, 68, 0.55), rgba(2, 29, 68, 0.7)),
+      url('/images/bg-earth.jpg');
+    background-position: center 65%;
+  }
+
+  /* the footer carries small print, so it gets a deeper veil */
+  .nx-photo-bg--calm.nx-photo-bg--deep {
+    background-image:
+      linear-gradient(180deg, rgba(2, 29, 68, 0.72), rgba(2, 21, 52, 0.9)),
+      url('/images/bg-earth.jpg');
+  }
+}
+
+/* ==========================================================================
+   Motion polish. CSS only, and switched off for people who ask for less motion.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* light sweep across primary buttons */
+  .nx-btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+  .nx-btn--primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+  }
+  .nx-btn--primary:hover::after { transform: translateX(120%); transition: transform 0.8s var(--ease-out-expo); }
+
+  /* arrows nudge forward */
+  .nx-btn svg { transition: transform 0.35s var(--ease-out-expo); }
+  .nx-btn:hover svg { transform: translateX(4px); }
+
+  /* the highlighted words in hero headlines breathe softly */
+  .nx-h1 .text-brand-400 { animation: nx-glow 4.5s ease-in-out infinite; }
+
+  /* the chat button asks for attention, gently */
+  .nx-pulse { animation: nx-ring 3.2s ease-out infinite; }
+
+  /* cards: icons lift a little when the card is hovered */
+  .nx-card svg, .nx-card-dark svg { transition: transform 0.4s var(--ease-out-expo); }
+  .nx-card:hover svg, .nx-card-dark:hover svg { transform: translateY(-3px) scale(1.08); }
+
+  /* the main hero device fades in with a slight scale (the floating ones keep their float) */
+  .nx-device:not(.nx-float) { animation: nx-pop 1s var(--ease-out-expo) both; }
+
+  @keyframes nx-glow {
+    0%, 100% { text-shadow: 0 0 0 rgba(0, 222, 255, 0); }
+    50% { text-shadow: 0 0 28px rgba(0, 222, 255, 0.55); }
+  }
+  @keyframes nx-ring {
+    0% { box-shadow: 0 0 0 0 rgba(18, 140, 74, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 16px rgba(18, 140, 74, 0); }
+  }
+  @keyframes nx-pop {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  }
+}
+
+/* Motion inside the drawn illustrations (hero devices, service covers). */
+@media (prefers-reduced-motion: no-preference) {
+  .nx-v-line, .nx-v-area, .nx-v-dot, .nx-v-bar, .nx-v-spin, .nx-v-beat, .nx-v-ring, .nx-v-node { transform-box: fill-box; transform-origin: center; }
+
+  /* chart: the line draws itself, the area fills in, the end point pulses; repeats every 9s */
+  .nx-v-line { stroke-dasharray: 1; animation: nx-v-draw 9s ease-in-out infinite; }
+  .nx-v-area { animation: nx-v-fill 9s ease-in-out infinite; }
+  .nx-v-dot { animation: nx-v-dot 9s ease-in-out infinite; }
+  .nx-v-bar { transform-origin: left center; animation: nx-v-bar 9s ease-in-out infinite; }
+
+  /* network: orbits turn, the hub beats, satellites pulse in turn, links carry a moving pulse */
+  .nx-v-spin { animation: nx-v-spin 40s linear infinite; }
+  .nx-v-spin--rev { animation-direction: reverse; animation-duration: 60s; }
+  .nx-v-beat { animation: nx-v-beat 3s ease-in-out infinite; }
+  .nx-v-ring { animation: nx-v-ring 3s ease-out infinite; }
+  .nx-v-node { animation: nx-v-node 3.5s ease-in-out infinite; }
+  .nx-v-flow { stroke-dasharray: 5 9; animation: nx-v-flow 1.6s linear infinite; }
+
+  @keyframes nx-v-draw { 0% { stroke-dashoffset: 1; } 30%, 100% { stroke-dashoffset: 0; } }
+  @keyframes nx-v-fill { 0%, 12% { opacity: 0; } 35%, 100% { opacity: 1; } }
+  @keyframes nx-v-dot { 0%, 28% { opacity: 0; transform: scale(0.4); } 36% { opacity: 1; transform: scale(1.8); } 46%, 100% { opacity: 1; transform: scale(1); } }
+  @keyframes nx-v-bar { 0% { transform: scaleX(0.2); } 22%, 100% { transform: scaleX(1); } }
+  @keyframes nx-v-spin { to { transform: rotate(360deg); } }
+  @keyframes nx-v-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  @keyframes nx-v-ring { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+  @keyframes nx-v-node { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes nx-v-flow { to { stroke-dashoffset: -14; } }
+}
+
+/* ==========================================================================
+   Interaction polish: page entrance, cursor light on cards, hero tilt, press feedback,
+   selection and scrollbar colours.
+   ========================================================================== */
+::selection { background: var(--color-brand-400); color: var(--color-ink-950); }
+
+@media (hover: hover) and (pointer: fine) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) var(--color-ink-950); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* each page fades in when you navigate to it */
+  #main-content > router-outlet + * { animation: nx-page-in 0.55s var(--ease-out-expo) both; }
+  @keyframes nx-page-in { from { opacity: 0; } }
+
+  /* a soft light follows the cursor across a card (position set by MainLayout) */
+  .nx-card, .nx-card-dark { position: relative; }
+  .nx-card::before, .nx-card-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 222, 255, 0.13), transparent 62%);
+    transition: opacity 0.35s ease;
+  }
+  .nx-card:hover::before, .nx-card-dark:hover::before { opacity: 1; }
+
+  /* hero artwork leans toward the cursor */
+  .nx-tilt {
+    transform: perspective(1400px) rotateY(calc(var(--tx, 0) * 4deg)) rotateX(calc(var(--ty, 0) * -3deg));
+    transition: transform 0.4s ease-out;
+  }
+
+  /* buttons give a little when pressed */
+  .nx-btn:active { transform: scale(0.97); }
+
+  /* the call-to-action panel glows slowly */
+  nx-cta-band .nx-card-dark { animation: nx-cta-glow 5s ease-in-out infinite; }
+  @keyframes nx-cta-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 222, 255, 0); border-color: rgba(0, 222, 255, 0.35); }
+    50% { box-shadow: 0 0 36px -6px rgba(0, 222, 255, 0.35); border-color: rgba(0, 222, 255, 0.8); }
+  }
+}
+
+/* One picture shared by the call-to-action band and the footer: it stays put while the page
+   scrolls past, so the two sections show the same sky with no seam between them. */
+@layer components {
+  .nx-photo-bg--one {
+    background-image:
+      linear-gradient(180deg, rgba(2, 29, 68, 0.62), rgba(2, 21, 52, 0.82)),
+      url('/images/bg-earth.jpg');
+    background-position: center 70%;
+    background-attachment: fixed;
+  }
+
+  /* touch browsers handle fixed backgrounds badly, so there the picture scrolls with the page */
+  @media (hover: none), (max-width: 1023px) {
+    .nx-photo-bg--one { background-attachment: scroll; }
+  }
+}
+
+/* Starts as the exact navy of the hero's curved edge, then lets the picture appear, so the two meet without a step. */
+@layer components {
+  .nx-photo-bg--melt {
+    background-image:
+      linear-gradient(180deg, var(--color-ink-950) 0, rgba(2, 29, 68, 0.55) 220px, rgba(2, 29, 68, 0.7) 100%),
+      url('/images/bg-earth.jpg');
+    background-position: center 65%;
   }
 }

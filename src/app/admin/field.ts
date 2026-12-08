@@ -29,8 +29,8 @@ export function blank(field: Field): unknown {
     @let f = field();
     @switch (f.type) {
       @case ('group') {
-        <fieldset class="rounded-lg border border-mist-200 bg-white p-4">
-          <legend class="px-1 text-sm font-extrabold uppercase tracking-wide">{{ f.label }}</legend>
+        <fieldset class="adm-card min-w-0 p-4 sm:p-5">
+          <legend class="adm-section-title px-1">{{ f.label }}</legend>
           <div class="space-y-4">
             @for (child of children(); track child[0]) {
               <nx-admin-field [field]="child[1]" [parent]="object()" [name]="child[0]" [path]="path() + '.' + child[0]" [errors]="errors()" [icons]="icons()" (changed)="changed.emit()" />
@@ -39,21 +39,23 @@ export function blank(field: Field): unknown {
         </fieldset>
       }
       @case ('list') {
-        <fieldset class="rounded-lg border border-mist-200 bg-mist-50 p-3 sm:p-4">
-          <legend class="px-1 text-sm font-extrabold uppercase tracking-wide">{{ f.label }} ({{ items().length }})</legend>
+        <fieldset class="min-w-0 rounded-lg border border-mist-200 bg-mist-100/60 p-3 sm:p-4">
+          <legend class="adm-section-title px-1">{{ f.label }} ({{ items().length }})</legend>
           <ul class="space-y-2">
             @for (item of items(); track item; let i = $index; let last = $last) {
-              <li class="rounded-lg border bg-white" [class.border-danger]="hasError(i)" [class.border-mist-200]="!hasError(i)">
+              <li class="rounded-lg border bg-white shadow-sm" [class.border-danger]="hasError(i)" [class.border-mist-200]="!hasError(i)">
                 <div class="flex items-center gap-1 p-2">
-                  <button type="button" class="min-h-10 min-w-0 flex-1 truncate px-2 text-left text-sm font-bold" (click)="toggleOpen(item)" [attr.aria-expanded]="isOpen(item) || hasError(i)">
-                    {{ isOpen(item) || hasError(i) ? '▾' : '▸' }} {{ heading(item, i) }}
+                  <button type="button" class="flex min-h-10 min-w-0 flex-1 items-center gap-3 rounded px-2 text-left text-sm font-bold hover:bg-mist-50" (click)="toggleOpen(item)" [attr.aria-expanded]="isOpen(item) || hasError(i)">
+                    <span class="flex h-6 w-6 flex-none items-center justify-center rounded bg-mist-100 text-xs text-mist-700">{{ i + 1 }}</span>
+                    <span class="truncate">{{ heading(item, i) }}</span>
+                    <nx-icon class="ml-auto flex-none text-mist-500" [name]="isOpen(item) || hasError(i) ? 'chevronDown' : 'chevronRight'" [size]="16" />
                   </button>
-                  <button type="button" class="h-10 w-10 rounded hover:bg-mist-100 disabled:opacity-30" [disabled]="i === 0" (click)="move(i, -1)" aria-label="Move up">↑</button>
-                  <button type="button" class="h-10 w-10 rounded hover:bg-mist-100 disabled:opacity-30" [disabled]="last" (click)="move(i, 1)" aria-label="Move down">↓</button>
-                  <button type="button" class="h-10 rounded px-3 text-sm font-bold text-danger hover:bg-mist-100" (click)="remove(i)">Remove</button>
+                  <button type="button" class="adm-iconbtn" [disabled]="i === 0" (click)="move(i, -1)" aria-label="Move up" title="Move up">↑</button>
+                  <button type="button" class="adm-iconbtn" [disabled]="last" (click)="move(i, 1)" aria-label="Move down" title="Move down">↓</button>
+                  <button type="button" class="adm-linkbtn adm-linkbtn--danger" (click)="remove(i)">Remove</button>
                 </div>
                 @if (isOpen(item) || hasError(i)) {
-                  <div class="space-y-4 border-t border-mist-200 p-4">
+                  <div class="space-y-4 border-t border-mist-200 bg-mist-50/50 p-4">
                     @for (child of children(); track child[0]) {
                       <nx-admin-field [field]="child[1]" [parent]="item" [name]="child[0]" [path]="path() + '.' + i + '.' + child[0]" [errors]="errors()" [icons]="icons()" (changed)="changed.emit()" />
                     }
@@ -69,7 +71,7 @@ export function blank(field: Field): unknown {
       }
       @case ('toggle') {
         <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-bold">
-          <input type="checkbox" class="h-5 w-5 accent-brand-600" [checked]="!!value()" (change)="set($any($event.target).checked)" />
+          <input type="checkbox" class="adm-switch" role="switch" [checked]="!!value()" (change)="set($any($event.target).checked)" />
           {{ f.label }}
         </label>
       }
@@ -102,8 +104,8 @@ export function blank(field: Field): unknown {
           }
           @if (f.type === 'image') {
             <div class="mt-2 flex flex-wrap items-center gap-3">
-              @if (text()) { <img [src]="text()" alt="" class="h-14 w-14 rounded border border-mist-200 object-cover" /> }
-              <input type="file" accept="image/png,image/jpeg,image/webp" class="text-sm" [disabled]="uploading()" (change)="upload($any($event.target))" [attr.aria-label]="'Upload ' + f.label" />
+              @if (text()) { <img [src]="text()" alt="" class="h-14 w-14 rounded-md border border-mist-200 bg-white object-cover" /> }
+              <input type="file" accept="image/png,image/jpeg,image/webp" class="text-sm file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-mist-100 file:px-3 file:py-2 file:text-xs file:font-bold hover:file:bg-mist-200" [disabled]="uploading()" (change)="upload($any($event.target))" [attr.aria-label]="'Upload ' + f.label" />
               @if (uploading()) { <span class="text-sm text-mist-600" role="status">Uploading…</span> }
             </div>
           }

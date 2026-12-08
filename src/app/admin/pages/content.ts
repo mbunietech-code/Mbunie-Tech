@@ -10,23 +10,25 @@ import { Session } from '../session';
   imports: [AdminField, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (loadError()) { <p class="text-danger" role="alert">{{ loadError() }}</p> }
+    @if (loadError()) { <p class="rounded-md border border-danger bg-white p-3 text-danger" role="alert">{{ loadError() }}</p> }
     @if (view(); as v) {
       <form class="mx-auto max-w-4xl" (submit)="publish($event)" novalidate>
-        <div class="sticky top-0 z-10 -mx-1 flex flex-wrap items-center justify-between gap-3 border-b border-mist-200 bg-mist-100 px-1 py-3">
-          <div>
-            <h1 class="font-display text-2xl font-extrabold">{{ v.section.label }}</h1>
-            <p class="text-sm text-mist-600">{{ v.section.help }}</p>
+        <div class="sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-mist-200 bg-mist-50/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:-mt-8 lg:px-10 lg:pt-6">
+          <div class="min-w-0">
+            <h1 class="adm-title truncate">{{ v.section.label }}</h1>
+            <p class="adm-sub !mt-0.5">{{ v.section.help }}</p>
           </div>
           <div class="flex items-center gap-2">
             @if (dirty()) {
-              <span class="text-sm font-bold">Unpublished changes</span>
+              <span class="adm-badge adm-badge--new">Unpublished changes</span>
               <button type="button" class="nx-btn nx-btn--sm nx-btn--ghost-light" (click)="discard()" [disabled]="busy()">Discard</button>
             }
-            <button type="submit" class="nx-btn nx-btn--sm nx-btn--primary disabled:opacity-50" [disabled]="busy() || !dirty()">{{ busy() ? 'Working…' : 'Publish' }}</button>
+            <button type="submit" class="nx-btn nx-btn--sm nx-btn--primary disabled:cursor-not-allowed disabled:opacity-50" [disabled]="busy() || !dirty()">{{ busy() ? 'Working…' : 'Publish' }}</button>
           </div>
         </div>
-        @if (message()) { <p class="mt-3 rounded border bg-white p-3 text-sm font-bold" [class.border-danger]="failed()" [class.text-danger]="failed()" [class.border-brand-600]="!failed()" role="status">{{ message() }}</p> }
+        @if (message()) {
+          <p class="mt-4 rounded-md border-l-4 bg-white p-3 text-sm font-bold shadow-sm" [class.border-danger]="failed()" [class.text-danger]="failed()" [class.border-brand-500]="!failed()" role="status">{{ message() }}</p>
+        }
 
         <div class="mt-5 space-y-4">
           @for (field of v.fields; track field[1]) {
@@ -35,19 +37,25 @@ import { Session } from '../session';
         </div>
       </form>
 
-      <section class="mx-auto mt-8 max-w-4xl rounded-lg bg-white p-5">
-        <h2 class="font-bold">Earlier versions</h2>
+      <section class="adm-card mx-auto mt-8 max-w-4xl p-5">
+        <h2 class="font-extrabold">Earlier versions</h2>
+        <p class="adm-sub">The last 30 versions are kept. Restoring one publishes it straight away.</p>
         <ul class="mt-2 divide-y divide-mist-200">
           @for (version of versions(); track version.id) {
-            <li class="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-              <span>{{ version.createdAt | date: 'd MMM y, HH:mm' }} · {{ version.user ?? 'System' }} @if (version.note) { · {{ version.note }} }</span>
-              <button type="button" class="font-bold text-brand-700" (click)="restore(version.id)" [disabled]="busy()">Restore</button>
+            <li class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+              <span>{{ version.createdAt | date: 'd MMM y, HH:mm' }} · {{ version.user ?? 'System' }} @if (version.note) { <span class="text-mist-600">· {{ version.note }}</span> }</span>
+              <button type="button" class="adm-linkbtn" (click)="restore(version.id)" [disabled]="busy()">Restore</button>
             </li>
-          } @empty { <li class="py-2 text-sm text-mist-600">No earlier versions yet.</li> }
+          } @empty { <li class="py-3 text-sm text-mist-600">No earlier versions yet.</li> }
         </ul>
-        <button type="button" class="mt-3 text-sm font-bold text-danger" (click)="reset()" [disabled]="busy()">Reset this section to the original content</button>
+        <button type="button" class="adm-linkbtn adm-linkbtn--danger mt-3" (click)="reset()" [disabled]="busy()">Reset this section to the original content</button>
       </section>
-    } @else if (!loadError()) { <p class="text-mist-600" role="status">Loading…</p> }
+    } @else if (!loadError()) {
+      <div class="mx-auto max-w-4xl space-y-4" role="status" aria-label="Loading">
+        <div class="adm-skeleton h-12 w-1/2"></div>
+        @for (n of [1, 2, 3]; track n) { <div class="adm-skeleton h-24"></div> }
+      </div>
+    }
   `,
 })
 export class ContentPage {

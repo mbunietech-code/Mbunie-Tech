@@ -9,42 +9,61 @@ import { Session } from '../session';
   imports: [RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1 class="font-display text-2xl font-extrabold">Dashboard</h1>
-    @if (error()) { <p class="mt-4 text-danger" role="alert">{{ error() }}</p> }
+    <h1 class="adm-title">Dashboard</h1>
+    <p class="adm-sub">What is happening on the website today.</p>
+    @if (error()) { <p class="mt-4 rounded-md border border-danger bg-white p-3 text-danger" role="alert">{{ error() }}</p> }
     @if (data(); as d) {
-      <div class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         @for (card of cards(d); track card.label) {
-          <a [routerLink]="card.link" class="nx-card block border-t-4 !border-t-brand-400 p-5">
-            <p class="text-3xl font-extrabold">{{ card.value }}</p>
-            <p class="mt-1 text-sm text-mist-600">{{ card.label }}</p>
+          <a [routerLink]="card.link" class="adm-card group block p-5 transition-shadow hover:shadow-md">
+            <p class="text-3xl font-extrabold tracking-tight">{{ card.value }}</p>
+            <p class="mt-1 flex items-center justify-between text-sm text-mist-600">{{ card.label }}<span class="text-brand-600 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span></p>
+            @if (card.hot) { <span class="adm-badge adm-badge--new mt-3">Unread</span> }
           </a>
         }
       </div>
       @if (session.can('website.manage')) {
-        <h2 class="mt-8 font-bold">Quick actions</h2>
-        <div class="mt-3 flex flex-wrap gap-3">
-          @for (action of actions; track action.key) { <a [routerLink]="['/admin/content', action.key]" class="nx-btn nx-btn--sm nx-btn--primary">{{ action.label }}</a> }
+        <h2 class="adm-section-title mt-8">Quick actions</h2>
+        <div class="mt-3 flex flex-wrap gap-2">
+          @for (action of actions; track action.key) { <a [routerLink]="['/admin/content', action.key]" class="nx-btn nx-btn--sm nx-btn--ghost-light">{{ action.label }}</a> }
         </div>
       }
-      <div class="mt-8 grid gap-6 xl:grid-cols-2">
-        <section class="rounded-lg bg-white p-5">
-          <h2 class="font-bold">Latest messages</h2>
+      <div class="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <section class="adm-card min-w-0 p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-extrabold">Latest messages</h2>
+            @if (session.can('messages.view')) { <a routerLink="/admin/messages" class="adm-linkbtn">View all</a> }
+          </div>
           <ul class="mt-3 divide-y divide-mist-200">
             @for (m of d.recentMessages; track m.id) {
-              <li class="py-2 text-sm"><strong>{{ m.name }}</strong> · {{ m.service }}<span class="block truncate text-mist-600">{{ m.message }}</span></li>
-            } @empty { <li class="py-2 text-sm text-mist-600">No messages yet.</li> }
+              <li class="flex gap-3 py-3 text-sm">
+                <span class="adm-avatar">{{ m.name[0] }}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex flex-wrap items-center justify-between gap-x-3"><strong>{{ m.name }}</strong><span class="text-xs text-mist-600">{{ m.createdAt | date: 'd MMM, HH:mm' }}</span></span>
+                  <span class="block text-xs text-mist-600">{{ m.service }}</span>
+                  <span class="mt-0.5 block truncate text-mist-700">{{ m.message }}</span>
+                </span>
+              </li>
+            } @empty { <li class="py-6 text-center text-sm text-mist-600">No messages yet. New enquiries from the Contact form appear here.</li> }
           </ul>
         </section>
-        <section class="rounded-lg bg-white p-5">
-          <h2 class="font-bold">Recent activity</h2>
+        <section class="adm-card min-w-0 p-5">
+          <h2 class="font-extrabold">Recent activity</h2>
           <ul class="mt-3 divide-y divide-mist-200">
             @for (a of d.recentActivity; track a.id) {
-              <li class="flex justify-between gap-3 py-2 text-sm"><span>{{ a.user ?? 'System' }}: {{ a.action }}</span><span class="shrink-0 text-mist-600">{{ a.createdAt | date: 'd MMM, HH:mm' }}</span></li>
-            } @empty { <li class="py-2 text-sm text-mist-600">Nothing yet.</li> }
+              <li class="flex items-start justify-between gap-3 py-3 text-sm">
+                <span><strong class="mr-1">{{ a.user ?? 'System' }}</strong><span class="text-mist-700">{{ describe(a.action) }}</span></span>
+                <span class="shrink-0 text-xs text-mist-600">{{ a.createdAt | date: 'd MMM, HH:mm' }}</span>
+              </li>
+            } @empty { <li class="py-6 text-center text-sm text-mist-600">Nothing yet. Publishing or uploading will be listed here.</li> }
           </ul>
         </section>
       </div>
-    } @else if (!error()) { <p class="mt-5 text-mist-600" role="status">Loading…</p> }
+    } @else if (!error()) {
+      <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" role="status" aria-label="Loading">
+        @for (n of [1, 2, 3, 4]; track n) { <div class="adm-skeleton h-28"></div> }
+      </div>
+    }
   `,
 })
 export class OverviewPage {
@@ -62,12 +81,23 @@ export class OverviewPage {
     inject(AdminApi).overview().then((d) => this.data.set(d), (e) => this.error.set(errorText(e)));
   }
 
+  /** "website.published" becomes a sentence a person can read. */
+  protected describe(action: string): string {
+    const [name, detail] = action.split(' ');
+    const what = detail?.replace(/[()]/g, '');
+    const text: Record<string, string> = {
+      'website.published': 'published', 'website.restored': 'restored an earlier version of', 'website.reset': 'reset',
+      'website.picture_uploaded': 'uploaded a picture',
+    };
+    return `${text[name] ?? name.replace(/[._]/g, ' ')}${what ? ' ' + what : ''}`;
+  }
+
   protected cards(d: Overview) {
     return [
-      { label: 'New messages', value: d.counts.newMessages, link: '/admin/messages' },
-      { label: 'Services', value: d.counts.services, link: '/admin/content/services' },
-      { label: 'Projects', value: d.counts.projects, link: '/admin/content/projects' },
-      { label: 'Products', value: d.counts.products, link: '/admin/content/products' },
+      { label: 'New messages', value: d.counts.newMessages, link: '/admin/messages', hot: d.counts.newMessages > 0 },
+      { label: 'Services', value: d.counts.services, link: '/admin/content/services', hot: false },
+      { label: 'Projects', value: d.counts.projects, link: '/admin/content/projects', hot: false },
+      { label: 'Products', value: d.counts.products, link: '/admin/content/products', hot: false },
     ];
   }
 }

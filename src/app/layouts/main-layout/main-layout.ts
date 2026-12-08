@@ -111,7 +111,40 @@ export class MainLayout {
     setTimeout(() => this.sampleBackground(), 350);
     // Lazy pages and entrance animations settle after navigation, so keep the check cheap and frequent.
     const timer = setInterval(() => this.sampleBackground(), 400);
+    this.pointerEffects();
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
+
+  /**
+   * Pointer-driven polish for mouse users: a soft light that follows the cursor across cards,
+   * and a slight tilt on the hero artwork. Skipped for touch and for reduced motion.
+   */
+  private pointerEffects(): void {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || calm) return;
+    let frame = 0;
+    const onMove = (event: PointerEvent): void => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const card = (event.target as HTMLElement | null)?.closest<HTMLElement>('.nx-card, .nx-card-dark');
+        if (card) {
+          const box = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+          card.style.setProperty('--my', `${event.clientY - box.top}px`);
+        }
+        const tilt = document.querySelector<HTMLElement>('[data-tilt]');
+        if (tilt) {
+          tilt.style.setProperty('--tx', String(((event.clientX / window.innerWidth) * 2 - 1).toFixed(3)));
+          tilt.style.setProperty('--ty', String(((event.clientY / window.innerHeight) * 2 - 1).toFixed(3)));
+        }
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    inject(DestroyRef).onDestroy(() => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', onMove);
+    });
   }
 
   /** Reads the first opaque background found behind the rail and picks the rail's colours to contrast with it. */

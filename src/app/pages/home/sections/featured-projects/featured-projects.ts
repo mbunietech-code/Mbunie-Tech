@@ -13,7 +13,7 @@ import { HOME } from '../../../../data/page-content.data';
   imports: [RouterLink, LinkDirective, RevealDirective, ProjectCard, NxIcon, NxSectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-900 py-9 sm:py-12">
+    <section class="relative overflow-hidden bg-ink-900 nx-photo-bg py-9 sm:py-12">
 
       <div class="nx-container relative">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" nxReveal>

@@ -8,7 +8,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   selector: 'nx-page-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden border-b border-white/10 bg-ink-950">
+    <section class="relative overflow-hidden border-b border-white/10 bg-ink-950 nx-photo-bg">
 
       <div class="nx-container relative pb-8 pt-24 sm:pb-8 sm:pt-28">
         <h1 class="nx-h1 max-w-4xl text-white nx-rise" style="--nx-delay: 80ms">{{ title() }}</h1>

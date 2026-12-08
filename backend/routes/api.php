@@ -1,7 +1,46 @@
 <?php
 
+use App\Http\Controllers\Api\AdminApiController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('site', [PublicSiteController::class, 'content'])->middleware('throttle:120,1');
 Route::post('contact', [PublicSiteController::class, 'contact'])->middleware('throttle:5,1');
+
+// The dashboard API (docs/ADMIN_API.md). Session cookie + CSRF, so it uses the web group.
+Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)->group(function () {
+    Route::get('csrf', 'csrf');
+    Route::post('login', 'login')->middleware('throttle:6,1');
+
+    Route::middleware(['auth', 'staff'])->group(function () {
+        Route::get('me', 'me');
+        Route::post('logout', 'logout');
+        Route::put('password', 'password')->middleware('throttle:6,1');
+        Route::get('overview', 'overview');
+
+        Route::middleware('perm:website.manage')->group(function () {
+            Route::get('schema', 'schema');
+            Route::get('content/{key}', 'content');
+            Route::put('content/{key}', 'publish');
+            Route::get('content/{key}/versions', 'versions');
+            Route::post('content/{key}/versions/{version}/restore', 'restore')->whereNumber('version');
+            Route::post('content/{key}/reset', 'reset');
+            Route::post('media', 'media')->middleware('throttle:30,1');
+        });
+
+        Route::middleware('perm:messages.view')->group(function () {
+            Route::get('messages', 'messages');
+            Route::get('messages/export', 'exportMessages')->middleware('perm:messages.manage');
+            Route::put('messages/{message}', 'updateMessage')->middleware('perm:messages.manage')->whereNumber('message');
+        });
+
+        Route::get('users', 'users')->middleware('perm:users.view');
+        Route::get('roles', 'roles')->middleware('perm:roles.manage');
+        Route::middleware('perm:users.manage')->group(function () {
+            Route::post('users', 'inviteUser');
+            Route::post('users/{user}/invite', 'reinvite')->whereNumber('user');
+            Route::put('users/{user}/status', 'setStatus')->whereNumber('user');
+        });
+        Route::put('users/{user}/roles', 'setRoles')->middleware('perm:roles.manage')->whereNumber('user');
+    });
+});

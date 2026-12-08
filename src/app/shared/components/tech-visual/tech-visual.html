@@ -33,25 +33,28 @@
 
         <rect x="138" y="100" width="134" height="54" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
         <rect x="152" y="114" width="48" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
-        <rect x="152" y="128" width="74" height="11" rx="5.5" [attr.fill]="col.accent" />
+        <rect class="nx-v-bar" x="152" y="128" width="74" height="11" rx="5.5" [attr.fill]="col.accent" />
 
         <rect x="288" y="100" width="134" height="54" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
         <rect x="302" y="114" width="48" height="6" rx="3" [attr.fill]="col.muted" opacity="0.6" />
-        <rect x="302" y="128" width="58" height="11" rx="5.5" [attr.fill]="col.accent2" />
+        <rect class="nx-v-bar" x="302" y="128" width="58" height="11" rx="5.5" [attr.fill]="col.accent2" />
 
         <rect x="138" y="170" width="284" height="114" rx="10" [attr.fill]="col.panel2" [attr.stroke]="col.stroke" />
         <path
+          class="nx-v-area"
           d="M156 262 L198 240 L240 248 L282 214 L324 226 L366 194 L406 172 L406 272 L156 272 Z"
           [attr.fill]="'url(#' + gid.fade + ')'"
         />
         <path
+          class="nx-v-line"
+          pathLength="1"
           d="M156 262 L198 240 L240 248 L282 214 L324 226 L366 194 L406 172"
           [attr.stroke]="col.accent"
           stroke-width="2.5"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <circle cx="406" cy="172" r="5" [attr.fill]="col.accent2" style="--nx-delay: 400ms" />
+        <circle class="nx-v-dot" cx="406" cy="172" r="5" [attr.fill]="col.accent2" style="--nx-delay: 400ms" />
         <rect x="156" y="182" width="52" height="6" rx="3" [attr.fill]="col.muted" opacity="0.45" />
       </g>
     }
@@ -227,7 +230,7 @@
       <g>
         <circle
          
-          [attr.cx]="net.hub.x"
+          class="nx-v-spin" [attr.cx]="net.hub.x"
           [attr.cy]="net.hub.y"
           r="118"
           fill="none"
@@ -238,7 +241,7 @@
         />
         <circle
          
-          [attr.cx]="net.hub.x"
+          class="nx-v-spin nx-v-spin--rev" [attr.cx]="net.hub.x"
           [attr.cy]="net.hub.y"
           r="152"
           fill="none"
@@ -251,7 +254,7 @@
       <g>
         @for (link of net.links; track $index) {
           <line
-            [attr.x1]="link.x1"
+            class="nx-v-flow" [attr.x1]="link.x1"
             [attr.y1]="link.y1"
             [attr.x2]="link.x2"
             [attr.y2]="link.y2"
@@ -262,9 +265,9 @@
         }
       </g>
       <g>
-        <circle [attr.cx]="net.hub.x" [attr.cy]="net.hub.y" r="34" [attr.fill]="'url(#' + gid.accent + ')'" />
+        <circle class="nx-v-beat" [attr.cx]="net.hub.x" [attr.cy]="net.hub.y" r="34" [attr.fill]="'url(#' + gid.accent + ')'" />
         <circle
-          [attr.cx]="net.hub.x"
+          class="nx-v-ring" [attr.cx]="net.hub.x"
           [attr.cy]="net.hub.y"
           r="46"
           fill="none"
@@ -275,7 +278,7 @@
           style="--nx-delay: 300ms"
         />
         @for (node of net.satellites; track $index) {
-          <circle [attr.cx]="node.x" [attr.cy]="node.y" r="17" [attr.fill]="col.bg2" [attr.stroke]="col.accent2" stroke-width="2" />
+          <circle class="nx-v-node" [style.animation-delay]="$index * 350 + 'ms'" [attr.cx]="node.x" [attr.cy]="node.y" r="17" [attr.fill]="col.bg2" [attr.stroke]="col.accent2" stroke-width="2" />
           <circle
             [attr.cx]="node.x"
             [attr.cy]="node.y"

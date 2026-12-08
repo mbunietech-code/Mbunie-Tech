@@ -1,4 +1,4 @@
-<footer class="border-t border-white/10 bg-ink-950">
+<footer class="bg-ink-950 nx-photo-bg nx-photo-bg--one">
   <div class="nx-container py-10 lg:py-14">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <!-- Brand -->
@@ -6,7 +6,7 @@
         <a routerLink="/" class="inline-flex rounded-lg" [attr.aria-label]="brand.name + ' home'">
           <nx-logo />
         </a>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-mist-500">
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/90">
           {{ brand.description }}
         </p>
         <ul class="mt-5 flex flex-wrap gap-2.5">
@@ -16,7 +16,7 @@
                 [href]="social.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-mist-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-400"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-400"
                 [attr.aria-label]="social.label"
               >
                 <nx-social-icon [name]="social.brand" class="h-4 w-4" />
@@ -38,7 +38,7 @@
                 <li>
                   <a
                     [routerLink]="link.path"
-                    class="text-sm leading-snug text-mist-500 transition-colors duration-200 hover:text-brand-400"
+                    class="text-sm leading-snug text-white/90 transition-colors duration-200 hover:text-brand-400"
                   >
                     {{ link.label }}
                   </a>
@@ -56,7 +56,7 @@
                 <a
                   routerLink="/services"
                   [fragment]="service.slug"
-                  class="text-sm leading-snug text-mist-500 transition-colors duration-200 hover:text-brand-400"
+                  class="text-sm leading-snug text-white/90 transition-colors duration-200 hover:text-brand-400"
                 >
                   {{ service.title }}
                 </a>
@@ -67,7 +67,7 @@
 
         <div>
           <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-white">{{ text.contactTitle }}</h3>
-          <ul class="mt-4 space-y-2.5 text-sm leading-snug text-mist-500">
+          <ul class="mt-4 space-y-2.5 text-sm leading-snug text-white/90">
             <li>
               <a
                 [href]="'mailto:' + contact.email"
@@ -88,7 +88,7 @@
     </div>
 
     <div
-      class="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-mist-600 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/75 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {{ year }} {{ brand.legalName }}. {{ text.rights }}</p>
       <p class="flex items-center gap-2">

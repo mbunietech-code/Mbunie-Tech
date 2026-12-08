@@ -23,7 +23,7 @@
         <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4 nx-fade" style="--nx-delay: 400ms">
           @for (s of stats; track s.label) {
             <div>
-              <dd class="text-3xl font-extrabold text-brand-400">{{ s.value }}{{ s.suffix }}</dd>
+              <dd class="text-3xl font-extrabold text-brand-400"><span [nxCountUp]="s.value" [nxCountSuffix]="s.suffix ?? ''" [nxCountDuration]="1800">{{ s.value }}{{ s.suffix }}</span></dd>
               <dt class="mt-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-mist-400">{{ s.label }}</dt>
             </div>
           }
@@ -31,7 +31,7 @@
       </div>
 
       <!-- Images, right -->
-      <div class="relative nx-fade lg:col-span-6" style="--nx-delay: 300ms" aria-hidden="true">
+      <div class="relative nx-fade nx-tilt lg:col-span-6" data-tilt style="--nx-delay: 300ms" aria-hidden="true">
         <div class="relative mx-auto max-w-xl pb-16 pr-10 sm:pb-20 sm:pr-16 lg:max-w-none">
           <div class="nx-device">
             <div class="flex items-center gap-1.5 px-1 pb-2">
@@ -55,18 +55,3 @@
 
   <div class="nx-arch"></div>
 </section>
-
-<!-- Clients: first name flush with the left edge of the content, last flush with the right -->
-@if (clients.length) {
-  <section class="bg-ink-950 pb-1 pt-4" aria-label="Clients">
-    <div class="nx-container">
-      <ul class="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        @for (logo of clients; track logo) {
-          <li class="text-sm font-extrabold uppercase tracking-[0.18em] text-mist-400 transition-colors hover:text-brand-400">
-            {{ logo }}
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
-}

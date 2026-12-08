@@ -9,7 +9,7 @@ import { NOT_FOUND } from '../../data/page-content.data';
   imports: [RouterLink, ButtonDirective, NxIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-950">
+    <section class="relative overflow-hidden bg-ink-950 nx-photo-bg">
 
       <div class="nx-container relative py-20 text-center sm:py-24">
         <p class="text-brand-400 nx-rise mt-6 text-center font-display text-[7rem] font-semibold leading-none tracking-[-0.06em] sm:text-[10rem]" style="--nx-delay: 80ms">

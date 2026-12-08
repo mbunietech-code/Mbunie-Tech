@@ -9,7 +9,7 @@ import { NxIcon } from '../nx-icon/nx-icon';
   imports: [RouterLink, ButtonDirective, NxIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="relative overflow-hidden bg-ink-950">
+    <section class="relative overflow-hidden bg-ink-950 nx-photo-bg nx-photo-bg--one">
 
       <div class="nx-container relative py-9 sm:py-12">
         <div class="nx-card-dark relative overflow-hidden rounded-lg px-6 py-10 text-center sm:px-12 sm:py-12">

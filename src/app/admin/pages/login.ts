@@ -9,17 +9,17 @@ import { Session } from '../session';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="flex min-h-screen items-center justify-center bg-ink-950 p-4">
-      <form class="w-full max-w-sm rounded-lg bg-white p-7 text-ink-950" (submit)="submit($event, email.value, password.value, remember.checked)">
-        <h1 class="font-display text-2xl font-extrabold">{{ brand }} <span class="text-brand-600">Admin</span></h1>
-        <p class="mt-1 text-sm text-mist-600">Sign in to manage the website.</p>
+    <main class="adm-root flex min-h-screen items-center justify-center bg-gradient-to-br from-ink-950 via-ink-900 to-ink-800 p-4">
+      <form class="adm-card w-full max-w-sm !rounded-xl p-8 text-ink-950 shadow-2xl" (submit)="submit($event, email.value, password.value, remember.checked)">
+        <h1 class="adm-title">{{ brand }} <span class="text-brand-600">Admin</span></h1>
+        <p class="adm-sub">Sign in to manage the website.</p>
         <label class="nx-label mt-6" for="email">Email</label>
         <input #email id="email" class="nx-field" type="email" autocomplete="username" required />
         <label class="nx-label mt-4" for="password">Password</label>
         <input #password id="password" class="nx-field" type="password" autocomplete="current-password" required />
         <label class="mt-4 flex items-center gap-2 text-sm"><input #remember type="checkbox" class="h-4 w-4 accent-brand-600" /> Keep me signed in</label>
-        @if (error()) { <p class="nx-field-error mt-3" role="alert">{{ error() }}</p> }
-        <button class="nx-btn nx-btn--primary mt-5 w-full disabled:opacity-60" type="submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
+        @if (error()) { <p class="mt-4 rounded-md bg-red-50 p-3 text-sm font-semibold text-danger" role="alert">{{ error() }}</p> }
+        <button class="nx-btn nx-btn--primary mt-6 w-full disabled:cursor-wait disabled:opacity-60" type="submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
         <a routerLink="/" class="mt-4 block text-center text-sm font-bold text-brand-700">Back to the website</a>
       </form>
     </main>

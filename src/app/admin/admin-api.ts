@@ -95,6 +95,7 @@ export class AdminApi {
   csrf = () => this.get<void>('/csrf');
   me = () => this.get<{ user: User }>('/me');
   login = (email: string, password: string, remember: boolean) => this.post<{ user: User }>('/login', { email, password, remember });
+  sso = (token: string) => this.post<{ user: User }>('/sso', { token });
   logout = () => this.post<void>('/logout');
   password = (body: { current_password: string; password: string; password_confirmation: string }) => this.put<void>('/password', body);
 
@@ -124,6 +125,7 @@ export class AdminApi {
 
   files = (params: { q: string; page: number }) => this.get<Page<SharedFile>>('/files', params);
   fileRecipients = () => this.get<{ data: StaffOption[] }>('/files/recipients');
+  fileSsoLink = () => this.get<{ url: string }>('/files/sso-link');
   shareFile = (body: FormData) => this.post<SharedFile>('/files', body);
   deleteFile = (id: number) => firstValueFrom(this.http.delete<void>(`${BASE}/files/${id}`));
   fileUrl = (id: number) => `${BASE}/files/${id}/download`;

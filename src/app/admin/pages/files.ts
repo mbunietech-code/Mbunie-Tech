@@ -8,9 +8,14 @@ import { Session } from '../session';
   imports: [DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div>
-      <h1 class="adm-title">File sharing</h1>
-      <p class="adm-sub">Share documents privately with other administrators in the system.</p>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="adm-title">File sharing</h1>
+        <p class="adm-sub">Share documents privately with other administrators in the system.</p>
+      </div>
+      <button type="button" class="nx-btn nx-btn--sm nx-btn--primary disabled:opacity-60" [disabled]="opening()" (click)="openFileSharing()">
+        {{ opening() ? 'Opening…' : 'Open File Sharing' }}
+      </button>
     </div>
 
     @if (notice()) { <p class="adm-toast" [class.adm-toast--error]="noticeError()" role="status">{{ notice() }}</p> }
@@ -100,6 +105,7 @@ export class FilesPage {
   protected readonly notice = signal('');
   protected readonly noticeError = signal(false);
   protected readonly busy = signal(false);
+  protected readonly opening = signal(false);
   protected q = '';
 
   constructor() {
@@ -119,6 +125,18 @@ export class FilesPage {
     this.notice.set(text);
     this.noticeError.set(error);
     if (text && !error) setTimeout(() => this.notice.set(''), 3000);
+  }
+
+  protected async openFileSharing(): Promise<void> {
+    if (this.opening()) return;
+    this.opening.set(true);
+    try {
+      const { url } = await this.api.fileSsoLink();
+      window.location.href = url;
+    } catch (error) {
+      this.say(errorText(error), true);
+      this.opening.set(false);
+    }
   }
 
   protected async load(page: number): Promise<void> {

@@ -19,6 +19,7 @@ use App\Services\SiteContent;
 use App\Support\Access;
 use App\Support\Audit;
 use App\Support\Csv;
+use App\Support\SsoToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -75,6 +76,46 @@ class AdminApiController extends Controller
     public function me(Request $request): JsonResponse
     {
         return response()->json(['user' => $this->profile($request->user())]);
+    }
+
+    /** Sign in with a short-lived token issued by MbunieEduHub (admin / super_admin). */
+    public function ssoLogin(Request $request): JsonResponse
+    {
+        $data = $request->validate(['token' => ['required', 'string', 'max:4096']]);
+        $claims = SsoToken::verify($data['token'], 'admin');
+        if (! $claims || ! in_array($claims['role'], ['admin', 'super_admin'], true)) {
+            throw ValidationException::withMessages(['token' => 'This sign-in link is invalid or has expired.']);
+        }
+
+        $email = strtolower(trim((string) $claims['sub']));
+        $user = User::where('email', $email)->first();
+        if ($user) {
+            abort_unless($user->isActive() && $user->isStaff(), 403, 'This account cannot sign in to the dashboard.');
+        } else {
+            $role = Role::where('slug', 'system-administrator')->first();
+            $user = User::create([
+                'name' => (string) ($claims['name'] ?: $email),
+                'email' => $email,
+                'password' => bin2hex(random_bytes(24)),
+                'status' => 'active',
+                'last_login_at' => now(),
+            ]);
+            if ($role) {
+                $user->roles()->syncWithoutDetaching([$role->id]);
+            }
+            Employee::create([
+                'user_id' => $user->id,
+                'employee_no' => 'U-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT),
+                'employment_status' => 'onboarding',
+            ]);
+        }
+
+        Auth::login($user, false);
+        $request->session()->regenerate();
+        $user->update(['last_login_at' => now()]);
+        Audit::log('auth.sso_login', $user, ['issuer' => SsoToken::ISSUER]);
+
+        return response()->json(['user' => $this->profile($user->fresh())]);
     }
 
     private function profile(User $user): array
@@ -400,6 +441,21 @@ class AdminApiController extends Controller
             'data' => User::staff()->where('status', 'active')->orderBy('name')->get(['id', 'name', 'email'])
                 ->map(fn ($u) => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email])->all(),
         ]);
+    }
+
+    /** Short-lived SSO URL that opens the Django file sharing dashboard. */
+    public function sharedFileSso(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $roles = $user->roles()->pluck('slug')->all();
+        $role = (in_array('system-administrator', $roles, true) || in_array('managing-director', $roles, true))
+            ? 'super_admin'
+            : 'staff_member';
+        $token = SsoToken::issue('files', ['sub' => $user->email, 'name' => $user->name, 'role' => $role]);
+        $url = (string) config('services.sso.files_url');
+        $separator = str_contains($url, '?') ? '&' : '?';
+
+        return response()->json(['url' => $url.$separator.'token='.urlencode($token)]);
     }
 
     public function shareFile(Request $request): JsonResponse

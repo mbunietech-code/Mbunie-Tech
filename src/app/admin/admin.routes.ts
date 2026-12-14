@@ -16,6 +16,7 @@ export const ADMIN_ROUTES: Routes = [
     ],
     children: [
       { path: 'login', title: 'Sign in | Admin', loadComponent: () => import('./pages/login').then((m) => m.LoginPage) },
+      { path: 'sso', title: 'Signing in | Admin', loadComponent: () => import('./pages/sso').then((m) => m.AdminSsoPage) },
       {
         path: '',
         canActivate: [signedIn],

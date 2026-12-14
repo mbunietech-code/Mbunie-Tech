@@ -13,6 +13,7 @@ Route::post('ideas/submit', [PublicSiteController::class, 'submitIdea'])->middle
 Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)->group(function () {
     Route::get('csrf', 'csrf');
     Route::post('login', 'login')->middleware('throttle:6,1');
+    Route::post('sso', 'ssoLogin')->middleware('throttle:30,1');
 
     Route::middleware(['auth', 'staff'])->group(function () {
         Route::get('me', 'me');
@@ -42,6 +43,7 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
             Route::put('ideas/{idea}', 'updateIdea')->middleware('perm:messages.manage')->whereNumber('idea');
             Route::get('files', 'files');
             Route::get('files/recipients', 'fileRecipients');
+            Route::get('files/sso-link', 'sharedFileSso');
             Route::get('files/{file}/download', 'downloadSharedFile')->whereNumber('file');
             Route::post('files', 'shareFile')->middleware(['perm:messages.manage', 'throttle:30,1']);
             Route::delete('files/{file}', 'deleteSharedFile')->middleware('perm:messages.manage')->whereNumber('file');

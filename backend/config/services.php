@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    // Single sign-on bridge with MbunieEduHub (identity master) and the
+    // Django file sharing platform. All three apps share SSO_SHARED_SECRET.
+    'sso' => [
+        'secret' => env('SSO_SHARED_SECRET', ''),
+        'admin_url' => env('SSO_ADMIN_URL', 'http://127.0.0.1:4301/admin/sso'),
+        'files_url' => env('SSO_FILES_URL', 'http://localhost:4200/auth/sso'),
+    ],
+
 ];

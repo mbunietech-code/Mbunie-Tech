@@ -30,7 +30,7 @@ Route::prefix('client')->middleware('web')->controller(ClientPortalController::c
 Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)->group(function () {
     Route::get('csrf', 'csrf');
     Route::post('login', 'login')->middleware('throttle:6,1');
-    Route::post('sso', 'ssoLogin')->middleware('throttle:30,1');
+    Route::post('sso', 'ssoLogin')->middleware('throttle:10,1');
 
     Route::middleware(['auth', 'staff'])->group(function () {
         Route::get('me', 'me');

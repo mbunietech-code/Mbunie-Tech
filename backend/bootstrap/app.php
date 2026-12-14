@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\ClientOnly;
 use App\Http\Middleware\EnsureActive;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\RequirePermission;
 use App\Http\Middleware\StaffOnly;
 use Illuminate\Foundation\Application;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(SecurityHeaders::class);
         $middleware->web(append: [EnsureActive::class]);
         $middleware->alias([
             'staff' => StaffOnly::class,

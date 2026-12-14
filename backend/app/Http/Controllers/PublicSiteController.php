@@ -81,7 +81,7 @@ class PublicSiteController extends Controller
                 'portfolio' => $data['portfolio'] ?? null,
                 'message' => $data['message'],
                 'cv_path' => $path,
-                'cv_name' => Str::limit($file->getClientOriginalName(), 180, ''),
+                'cv_name' => Str::limit(str_replace(["\r", "\n", "\0"], '', $file->getClientOriginalName()), 180, ''),
                 'ip' => $request->ip(),
             ]);
 
@@ -115,7 +115,7 @@ class PublicSiteController extends Controller
             if ($request->hasFile('attachment')) {
                 $file = $request->file('attachment');
                 $path = $file->store('ideas', 'local');
-                $name = Str::limit($file->getClientOriginalName(), 180, '');
+                $name = Str::limit(str_replace(["\r", "\n", "\0"], '', $file->getClientOriginalName()), 180, '');
             }
 
             $idea = IdeaSubmission::create([

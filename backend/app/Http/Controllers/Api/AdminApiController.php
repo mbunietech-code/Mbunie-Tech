@@ -529,7 +529,7 @@ class AdminApiController extends Controller
             'title' => $data['title'],
             'note' => $data['note'] ?? null,
             'path' => $path,
-            'original_name' => Str::limit($file->getClientOriginalName(), 180, ''),
+            'original_name' => Str::limit(str_replace(["\r", "\n", "\0"], '', $file->getClientOriginalName()), 180, ''),
             'mime' => $file->getMimeType(),
             'size' => $file->getSize(),
         ]);

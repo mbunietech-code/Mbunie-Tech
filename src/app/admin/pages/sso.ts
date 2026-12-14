@@ -41,6 +41,10 @@ export class AdminSsoPage {
       this.error.set('The sign-in link is missing its token.');
       return;
     }
+    // Keep the one-time token out of the address bar and browser history.
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', this.router.url.split('?')[0]);
+    }
     try {
       await this.api.csrf();
       const result = await this.api.sso(token);

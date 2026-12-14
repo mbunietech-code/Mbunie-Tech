@@ -24,6 +24,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -85,6 +86,9 @@ class AdminApiController extends Controller
         $claims = SsoToken::verify($data['token'], 'admin');
         if (! $claims || ! in_array($claims['role'], ['admin', 'super_admin'], true)) {
             throw ValidationException::withMessages(['token' => 'This sign-in link is invalid or has expired.']);
+        }
+        if (! Cache::add('sso-used:'.hash('sha256', $claims['jti']), 1, 300)) {
+            throw ValidationException::withMessages(['token' => 'This sign-in link has already been used.']);
         }
 
         $email = strtolower(trim((string) $claims['sub']));

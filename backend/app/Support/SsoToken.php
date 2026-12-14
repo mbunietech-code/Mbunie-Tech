@@ -79,6 +79,9 @@ class SsoToken
         if (! is_string($claims['sub'] ?? null) || ! filter_var($claims['sub'], FILTER_VALIDATE_EMAIL)) {
             return null;
         }
+        if (! is_string($claims['jti'] ?? null) || strlen($claims['jti']) < 8) {
+            return null;
+        }
         $roles = ['admin', 'super_admin', 'institution_admin', 'department_head', 'staff_member', 'employee'];
         if (! in_array($claims['role'] ?? '', $roles, true)) {
             return null;

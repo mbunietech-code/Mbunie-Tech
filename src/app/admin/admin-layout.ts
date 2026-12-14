@@ -107,6 +107,7 @@ export class AdminLayout {
   protected readonly main: { path: string; label: string; icon: IconName; permission?: string }[] = [
     { path: '/admin', label: 'Dashboard', icon: 'gauge' },
     { path: '/admin/messages', label: 'Messages', icon: 'mail', permission: 'messages.view' },
+    { path: '/admin/requests', label: 'Service requests', icon: 'send', permission: 'messages.view' },
     { path: '/admin/applications', label: 'Applications', icon: 'briefcase', permission: 'messages.view' },
     { path: '/admin/ideas', label: 'Ideas', icon: 'lightbulb', permission: 'messages.view' },
     { path: '/admin/files', label: 'File sharing', icon: 'layers', permission: 'messages.view' },

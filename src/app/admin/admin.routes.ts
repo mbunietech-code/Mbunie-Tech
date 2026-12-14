@@ -25,6 +25,7 @@ export const ADMIN_ROUTES: Routes = [
           { path: '', title: 'Dashboard | Admin', loadComponent: () => import('./pages/overview').then((m) => m.OverviewPage) },
           { path: 'content/:key', title: 'Edit content | Admin', loadComponent: () => import('./pages/content').then((m) => m.ContentPage) },
           { path: 'messages', title: 'Messages | Admin', loadComponent: () => import('./pages/messages').then((m) => m.MessagesPage) },
+          { path: 'requests', title: 'Service requests | Admin', loadComponent: () => import('./pages/requests').then((m) => m.ServiceRequestsPage) },
           { path: 'applications', title: 'Applications | Admin', loadComponent: () => import('./pages/applications').then((m) => m.ApplicationsPage) },
           { path: 'ideas', title: 'Ideas | Admin', loadComponent: () => import('./pages/ideas').then((m) => m.IdeasPage) },
           { path: 'files', title: 'File sharing | Admin', loadComponent: () => import('./pages/files').then((m) => m.FilesPage) },

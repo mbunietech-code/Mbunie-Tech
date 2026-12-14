@@ -35,6 +35,13 @@
       >
         <nx-icon [name]="theme.mode() === 'light' ? 'moon' : 'sun'" [size]="18" />
       </button>
+      @if (auth.user(); as user) {
+        <a nxButton="ghost-dark" nxButtonSize="sm" [routerLink]="user.type === 'staff' ? '/admin' : '/portal'" class="nx-btn--pill">
+          {{ user.type === 'staff' ? 'Admin' : 'My portal' }}
+        </a>
+      } @else {
+        <a nxButton="ghost-dark" nxButtonSize="sm" routerLink="/login" class="nx-btn--pill">Login</a>
+      }
       <a nxButton="outline" nxButtonSize="sm" routerLink="/contact" class="nx-btn--pill">
         {{ actions.ctaLabel }}
       </a>
@@ -90,6 +97,20 @@
       </nav>
 
       <div class="nx-rise space-y-4" style="--nx-delay: 340ms">
+        @if (auth.user(); as user) {
+          <a nxButton="outline" [routerLink]="user.type === 'staff' ? '/admin' : '/portal'" class="w-full" (click)="close()">
+            {{ user.type === 'staff' ? 'Admin dashboard' : 'My portal' }}
+            <nx-icon name="arrowRight" [size]="17" />
+          </a>
+        } @else {
+          <a nxButton="outline" routerLink="/login" class="w-full" (click)="close()">
+            Login
+            <nx-icon name="arrowRight" [size]="17" />
+          </a>
+          <a nxButton="ghost-dark" routerLink="/register" class="w-full" (click)="close()">
+            Create client account
+          </a>
+        }
         <a nxButton="primary" routerLink="/contact" class="w-full" (click)="close()">
           {{ actions.mobileCtaLabel }}
           <nx-icon name="arrowRight" [size]="17" />

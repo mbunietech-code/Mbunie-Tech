@@ -56,6 +56,11 @@ export interface Idea {
   description: string; status: MessageStatus; notes: string | null; attachmentName: string | null;
   createdAt: string;
 }
+export interface ServiceRequest {
+  id: number; name: string | null; email: string | null; company: string | null; phone: string | null;
+  service: string; title: string; message: string; budget: string | null; timeline: string | null;
+  status: MessageStatus; notes: string | null; createdAt: string;
+}
 export interface SharedFile {
   id: number; title: string; note: string | null; fileName: string; mime: string | null; size: number;
   sharedById: number; sharedBy: string | null; recipientId: number | null; recipientName: string | null; createdAt: string;
@@ -114,6 +119,9 @@ export class AdminApi {
 
   messages = (params: { status: string; q: string; page: number }) => this.get<Page<Message>>('/messages', params);
   updateMessage = (id: number, status: MessageStatus, notes: string) => this.put<Message>(`/messages/${id}`, { status, notes });
+
+  serviceRequests = (params: { status: string; q: string; page: number }) => this.get<Page<ServiceRequest>>('/service-requests', params);
+  updateServiceRequest = (id: number, status: MessageStatus, notes: string) => this.put<ServiceRequest>(`/service-requests/${id}`, { status, notes });
 
   applications = (params: { status: string; q: string; page: number }) => this.get<Page<Application>>('/applications', params);
   updateApplication = (id: number, status: MessageStatus, notes: string) => this.put<Application>(`/applications/${id}`, { status, notes });

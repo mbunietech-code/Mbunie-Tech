@@ -8,6 +8,7 @@ import { NxLogo } from '../../shared/components/logo/logo';
 import { NAV_ITEMS, CONTACT_INFO, BRAND } from '../../data/site.data';
 import { NAV_ACTIONS } from '../../data/page-content.data';
 import { ThemeService } from '../../core/services/theme.service';
+import { ClientAuthService } from '../../core/services/client-auth.service';
 
 @Component({
   selector: 'nx-navbar',
@@ -19,6 +20,7 @@ export class NxNavbar {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly theme = inject(ThemeService);
+  protected readonly auth = inject(ClientAuthService);
 
   protected readonly navItems = NAV_ITEMS;
   protected readonly actions = NAV_ACTIONS;

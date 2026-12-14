@@ -79,6 +79,21 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
       },
       {
+        path: 'login',
+        title: `Sign in | ${BRAND.name}`,
+        loadComponent: () => import('./pages/auth/login/login').then((m) => m.LoginPage),
+      },
+      {
+        path: 'register',
+        title: `Create account | ${BRAND.name}`,
+        loadComponent: () => import('./pages/auth/register/register').then((m) => m.RegisterPage),
+      },
+      {
+        path: 'portal',
+        title: `Client portal | ${BRAND.name}`,
+        loadComponent: () => import('./pages/portal/portal').then((m) => m.ClientPortalPage),
+      },
+      {
         path: 'contact',
         title: PAGE_TITLES['contact'],
         loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),

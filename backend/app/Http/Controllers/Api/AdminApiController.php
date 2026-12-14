@@ -11,6 +11,7 @@ use App\Models\IdeaSubmission;
 use App\Models\Invitation;
 use App\Models\JobApplication;
 use App\Models\Role;
+use App\Models\ServiceRequest;
 use App\Models\SharedFile;
 use App\Models\SiteSection;
 use App\Models\User;
@@ -395,6 +396,49 @@ class AdminApiController extends Controller
         Audit::log('idea.attachment_downloaded', $idea);
 
         return Storage::disk('local')->download($idea->attachment_path, $idea->attachment_name ?: 'attachment');
+    }
+
+    // ---- Client service requests -----------------------------------------
+
+    private function serviceRequestRow(ServiceRequest $r): array
+    {
+        $r->loadMissing(['user:id,name,email,client_id', 'client:id,name,phone']);
+
+        return [
+            'id' => $r->id,
+            'name' => $r->user?->name,
+            'email' => $r->user?->email,
+            'company' => $r->client?->name,
+            'phone' => $r->client?->phone,
+            'service' => $r->service,
+            'title' => $r->title,
+            'message' => $r->message,
+            'budget' => $r->budget,
+            'timeline' => $r->timeline,
+            'status' => $r->status,
+            'notes' => $r->notes,
+            'createdAt' => $r->created_at->toIso8601String(),
+        ];
+    }
+
+    public function serviceRequests(Request $request): JsonResponse
+    {
+        $query = ServiceRequest::with(['user:id,name,email,client_id', 'client:id,name,phone'])
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('title', 'like', "%{$t}%")->orWhere('service', 'like', "%{$t}%")->orWhere('message', 'like', "%{$t}%")
+                ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%"))))
+            ->latest('id');
+
+        return $this->paged($query->paginate(20), fn ($r) => $this->serviceRequestRow($r));
+    }
+
+    public function updateServiceRequest(Request $request, ServiceRequest $serviceRequest): JsonResponse
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(ServiceRequest::STATUSES)], 'notes' => ['nullable', 'string', 'max:5000']]);
+        $serviceRequest->update($data + ['handled_by' => $request->user()->id]);
+        Audit::log('service_request.updated', $serviceRequest, ['status' => $data['status']]);
+
+        return response()->json($this->serviceRequestRow($serviceRequest->fresh()));
     }
 
     // ---- Admin file sharing ----------------------------------------------

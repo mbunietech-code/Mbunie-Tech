@@ -2,13 +2,13 @@ import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 
 export type ThemeMode = 'dark' | 'light';
 
-const STORAGE_KEY = 'nx-theme';
+const STORAGE_KEY = 'nx-theme-v2';
 
 /**
- * Public-site colour mode. The existing navy theme is `dark` (the default);
- * `light` swaps the dark bands for white surfaces. The preference is stored
- * locally and applied to <html data-theme="…">, which the light-mode styles in
- * `styles.css` key off. Admin pages are outside that scope and keep their look.
+ * Public-site colour mode. White mode (`light`) is the default; the navy
+ * theme (`dark`) is still available from the navbar toggle. The preference is
+ * stored locally and applied to <html data-theme="…">, which the light-mode
+ * styles in `styles.css` key off. Admin pages keep their own look.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -46,6 +46,6 @@ export class ThemeService {
     } catch {
       /* ignore */
     }
-    return 'dark';
+    return 'light';
   }
 }

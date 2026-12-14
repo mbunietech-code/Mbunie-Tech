@@ -93,6 +93,12 @@ import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
             New client?
             <a routerLink="/register" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Create an account</a>
           </p>
+          <p class="mt-3 text-center text-xs leading-relaxed text-mist-600">
+            By signing in you agree to our
+            <a routerLink="/terms" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Terms of Service</a>
+            and
+            <a routerLink="/privacy" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Privacy Policy</a>.
+          </p>
         </div>
       </div>
     </section>

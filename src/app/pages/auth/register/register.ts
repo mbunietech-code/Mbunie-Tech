@@ -86,7 +86,13 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
             <div>
               <label class="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-mist-600" for="reg-consent">
                 <input id="reg-consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-brand-500" formControlName="consent" />
-                <span>I agree that MbunieTech may store my details and contact me about my account and service requests. *</span>
+                <span>
+                  I agree to the
+                  <a routerLink="/terms" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Terms of Service</a>
+                  and
+                  <a routerLink="/privacy" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Privacy Policy</a>,
+                  and I agree that MbunieTech may store my details and contact me about my account and service requests. *
+                </span>
               </label>
               @if (error('consent')) { <p class="nx-field-error"><nx-icon name="info" [size]="13" /> {{ error('consent') }}</p> }
             </div>
@@ -149,7 +155,7 @@ export class RegisterPage {
     }
     if (control.valid) return null;
     const errors = control.errors ?? {};
-    if (errors['required']) return field === 'consent' ? 'Please confirm to continue.' : 'This field is required.';
+    if (errors['required']) return field === 'consent' ? 'Please accept the Terms of Service and Privacy Policy to continue.' : 'This field is required.';
     if (errors['email']) return 'Enter a valid email address.';
     if (errors['minlength']) return field === 'password' ? 'Use at least 10 characters.' : 'That is too short.';
     if (errors['maxlength']) return 'That is too long.';

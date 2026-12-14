@@ -7,7 +7,9 @@ use App\Models\AuditEvent;
 use App\Models\ContactMessage;
 use App\Models\ContentVersion;
 use App\Models\Employee;
+use App\Models\IdeaSubmission;
 use App\Models\Invitation;
+use App\Models\JobApplication;
 use App\Models\Role;
 use App\Models\SiteSection;
 use App\Models\User;
@@ -22,6 +24,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -118,6 +121,8 @@ class AdminApiController extends Controller
         return response()->json([
             'counts' => [
                 'newMessages' => $canMessages ? ContactMessage::where('status', 'new')->count() : 0,
+                'newApplications' => $canMessages ? JobApplication::where('status', 'new')->count() : 0,
+                'newIdeas' => $canMessages ? IdeaSubmission::where('status', 'new')->count() : 0,
                 'services' => count($site['services']['items'] ?? []),
                 'projects' => count($site['projects']['items'] ?? []),
                 'products' => count($site['products']['items'] ?? []),
@@ -262,6 +267,88 @@ class AdminApiController extends Controller
         Audit::log('message.updated', $message, ['status' => $data['status']]);
 
         return response()->json($this->message($message->fresh()));
+    }
+
+    // ---- Job applications ------------------------------------------------
+
+    private function application(JobApplication $a): array
+    {
+        return [
+            'id' => $a->id, 'name' => $a->name, 'email' => $a->email, 'phone' => $a->phone, 'role' => $a->role,
+            'portfolio' => $a->portfolio, 'message' => $a->message, 'status' => $a->status, 'notes' => $a->notes,
+            'cvName' => $a->cv_name, 'createdAt' => $a->created_at->toIso8601String(),
+        ];
+    }
+
+    private function filteredApplications(Request $request)
+    {
+        return JobApplication::query()
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")->orWhere('role', 'like', "%{$t}%")->orWhere('message', 'like', "%{$t}%")))
+            ->latest('id');
+    }
+
+    public function applications(Request $request): JsonResponse
+    {
+        return $this->paged($this->filteredApplications($request)->paginate(20), fn ($a) => $this->application($a));
+    }
+
+    public function updateApplication(Request $request, JobApplication $application): JsonResponse
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(JobApplication::STATUSES)], 'notes' => ['nullable', 'string', 'max:5000']]);
+        $application->update($data + ['handled_by' => $request->user()->id]);
+        Audit::log('application.updated', $application, ['status' => $data['status']]);
+
+        return response()->json($this->application($application->fresh()));
+    }
+
+    public function applicationCv(JobApplication $application)
+    {
+        abort_unless($application->cv_path && Storage::disk('local')->exists($application->cv_path), 404, 'File not found.');
+        Audit::log('application.cv_downloaded', $application);
+
+        return Storage::disk('local')->download($application->cv_path, $application->cv_name ?: 'cv');
+    }
+
+    // ---- Idea submissions ------------------------------------------------
+
+    private function idea(IdeaSubmission $i): array
+    {
+        return [
+            'id' => $i->id, 'name' => $i->name, 'email' => $i->email, 'phone' => $i->phone, 'category' => $i->category,
+            'title' => $i->title, 'description' => $i->description, 'status' => $i->status, 'notes' => $i->notes,
+            'attachmentName' => $i->attachment_name, 'createdAt' => $i->created_at->toIso8601String(),
+        ];
+    }
+
+    private function filteredIdeas(Request $request)
+    {
+        return IdeaSubmission::query()
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")->orWhere('category', 'like', "%{$t}%")->orWhere('title', 'like', "%{$t}%")->orWhere('description', 'like', "%{$t}%")))
+            ->latest('id');
+    }
+
+    public function ideas(Request $request): JsonResponse
+    {
+        return $this->paged($this->filteredIdeas($request)->paginate(20), fn ($i) => $this->idea($i));
+    }
+
+    public function updateIdea(Request $request, IdeaSubmission $idea): JsonResponse
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(IdeaSubmission::STATUSES)], 'notes' => ['nullable', 'string', 'max:5000']]);
+        $idea->update($data + ['handled_by' => $request->user()->id]);
+        Audit::log('idea.updated', $idea, ['status' => $data['status']]);
+
+        return response()->json($this->idea($idea->fresh()));
+    }
+
+    public function ideaAttachment(IdeaSubmission $idea)
+    {
+        abort_unless($idea->attachment_path && Storage::disk('local')->exists($idea->attachment_path), 404, 'File not found.');
+        Audit::log('idea.attachment_downloaded', $idea);
+
+        return Storage::disk('local')->download($idea->attachment_path, $idea->attachment_name ?: 'attachment');
     }
 
     // ---- Users -----------------------------------------------------------

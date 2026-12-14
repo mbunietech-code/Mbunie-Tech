@@ -87,14 +87,25 @@
       </div>
     </div>
 
-    <div
-      class="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/75 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>© {{ year }} {{ brand.legalName }}. {{ text.rights }}</p>
-      <p class="flex items-center gap-2">
-        <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
-        {{ text.note }}
-      </p>
+    <div class="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/75">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {{ year }} {{ brand.legalName }}. {{ text.rights }}</p>
+        <p class="flex items-center gap-2">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true"></span>
+          {{ text.note }}
+        </p>
+      </div>
+      <nav aria-label="Company and legal" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-white/75">
+        @if (careersEnabled) {
+          <a routerLink="/careers" class="transition-colors duration-200 hover:text-brand-400">Careers</a>
+        }
+        @if (ideasEnabled) {
+          <a routerLink="/ideas" class="transition-colors duration-200 hover:text-brand-400">Share an idea</a>
+        }
+        <a routerLink="/privacy" class="transition-colors duration-200 hover:text-brand-400">Privacy Policy</a>
+        <a routerLink="/terms" class="transition-colors duration-200 hover:text-brand-400">Terms of Service</a>
+        <a routerLink="/accessibility" class="transition-colors duration-200 hover:text-brand-400">Accessibility</a>
+      </nav>
     </div>
   </div>
 </footer>

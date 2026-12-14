@@ -8,7 +8,7 @@ export interface NavItem {
 }
 
 /** Brand marks are inlined (Lucide dropped brand icons). */
-export type BrandIconName = 'github' | 'linkedin' | 'x' | 'instagram';
+export type BrandIconName = 'github' | 'linkedin' | 'x' | 'instagram' | 'whatsapp';
 
 export interface SocialLink {
   label: string;

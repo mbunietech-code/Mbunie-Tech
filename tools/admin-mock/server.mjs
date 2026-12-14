@@ -22,6 +22,24 @@ const me = { id: 1, name: 'Demo Admin', email: 'admin@example.test', permissions
 const roles = [{ id: 1, name: 'System administrator' }, { id: 2, name: 'Marketing' }];
 const users = [{ id: 1, name: me.name, email: me.email, status: 'active', roles: [roles[0]], lastLoginAt: new Date().toISOString() }];
 const messages = [{ id: 1, name: 'Sample Visitor', email: 'visitor@example.test', service: 'Web Application Development', message: 'This is sample data from the mock server.', status: 'new', notes: null, createdAt: new Date().toISOString() }];
+const applications = [{ id: 1, name: 'Sample Applicant', email: 'applicant@example.test', phone: '+255 700 000 000', role: 'Engineering', portfolio: 'https://github.com/example', message: 'This is a sample application stored by the mock server.', status: 'new', notes: null, cvName: 'sample-cv.pdf', createdAt: new Date().toISOString() }];
+const ideas = [{ id: 1, name: 'Sample Founder', email: 'founder@example.test', phone: null, category: 'Product idea', title: 'Smart water meter alerts', description: 'This is a sample idea stored by the mock server.', status: 'new', notes: null, attachmentName: 'concept-note.pdf', createdAt: new Date().toISOString() }];
+let nextApplicationId = 2;
+let nextIdeaId = 2;
+
+const field = (raw, name) => {
+  const text = raw.toString('utf8');
+  const start = text.indexOf(`name="${name}"`);
+  if (start < 0) return '';
+  const after = text.indexOf('\r\n\r\n', start);
+  if (after < 0) return '';
+  const end = text.indexOf('\r\n--', after + 4);
+  return text.slice(after + 4, end < 0 ? undefined : end);
+};
+const fileName = (raw, name) => {
+  const m = raw.toString('utf8').match(new RegExp(`name="${name}"; filename="([^"]*)"`));
+  return m?.[1] ?? '';
+};
 
 const log = (action) => activity.unshift({ id: nextId++, action, user: me.name, createdAt: new Date().toISOString() });
 const paged = (list, page = 1) => ({ data: list.slice((page - 1) * 20, page * 20), meta: { currentPage: page, lastPage: Math.max(1, Math.ceil(list.length / 20)), total: list.length } });
@@ -75,6 +93,29 @@ createServer(async (req, res) => {
     messages.unshift({ id: nextId++, name: String(body.name), email: String(body.email), service: String(body.service), message: String(body.message), status: 'new', notes: null, createdAt: new Date().toISOString() });
     return send(201, { received: true });
   }
+  if (route === 'POST /api/careers/apply') {
+    if (!content.careers?.enabled) return send(404, { message: 'Applications are closed.' });
+    const name = field(raw, 'name');
+    const email = field(raw, 'email');
+    const cvName = fileName(raw, 'cv');
+    if (name.length < 2 || !email || !cvName) return send(422, { message: 'Check the highlighted fields.', errors: { cv: ['Attach your CV as a PDF, DOC or DOCX file up to 5 MB.'] } });
+    if (!field(raw, 'website')) {
+      applications.unshift({ id: nextApplicationId++, name, email, phone: field(raw, 'phone') || null, role: field(raw, 'role'), portfolio: field(raw, 'portfolio') || null, message: field(raw, 'message'), status: 'new', notes: null, cvName, createdAt: new Date().toISOString() });
+    }
+    return send(201, { received: true });
+  }
+  if (route === 'POST /api/ideas/submit') {
+    if (!content.ideas?.enabled) return send(404, { message: 'Idea submissions are closed.' });
+    const name = field(raw, 'name');
+    const email = field(raw, 'email');
+    const title = field(raw, 'title');
+    const description = field(raw, 'description');
+    if (name.length < 2 || !email || title.length < 3 || description.length < 30) return send(422, { message: 'Check the highlighted fields.', errors: { description: ['Describe the idea in a few sentences.'] } });
+    if (!field(raw, 'website')) {
+      ideas.unshift({ id: nextIdeaId++, name, email, phone: field(raw, 'phone') || null, category: field(raw, 'category'), title, description, status: 'new', notes: null, attachmentName: fileName(raw, 'attachment') || null, createdAt: new Date().toISOString() });
+    }
+    return send(201, { received: true });
+  }
   if (req.method === 'GET' && (m = url.pathname.match(/^\/uploads\/([a-f0-9]+\.\w+)$/)) && uploads.has(m[1])) {
     const file = uploads.get(m[1]);
     res.writeHead(200, { 'Content-Type': file.type, 'X-Content-Type-Options': 'nosniff' });
@@ -100,7 +141,7 @@ createServer(async (req, res) => {
     return send(204);
   }
   if (route === 'GET /api/admin/overview') return send(200, {
-    counts: { newMessages: messages.filter((x) => x.status === 'new').length, services: content.services.items.length, projects: content.projects.items.length, products: content.products.items.length },
+    counts: { newMessages: messages.filter((x) => x.status === 'new').length, newApplications: applications.filter((x) => x.status === 'new').length, newIdeas: ideas.filter((x) => x.status === 'new').length, services: content.services.items.length, projects: content.projects.items.length, products: content.products.items.length },
     recentMessages: messages.slice(0, 5), recentActivity: activity.slice(0, 10),
   });
   if (route === 'GET /api/admin/schema') return send(200, schema);
@@ -153,6 +194,42 @@ createServer(async (req, res) => {
     if (!found) return send(404, { message: 'Not found.' });
     Object.assign(found, { status: body.status, notes: body.notes || null });
     log('message.updated');
+    return send(200, found);
+  }
+
+  if (route === 'GET /api/admin/applications') {
+    const matching = applications.filter((x) => (status ? x.status === status : x.status !== 'spam') && `${x.name} ${x.email} ${x.role} ${x.message}`.toLowerCase().includes(q));
+    return send(200, paged(matching, page));
+  }
+  if (req.method === 'GET' && (m = url.pathname.match(/^\/api\/admin\/applications\/(\d+)\/cv$/))) {
+    const found = applications.find((x) => x.id === Number(m[1]));
+    if (!found) return send(404, { message: 'Not found.' });
+    res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${found.cvName || 'cv.pdf'}"` });
+    return res.end(`Mock CV file for ${found.name}`);
+  }
+  if (req.method === 'PUT' && (m = url.pathname.match(/^\/api\/admin\/applications\/(\d+)$/))) {
+    const found = applications.find((x) => x.id === Number(m[1]));
+    if (!found) return send(404, { message: 'Not found.' });
+    Object.assign(found, { status: body.status, notes: body.notes || null });
+    log('application.updated');
+    return send(200, found);
+  }
+
+  if (route === 'GET /api/admin/ideas') {
+    const matching = ideas.filter((x) => (status ? x.status === status : x.status !== 'spam') && `${x.name} ${x.email} ${x.category} ${x.title} ${x.description}`.toLowerCase().includes(q));
+    return send(200, paged(matching, page));
+  }
+  if (req.method === 'GET' && (m = url.pathname.match(/^\/api\/admin\/ideas\/(\d+)\/attachment$/))) {
+    const found = ideas.find((x) => x.id === Number(m[1]));
+    if (!found) return send(404, { message: 'Not found.' });
+    res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${found.attachmentName || 'attachment.pdf'}"` });
+    return res.end(`Mock attachment for ${found.title}`);
+  }
+  if (req.method === 'PUT' && (m = url.pathname.match(/^\/api\/admin\/ideas\/(\d+)$/))) {
+    const found = ideas.find((x) => x.id === Number(m[1]));
+    if (!found) return send(404, { message: 'Not found.' });
+    Object.assign(found, { status: body.status, notes: body.notes || null });
+    log('idea.updated');
     return send(200, found);
   }
 

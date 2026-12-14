@@ -11,8 +11,7 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
-      [routerLink]="['/services']"
-      [fragment]="service().slug"
+      [routerLink]="['/services', service().slug]"
       [style]="style()"
       class="nx-svc-card group flex h-full flex-col rounded-lg p-7"
     >

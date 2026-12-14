@@ -450,6 +450,23 @@
     color: var(--color-mist-400);
   }
 
+  .nx-field[type='file'] {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .nx-field[type='file']::file-selector-button {
+    margin-right: 0.75rem;
+    border: 1px solid var(--color-mist-200);
+    border-radius: 0.25rem;
+    background: var(--color-mist-50);
+    padding: 0.45rem 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-950);
+    cursor: pointer;
+  }
+
   .nx-field:focus {
     outline: none;
     border-color: var(--color-brand-400);
@@ -1124,4 +1141,279 @@
       url('/images/bg-earth.jpg');
     background-position: center 65%;
   }
+}
+
+/* ==========================================================================
+   White mode (light theme)
+   Opt-in via the navbar toggle; the existing dark blue look stays the default.
+   Scoped to the public shell (`nx-main-layout`) so /admin is not affected.
+   These rules are intentionally unlayered so they can sit over Tailwind
+   utilities without adding `!important` to every override.
+   ========================================================================== */
+html[data-theme='light'] body {
+  background-color: #ffffff;
+  color: var(--color-mist-700);
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: var(--color-mist-100);
+}
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: var(--color-mist-400);
+  border-color: var(--color-mist-100);
+}
+html[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mist-500);
+}
+
+html[data-theme='light'] nx-main-layout {
+  background-color: #ffffff;
+  color: var(--color-mist-700);
+}
+
+/* --- dark surfaces become white / pale blue bands ------------------------- */
+html[data-theme='light'] nx-main-layout .bg-ink-950 {
+  background-color: #ffffff;
+}
+html[data-theme='light'] nx-main-layout .bg-ink-900 {
+  background-color: #f2f8fd;
+}
+html[data-theme='light'] nx-main-layout .bg-ink-850 {
+  background-color: #eaf3fa;
+}
+html[data-theme='light'] nx-main-layout .bg-ink-700 {
+  background-color: #e4f0fa;
+}
+html[data-theme='light'] nx-main-layout .bg-ink-950\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+html[data-theme='light'] nx-main-layout .nx-mobile-backdrop {
+  background-color: rgba(255, 255, 255, 0.97);
+}
+html[data-theme='light'] nx-main-layout .bg-white\/10 {
+  background-color: var(--color-mist-200);
+}
+
+/* --- photo veils become soft light gradients ------------------------------ */
+html[data-theme='light'] nx-main-layout :is(.nx-photo-bg, .nx-photo-bg--calm, .nx-photo-bg--one, .nx-photo-bg--melt, .nx-photo-bg--deep) {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(60rem 28rem at 88% -8%, rgba(0, 222, 255, 0.1), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-mist-50) 100%);
+  background-position: center;
+  background-attachment: scroll;
+}
+
+html[data-theme='light'] nx-main-layout .nx-hero-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(52rem 30rem at 82% 8%, rgba(0, 222, 255, 0.16), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
+}
+html[data-theme='light'] nx-main-layout .nx-arch {
+  background: #ffffff;
+}
+
+/* --- typography colours --------------------------------------------------- */
+html[data-theme='light'] nx-main-layout .text-white {
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .text-mist-100 {
+  color: var(--color-mist-700);
+}
+html[data-theme='light'] nx-main-layout :is(.text-mist-200, .text-mist-300, .text-mist-400, .text-mist-500) {
+  color: var(--color-mist-600);
+}
+html[data-theme='light'] nx-main-layout :is(.text-brand-300, .text-brand-400) {
+  color: var(--color-brand-700);
+}
+html[data-theme='light'] nx-main-layout .text-iris-400 {
+  color: var(--color-iris-600);
+}
+/* keep white glyphs white on solid brand/WhatsApp chips */
+html[data-theme='light'] nx-main-layout [class*='bg-brand-'].text-white,
+html[data-theme='light'] nx-main-layout nx-whatsapp-button a {
+  color: #ffffff;
+}
+
+/* --- borders and hover accents ------------------------------------------- */
+html[data-theme='light'] nx-main-layout :is(.border-white\/10, .border-white\/15, .border-white\/25) {
+  border-color: var(--color-mist-200);
+}
+html[data-theme='light'] nx-main-layout .hover\:text-brand-400:hover {
+  color: var(--color-brand-700);
+}
+html[data-theme='light'] nx-main-layout .hover\:border-brand-400\/60:hover {
+  border-color: var(--color-brand-500);
+}
+
+/* --- buttons -------------------------------------------------------------- */
+html[data-theme='light'] nx-main-layout .nx-btn--outline {
+  border-color: var(--color-brand-600);
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-btn--outline:hover {
+  background: var(--color-brand-400);
+  border-color: var(--color-brand-400);
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-btn--ghost-dark {
+  background: rgba(2, 29, 68, 0.02);
+  border-color: var(--color-mist-300);
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-btn--ghost-dark:hover {
+  background: var(--color-mist-100);
+  border-color: var(--color-mist-400);
+}
+html[data-theme='light'] nx-main-layout .nx-btn--on-dark {
+  background: var(--color-ink-950);
+  color: #ffffff;
+}
+html[data-theme='light'] nx-main-layout .nx-btn--on-dark:hover {
+  background: var(--color-ink-800);
+}
+
+/* --- navigation ----------------------------------------------------------- */
+html[data-theme='light'] nx-main-layout .nx-nav-link {
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-nav-link:hover,
+html[data-theme='light'] nx-main-layout .nx-nav-link.is-active {
+  color: var(--color-brand-700);
+}
+html[data-theme='light'] nx-main-layout .nx-nav-link.is-active::before {
+  background: var(--color-brand-600);
+}
+html[data-theme='light'] nx-main-layout .nx-tool-btn:hover {
+  background-color: var(--color-mist-100);
+}
+html[data-theme='light'] nx-navbar header.bg-ink-950\/90 {
+  box-shadow: 0 18px 40px -30px rgba(2, 29, 68, 0.35);
+}
+
+/* --- eyebrows, links, cards, service tiles -------------------------------- */
+html[data-theme='light'] nx-main-layout .nx-eyebrow {
+  color: var(--color-brand-700);
+}
+html[data-theme='light'] nx-main-layout .nx-eyebrow::before {
+  background: var(--color-brand-600);
+}
+html[data-theme='light'] nx-main-layout .nx-link {
+  color: var(--color-brand-700);
+}
+html[data-theme='light'] nx-main-layout .nx-link:hover {
+  color: var(--color-ink-950);
+}
+
+html[data-theme='light'] nx-main-layout .nx-card-dark {
+  background: #ffffff;
+  border-color: var(--color-mist-200);
+  box-shadow:
+    0 1px 2px rgba(2, 29, 68, 0.04),
+    0 16px 40px -32px rgba(2, 29, 68, 0.28);
+}
+html[data-theme='light'] nx-main-layout .nx-card-dark:hover {
+  border-color: var(--color-brand-500);
+  box-shadow:
+    0 1px 2px rgba(2, 29, 68, 0.04),
+    0 24px 48px -32px rgba(2, 29, 68, 0.35);
+}
+
+html[data-theme='light'] nx-main-layout .nx-svc-card {
+  background: #ffffff;
+  border-color: var(--color-mist-200);
+  border-top-color: var(--svc);
+  box-shadow:
+    0 1px 2px rgba(2, 29, 68, 0.04),
+    0 16px 40px -32px rgba(2, 29, 68, 0.25);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-card:hover {
+  background: #ffffff;
+  border-color: color-mix(in srgb, var(--svc) 50%, var(--color-mist-200));
+  border-top-color: var(--svc);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-icon {
+  color: color-mix(in srgb, var(--svc) 38%, var(--color-ink-950));
+  border-color: color-mix(in srgb, var(--svc) 55%, var(--color-mist-300));
+  background-color: color-mix(in srgb, var(--svc) 12%, #ffffff);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-card:hover .nx-svc-icon {
+  background-color: color-mix(in srgb, var(--svc) 70%, var(--color-brand-500));
+  border-color: transparent;
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-link {
+  color: color-mix(in srgb, var(--svc) 38%, var(--color-ink-950));
+}
+
+/* --- service detail bands on /services ------------------------------------ */
+html[data-theme='light'] nx-main-layout .nx-svc-band {
+  --svc-bg: #ffffff !important;
+  --svc-fg: var(--color-ink-950) !important;
+  background: #ffffff;
+  color: var(--color-ink-950);
+  border-top-color: color-mix(in srgb, var(--svc) 40%, var(--color-brand-600));
+}
+html[data-theme='light'] nx-main-layout section.nx-svc-band:nth-of-type(even) {
+  background: #f5f9fd;
+}
+html[data-theme='light'] nx-main-layout .nx-svc-band .nx-svc-tile {
+  background: color-mix(in srgb, var(--svc) 22%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--svc) 55%, var(--color-mist-200));
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-band .nx-svc-btn {
+  background: var(--color-brand-400);
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-band .nx-svc-btn:hover {
+  background: var(--color-brand-300);
+  color: var(--color-ink-950);
+}
+html[data-theme='light'] nx-main-layout .nx-svc-band .nx-svc-textlink,
+html[data-theme='light'] nx-main-layout .nx-svc-band .nx-svc-textlink:hover {
+  color: var(--color-brand-700);
+}
+
+/* --- footer --------------------------------------------------------------- */
+html[data-theme='light'] nx-main-layout nx-footer .text-white\/90 {
+  color: var(--color-mist-700);
+}
+html[data-theme='light'] nx-main-layout nx-footer .text-white\/75 {
+  color: var(--color-mist-600);
+}
+html[data-theme='light'] nx-main-layout nx-footer .border-white\/25 {
+  border-color: var(--color-mist-300);
+}
+
+/* --- hero, devices and call-to-action band -------------------------------- */
+html[data-theme='light'] nx-main-layout .nx-device {
+  border-color: var(--color-mist-200);
+  box-shadow: 0 28px 60px -36px rgba(2, 29, 68, 0.45);
+}
+html[data-theme='light'] nx-main-layout .nx-h1 .text-brand-400 {
+  animation: none;
+  text-shadow: none;
+}
+html[data-theme='light'] nx-main-layout nx-cta-band .nx-card-dark {
+  animation: none;
+  border-color: var(--color-mist-200);
+  box-shadow: 0 24px 60px -40px rgba(2, 29, 68, 0.35);
+}
+
+/* FAQ accordion marker */
+.nx-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.nx-faq-item[open] .nx-faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--color-brand-400);
+  color: var(--color-ink-950);
+  background: var(--color-brand-400);
+}
+.nx-faq-item summary:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
 }

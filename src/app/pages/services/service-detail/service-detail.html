@@ -1,0 +1,195 @@
+@if (service(); as s) {
+  <!-- ══ Service hero ═══════════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden border-b border-white/10 bg-ink-950 nx-photo-bg">
+    <div class="nx-container relative pb-10 pt-24 sm:pb-12 sm:pt-28">
+      <a routerLink="/services" class="nx-link text-sm nx-rise" aria-label="Back to all services">
+        <nx-icon name="arrowLeft" [size]="16" />
+        All services
+      </a>
+
+      <div class="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <p class="nx-eyebrow nx-rise" style="--nx-delay: 80ms">Service</p>
+          <h1 class="nx-h1 mt-5 max-w-3xl text-white nx-rise" style="--nx-delay: 120ms">
+            {{ s.title }}
+          </h1>
+          <p class="nx-lede mt-5 max-w-2xl text-mist-300 nx-rise" style="--nx-delay: 180ms">
+            {{ s.description }}
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row nx-rise" style="--nx-delay: 240ms">
+            <a nxButton="primary" routerLink="/contact">
+              Discuss this service
+              <nx-icon name="arrowRight" [size]="17" />
+            </a>
+            <a nxButton="ghost-dark" routerLink="/projects">See related work</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 nx-fade" style="--nx-delay: 260ms" aria-hidden="true">
+          <div class="rounded-lg border border-white/10 bg-white p-2 shadow-[0_28px_60px_-36px_rgba(2,29,68,0.7)]">
+            <div class="overflow-hidden rounded-md">
+              <nx-tech-visual [variant]="s.visual" tone="light" accent="brand" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ Outcomes & deliverables ════════════════════════════════════════ -->
+  <section class="bg-white py-10 sm:py-14">
+    <div class="nx-container grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-7" nxReveal>
+        <p class="nx-eyebrow nx-eyebrow--light">Outcomes</p>
+        <h2 class="nx-h2 mt-4 max-w-2xl text-ink-950">What this service delivers</h2>
+        <p class="nx-lede mt-4 max-w-2xl text-mist-600">
+          Concrete outcomes your team can plan around, backed by senior engineers who stay from
+          discovery to handover.
+        </p>
+
+        @if (s.benefits.length) {
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+            @for (benefit of s.benefits; track benefit; let index = $index) {
+              <li
+                class="flex gap-3 rounded-lg border border-mist-200 bg-mist-50 p-4 text-sm leading-relaxed text-mist-700"
+                nxReveal
+                nxRevealDelay="{{ index * 60 }}"
+              >
+                <span class="mt-0.5 shrink-0 text-brand-600">
+                  <nx-icon name="circleCheck" [size]="18" />
+                </span>
+                <span>{{ benefit }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <aside class="lg:col-span-5" nxReveal="right" nxRevealDelay="120">
+        <div class="nx-card p-7">
+          @if (s.deliverables.length) {
+            <h2 class="nx-h4 text-ink-950">Typical deliverables</h2>
+            <ul class="mt-5 space-y-3">
+              @for (deliverable of s.deliverables; track deliverable) {
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-mist-700">
+                  <span class="mt-0.5 shrink-0 text-brand-600">
+                    <nx-icon name="check" [size]="16" />
+                  </span>
+                  {{ deliverable }}
+                </li>
+              }
+            </ul>
+          }
+
+          @if (s.technologies.length) {
+            <div class="mt-6 border-t border-mist-200 pt-6">
+              <h2 class="nx-h4 text-ink-950">Technologies & practices</h2>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                @for (tech of s.technologies; track tech) {
+                  <li
+                    class="rounded-full border border-mist-200 bg-white px-3 py-1 text-xs font-semibold text-mist-700"
+                  >
+                    {{ tech }}
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <a nxButton="primary" routerLink="/contact" class="mt-7 w-full">
+            Start a conversation
+            <nx-icon name="arrowRight" [size]="17" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══ Delivery process ═══════════════════════════════════════════════ -->
+  <section class="bg-mist-50 py-10 sm:py-14">
+    <div class="nx-container">
+      <div nxReveal>
+        <p class="nx-eyebrow nx-eyebrow--light">How we work</p>
+        <h2 class="nx-h2 mt-4 max-w-2xl text-ink-950">A delivery process built for momentum</h2>
+        <p class="nx-lede mt-4 max-w-2xl text-mist-600">
+          The same disciplined process runs behind every {{ s.title.toLowerCase() }} engagement.
+        </p>
+      </div>
+
+      <ol class="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-y-8 lg:grid-cols-3 lg:gap-x-8">
+        @for (step of processSteps; track step.step; let index = $index; let last = $last) {
+          <div nxReveal nxRevealDelay="{{ index * 70 }}">
+            <nx-process-step [step]="step" [last]="last" />
+          </div>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ Related projects ═══════════════════════════════════════════════ -->
+  @if (related().length) {
+    <section class="bg-white py-10 sm:py-14">
+      <div class="nx-container">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" nxReveal>
+          <div>
+            <p class="nx-eyebrow nx-eyebrow--light">Selected work</p>
+            <h2 class="nx-h2 mt-4 max-w-2xl text-ink-950">Related projects</h2>
+          </div>
+          <a nxLink routerLink="/projects" class="shrink-0 text-sm">
+            All projects
+            <nx-icon name="arrowRight" [size]="15" />
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          @for (project of related(); track project.slug; let index = $index) {
+            <div nxReveal nxRevealDelay="{{ index * 100 }}">
+              <nx-project-card [project]="project" />
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ══ Other services ═════════════════════════════════════════════════ -->
+  <section class="border-t border-mist-200 bg-mist-50 py-10 sm:py-12">
+    <div class="nx-container">
+      <h2 class="nx-h4 text-ink-950" nxReveal>Explore other services</h2>
+      <div class="mt-5 flex flex-wrap gap-3" nxReveal nxRevealDelay="80">
+        @for (other of otherServices(); track other.slug) {
+          <a
+            [routerLink]="['/services', other.slug]"
+            class="inline-flex items-center gap-2 rounded-full border border-mist-200 bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition-colors duration-300 hover:border-brand-500 hover:text-brand-700"
+          >
+            {{ other.title }}
+            <nx-icon name="arrowRight" [size]="14" />
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <nx-cta-band
+    title="Ready to move this forward?"
+    description="Tell us what you are building and we will come back with a clear next step."
+    primaryLabel="Get in touch"
+    secondaryLabel="View our work"
+  />
+} @else {
+  <!-- ══ Unknown slug ═══════════════════════════════════════════════════ -->
+  <section class="bg-white">
+    <div class="nx-container py-24 text-center">
+      <p class="nx-eyebrow nx-eyebrow--light justify-center">Not found</p>
+      <h1 class="nx-h2 mx-auto mt-4 max-w-xl text-ink-950">That service page does not exist</h1>
+      <p class="mx-auto mt-4 max-w-md text-center text-mist-600">
+        The link may be outdated. Browse all six services instead.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a nxButton="primary" routerLink="/services">View all services</a>
+        <a nxButton="ghost-light" routerLink="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+}

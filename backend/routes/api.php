@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('site', [PublicSiteController::class, 'content'])->middleware('throttle:120,1');
 Route::post('contact', [PublicSiteController::class, 'contact'])->middleware('throttle:5,1');
+Route::post('careers/apply', [PublicSiteController::class, 'apply'])->middleware('throttle:5,1');
+Route::post('ideas/submit', [PublicSiteController::class, 'submitIdea'])->middleware('throttle:5,1');
 
 // The dashboard API (docs/ADMIN_API.md). Session cookie + CSRF, so it uses the web group.
 Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)->group(function () {
@@ -32,6 +34,12 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
             Route::get('messages', 'messages');
             Route::get('messages/export', 'exportMessages')->middleware('perm:messages.manage');
             Route::put('messages/{message}', 'updateMessage')->middleware('perm:messages.manage')->whereNumber('message');
+            Route::get('applications', 'applications');
+            Route::get('applications/{application}/cv', 'applicationCv')->whereNumber('application');
+            Route::put('applications/{application}', 'updateApplication')->middleware('perm:messages.manage')->whereNumber('application');
+            Route::get('ideas', 'ideas');
+            Route::get('ideas/{idea}/attachment', 'ideaAttachment')->whereNumber('idea');
+            Route::put('ideas/{idea}', 'updateIdea')->middleware('perm:messages.manage')->whereNumber('idea');
         });
 
         Route::get('users', 'users')->middleware('perm:users.view');

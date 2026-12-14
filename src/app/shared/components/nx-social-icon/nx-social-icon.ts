@@ -8,7 +8,7 @@ import type { BrandIconName } from '../../../models/site.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nx-icon' },
   template: `
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-full w-full">
       <path [attr.d]="path()" />
     </svg>
   `,

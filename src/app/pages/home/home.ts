@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
+import { ClientsSection } from './sections/clients/clients';
+import { FaqSection } from './sections/faq/faq';
 import { FeaturedProjectsSection } from './sections/featured-projects/featured-projects';
 import { HeroSection } from './sections/hero/hero';
 import { IntroSection } from './sections/intro/intro';
@@ -14,6 +16,7 @@ import { HOME } from '../../data/page-content.data';
   selector: 'nx-home-page',
   imports: [
     HeroSection,
+    ClientsSection,
     IntroSection,
     ServicesOverviewSection,
     WhyUsSection,
@@ -21,11 +24,13 @@ import { HOME } from '../../data/page-content.data';
     ProcessSection,
     StatsSection,
     TestimonialsSection,
+    FaqSection,
     NxCtaBand,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <nx-home-hero />
+    <nx-home-clients />
     @if (home.intro.visible) {
       <nx-home-intro />
     }
@@ -47,6 +52,7 @@ import { HOME } from '../../data/page-content.data';
     @if (home.testimonials.visible) {
       <nx-home-testimonials />
     }
+    <nx-home-faq />
     @if (home.cta.visible) {
       <nx-cta-band
         [title]="home.cta.title"

@@ -2,23 +2,23 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../../core/services/content.service';
 import { WHATSAPP } from '../../../data/page-content.data';
-import { NxIcon } from '../nx-icon/nx-icon';
+import { NxSocialIcon } from '../nx-social-icon/nx-social-icon';
 
 /** Floating chat button. Falls back to the contact page until a number is set. */
 @Component({
   selector: 'nx-whatsapp-button',
-  imports: [RouterLink, NxIcon],
+  imports: [RouterLink, NxSocialIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (settings.enabled) {
       @if (link) {
         <a [href]="link" target="_blank" rel="noopener noreferrer" [class]="classes" aria-label="Chat with us on WhatsApp">
-          <nx-icon name="chat" [size]="22" />
+          <nx-social-icon name="whatsapp" class="h-[22px] w-[22px] shrink-0" />
           <span class="hidden sm:inline">{{ settings.label }}</span>
         </a>
       } @else {
         <a routerLink="/contact" [class]="classes" aria-label="Contact us">
-          <nx-icon name="chat" [size]="22" />
+          <nx-social-icon name="whatsapp" class="h-[22px] w-[22px] shrink-0" />
           <span class="hidden sm:inline">{{ settings.label }}</span>
         </a>
       }

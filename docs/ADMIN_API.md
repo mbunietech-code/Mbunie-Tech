@@ -110,7 +110,7 @@ Field types: `text`, `textarea`, `email`, `link`, `image`, `color`, `number` (`m
 Section keys: `brand`, `appearance`, `navigation`, `contact_info`, `whatsapp`, `footer`, `seo`,
 `home`, `clients`, `why_us`, `process_steps`, `stats`, `testimonials`, `products`, `products_page`,
 `services`, `services_page`, `projects`, `projects_page`, `project_detail`, `about`, `team`,
-`milestones`, `core_values`, `approach`, `contact_page`, `not_found`.
+`milestones`, `core_values`, `approach`, `careers` (page toggle + wording), `ideas` (page toggle + wording), `contact_page`, `not_found`.
 
 **Adding a new editable item later:** add it to `config/site.php` and `default-site.json`. The
 dashboard draws it automatically. Showing it on the public website still needs front-end work.
@@ -137,6 +137,26 @@ Paged list:
 ```json
 { "data": [ ], "meta": { "currentPage": 1, "lastPage": 3, "total": 52 } }
 ```
+
+### 3.4b Applications and ideas (`messages.view`; changes need `messages.manage`)
+
+Public endpoints (multipart form data, throttled):
+
+- `POST /api/careers/apply` — `name, email, phone?, role, portfolio?, message, consent, website` (honeypot) + `cv` (PDF/DOC/DOCX, max 5 MB). Returns `404` while the `careers` content section has `enabled: false`. CVs are stored privately on the local disk.
+- `POST /api/ideas/submit` — `name, email, phone?, category, title, description, consent, website` (honeypot) + optional `attachment` (PDF/image/DOC/DOCX, max 5 MB). Returns `404` while the `ideas` content section has `enabled: false`.
+
+Admin endpoints:
+
+| Method and path | Body | Response |
+|---|---|---|
+| `GET /applications?status=&q=&page=` | | Paged list of Application `{id, name, email, phone, role, portfolio, message, status, notes, cvName, createdAt}` |
+| `PUT /applications/{id}` | `{status, notes}` | Application |
+| `GET /applications/{id}/cv` | | Private CV download |
+| `GET /ideas?status=&q=&page=` | | Paged list of Idea `{id, name, email, phone, category, title, description, status, notes, attachmentName, createdAt}` |
+| `PUT /ideas/{id}` | `{status, notes}` | Idea |
+| `GET /ideas/{id}/attachment` | | Private attachment download |
+
+Statuses use the same set as messages: `new`, `in_progress`, `replied`, `closed`, `spam`.
 
 ### 3.5 Users
 

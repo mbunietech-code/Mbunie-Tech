@@ -34,6 +34,10 @@
             "core_values",
             "approach"
         ],
+        "Careers and ideas": [
+            "careers",
+            "ideas"
+        ],
         "Other pages": [
             "contact_page",
             "not_found"
@@ -153,7 +157,8 @@
                                 "github": "GitHub",
                                 "linkedin": "LinkedIn",
                                 "x": "X",
-                                "instagram": "Instagram"
+                                "instagram": "Instagram",
+                                "whatsapp": "WhatsApp"
                             }
                         },
                         "url": {
@@ -1460,6 +1465,90 @@
                 "description": {
                     "type": "text",
                     "label": "Text"
+                }
+            }
+        },
+        "careers": {
+            "label": "Careers page",
+            "help": "Switch the careers and volunteering page on or off, and edit its wording.",
+            "fields": {
+                "enabled": {
+                    "type": "toggle",
+                    "label": "Show the careers page and application form"
+                },
+                "heroTitle": {
+                    "type": "text",
+                    "label": "Heading",
+                    "required": true
+                },
+                "heroDescription": {
+                    "type": "textarea",
+                    "label": "Text under the heading"
+                },
+                "formTitle": {
+                    "type": "text",
+                    "label": "Form heading",
+                    "required": true
+                },
+                "formNote": {
+                    "type": "text",
+                    "label": "Note under the form heading"
+                },
+                "consent": {
+                    "type": "text",
+                    "label": "Consent sentence",
+                    "required": true
+                },
+                "successTitle": {
+                    "type": "text",
+                    "label": "Thank-you heading",
+                    "required": true
+                },
+                "successText": {
+                    "type": "text",
+                    "label": "Thank-you text"
+                }
+            }
+        },
+        "ideas": {
+            "label": "Idea submission page",
+            "help": "Switch the \"Share an idea\" page on or off, and edit its wording.",
+            "fields": {
+                "enabled": {
+                    "type": "toggle",
+                    "label": "Show the idea submission page and form"
+                },
+                "heroTitle": {
+                    "type": "text",
+                    "label": "Heading",
+                    "required": true
+                },
+                "heroDescription": {
+                    "type": "textarea",
+                    "label": "Text under the heading"
+                },
+                "formTitle": {
+                    "type": "text",
+                    "label": "Form heading",
+                    "required": true
+                },
+                "formNote": {
+                    "type": "text",
+                    "label": "Note under the form heading"
+                },
+                "consent": {
+                    "type": "text",
+                    "label": "Consent sentence",
+                    "required": true
+                },
+                "successTitle": {
+                    "type": "text",
+                    "label": "Thank-you heading",
+                    "required": true
+                },
+                "successText": {
+                    "type": "text",
+                    "label": "Thank-you text"
                 }
             }
         }

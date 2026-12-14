@@ -11,6 +11,15 @@
     />
     <meta name="theme-color" content="#021d44" />
     <meta name="color-scheme" content="dark light" />
+    <script>
+      // Apply the saved colour mode before first paint so the theme does not flash.
+      try {
+        if (localStorage.getItem('nx-theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/png" href="/images/logo-192.png" />
     <link rel="apple-touch-icon" href="/images/logo-192.png" />
     <link rel="preload" as="style" href="fonts/fonts.css" />

@@ -1,0 +1,291 @@
+@if (c.enabled) {
+  <nx-page-hero [title]="c.heroTitle" [description]="c.heroDescription" />
+
+  <section class="bg-white py-10 sm:py-14">
+    <div class="nx-container grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5" nxReveal>
+        <p class="nx-eyebrow nx-eyebrow--light">Share an idea</p>
+        <h2 class="nx-h2 mt-4 max-w-xl text-ink-950">Good ideas deserve an honest conversation</h2>
+        <p class="mt-4 leading-relaxed text-mist-600">
+          You do not need a finished specification or a pitch deck. Tell us the problem you see, who
+          it affects and what a better outcome would look like. If a document or sketch helps, attach it.
+        </p>
+
+        <ol class="mt-8 space-y-5">
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 font-display text-sm font-bold text-brand-700">01</span>
+            <div>
+              <h3 class="nx-h4 text-ink-950">We review it</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mist-600">A senior member of the team reads every submission and looks at feasibility, impact and fit.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 font-display text-sm font-bold text-brand-700">02</span>
+            <div>
+              <h3 class="nx-h4 text-ink-950">We reply with feedback</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mist-600">If it is not something we can help with, we will say so honestly and point you in a useful direction where we can.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 font-display text-sm font-bold text-brand-700">03</span>
+            <div>
+              <h3 class="nx-h4 text-ink-950">If there is a fit, we scope a next step</h3>
+              <p class="mt-1 text-sm leading-relaxed text-mist-600">That might be a discovery workshop, a prototype or a clear proposal with milestones and costs.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="mt-7 rounded-lg border border-mist-200 bg-mist-50 p-4 text-sm leading-relaxed text-mist-700">
+          Please do not send passwords, personal data of other people, or confidential material you
+          are not allowed to share.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7" nxReveal="right" nxRevealDelay="100">
+        <div class="nx-card p-6 sm:p-8">
+          @if (!success()) {
+            <h2 class="nx-h4 text-ink-950">{{ c.formTitle }}</h2>
+            <p class="mt-1.5 text-sm text-mist-600">{{ c.formNote }}</p>
+
+            <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="mt-6 space-y-4">
+              <div class="hidden" aria-hidden="true">
+                <label>Website <input id="idea-website" type="text" tabindex="-1" autocomplete="off" /></label>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="nx-label" for="idea-name">Full name *</label>
+                  <input
+                    id="idea-name"
+                    name="name"
+                    type="text"
+                    class="nx-field"
+                    formControlName="name"
+                    autocomplete="name"
+                    placeholder="Jordan Lee"
+                    [attr.aria-invalid]="invalid(f.name)"
+                    [attr.aria-describedby]="invalid(f.name) ? 'idea-name-error' : null"
+                  />
+                  @if (error(f.name, messages['name']); as message) {
+                    <p class="nx-field-error" id="idea-name-error">
+                      <nx-icon name="info" [size]="13" />
+                      {{ message }}
+                    </p>
+                  }
+                </div>
+
+                <div>
+                  <label class="nx-label" for="idea-email">Email *</label>
+                  <input
+                    id="idea-email"
+                    name="email"
+                    type="email"
+                    class="nx-field"
+                    formControlName="email"
+                    autocomplete="email"
+                    placeholder="jordan@example.com"
+                    [attr.aria-invalid]="invalid(f.email)"
+                    [attr.aria-describedby]="invalid(f.email) ? 'idea-email-error' : null"
+                  />
+                  @if (error(f.email, messages['email']); as message) {
+                    <p class="nx-field-error" id="idea-email-error">
+                      <nx-icon name="info" [size]="13" />
+                      {{ message }}
+                    </p>
+                  }
+                </div>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="nx-label" for="idea-phone">Phone (optional)</label>
+                  <input
+                    id="idea-phone"
+                    name="phone"
+                    type="tel"
+                    class="nx-field"
+                    formControlName="phone"
+                    autocomplete="tel"
+                    placeholder="+255 ..."
+                    [attr.aria-invalid]="invalid(f.phone)"
+                    [attr.aria-describedby]="invalid(f.phone) ? 'idea-phone-error' : null"
+                  />
+                  @if (error(f.phone, messages['phone']); as message) {
+                    <p class="nx-field-error" id="idea-phone-error">
+                      <nx-icon name="info" [size]="13" />
+                      {{ message }}
+                    </p>
+                  }
+                </div>
+
+                <div>
+                  <label class="nx-label" for="idea-category">What kind of idea is it? *</label>
+                  <select
+                    id="idea-category"
+                    name="category"
+                    class="nx-field"
+                    formControlName="category"
+                    [attr.aria-invalid]="invalid(f.category)"
+                    [attr.aria-describedby]="invalid(f.category) ? 'idea-category-error' : null"
+                  >
+                    <option value="" disabled>Choose a category</option>
+                    @for (category of categories; track category) {
+                      <option [value]="category">{{ category }}</option>
+                    }
+                  </select>
+                  @if (error(f.category, messages['category']); as message) {
+                    <p class="nx-field-error" id="idea-category-error">
+                      <nx-icon name="info" [size]="13" />
+                      {{ message }}
+                    </p>
+                  }
+                </div>
+              </div>
+
+              <div>
+                <label class="nx-label" for="idea-title">Short title *</label>
+                <input
+                  id="idea-title"
+                  name="title"
+                  type="text"
+                  class="nx-field"
+                  formControlName="title"
+                  placeholder="One line that captures the idea"
+                  [attr.aria-invalid]="invalid(f.title)"
+                  [attr.aria-describedby]="invalid(f.title) ? 'idea-title-error' : null"
+                />
+                @if (error(f.title, messages['title']); as message) {
+                  <p class="nx-field-error" id="idea-title-error">
+                    <nx-icon name="info" [size]="13" />
+                    {{ message }}
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label class="nx-label" for="idea-description">Tell us about it *</label>
+                <textarea
+                  id="idea-description"
+                  name="description"
+                  class="nx-field min-h-[9rem]"
+                  formControlName="description"
+                  placeholder="What is the problem, who has it, and what would a good solution change for them?"
+                  [attr.aria-invalid]="invalid(f.description)"
+                  [attr.aria-describedby]="invalid(f.description) ? 'idea-description-error' : null"
+                ></textarea>
+                @if (error(f.description, messages['description']); as message) {
+                  <p class="nx-field-error" id="idea-description-error">
+                    <nx-icon name="info" [size]="13" />
+                    {{ message }}
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label class="nx-label" for="idea-attachment">Sketch or document (optional)</label>
+                <input
+                  id="idea-attachment"
+                  name="attachment"
+                  type="file"
+                  class="nx-field"
+                  accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"
+                  aria-describedby="idea-attachment-help"
+                  [attr.aria-invalid]="!!attachmentError()"
+                  (change)="onAttachment($event)"
+                />
+                <p id="idea-attachment-help" class="mt-1.5 text-xs text-mist-600">PDF, PNG, JPG, WebP, DOC or DOCX, up to 5 MB.</p>
+                @if (attachmentError()) {
+                  <p class="nx-field-error" role="alert">
+                    <nx-icon name="info" [size]="13" />
+                    {{ attachmentError() }}
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-mist-600" for="idea-consent">
+                  <input
+                    id="idea-consent"
+                    name="consent"
+                    type="checkbox"
+                    class="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-brand-500"
+                    formControlName="consent"
+                    [attr.aria-invalid]="invalid(f.consent)"
+                    [attr.aria-describedby]="invalid(f.consent) ? 'idea-consent-error' : null"
+                  />
+                  <span>{{ c.consent }} *</span>
+                </label>
+                @if (error(f.consent, messages['consent']); as message) {
+                  <p class="nx-field-error" id="idea-consent-error">
+                    <nx-icon name="info" [size]="13" />
+                    {{ message }}
+                  </p>
+                }
+              </div>
+
+              @if (failure()) {
+                <p class="nx-field-error" role="alert">
+                  <nx-icon name="info" [size]="13" />
+                  {{ failure() }}
+                </p>
+              }
+
+              <div class="flex flex-col gap-3 border-t border-mist-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <button type="submit" nxButton="primary" [disabled]="submitting()">
+                  @if (submitting()) {
+                    <nx-icon name="loader" [size]="17" class="animate-spin" />
+                    Sending…
+                  } @else {
+                    Submit idea
+                    <nx-icon name="send" [size]="16" />
+                  }
+                </button>
+                <p class="text-xs text-mist-600">We keep idea submissions private and use them only to reply to you.</p>
+              </div>
+            </form>
+          } @else {
+            <div class="py-4 text-center">
+              <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white">
+                <nx-icon name="check" [size]="28" />
+              </span>
+              <h2 class="nx-h4 mt-5 text-ink-950">{{ c.successTitle }}</h2>
+              <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-mist-600">{{ c.successText }}</p>
+              <button type="button" nxButton="ghost-light" nxButtonSize="sm" class="mt-5" (click)="reset()">
+                Share another idea
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nx-cta-band
+    title="Prefer a normal conversation first?"
+    description="Send a message with the basics and we will take it from there."
+    primaryLabel="Contact us"
+    secondaryLabel="Explore services"
+  />
+} @else {
+  <nx-page-hero [title]="c.heroTitle" description="Idea submissions are currently closed." />
+
+  <section class="bg-white py-16 sm:py-20">
+    <div class="nx-container max-w-2xl text-center" nxReveal>
+      <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-mist-100 text-mist-600">
+        <nx-icon name="lightbulb" [size]="24" />
+      </span>
+      <h1 class="nx-h3 mt-5 text-ink-950">Idea submissions are switched off right now</h1>
+      <p class="mx-auto mt-3 max-w-lg leading-relaxed text-mist-600">
+        The idea page is currently disabled. You can still reach the team through the contact page if
+        you would like to discuss a project.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a nxButton="primary" routerLink="/contact">
+          Contact us
+          <nx-icon name="arrowRight" [size]="16" />
+        </a>
+        <a nxButton="ghost-light" routerLink="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+}

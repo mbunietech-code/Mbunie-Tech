@@ -13,7 +13,7 @@ import { Session } from '../session';
     <p class="adm-sub">What is happening on the website today.</p>
     @if (error()) { <p class="mt-4 rounded-md border border-danger bg-white p-3 text-danger" role="alert">{{ error() }}</p> }
     @if (data(); as d) {
-      <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         @for (card of cards(d); track card.label) {
           <a [routerLink]="card.link" class="adm-card group block p-5 transition-shadow hover:shadow-md">
             <p class="text-3xl font-extrabold tracking-tight">{{ card.value }}</p>
@@ -60,8 +60,8 @@ import { Session } from '../session';
         </section>
       </div>
     } @else if (!error()) {
-      <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" role="status" aria-label="Loading">
-        @for (n of [1, 2, 3, 4]; track n) { <div class="adm-skeleton h-28"></div> }
+      <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6" role="status" aria-label="Loading">
+        @for (n of [1, 2, 3, 4, 5, 6]; track n) { <div class="adm-skeleton h-28"></div> }
       </div>
     }
   `,
@@ -95,6 +95,8 @@ export class OverviewPage {
   protected cards(d: Overview) {
     return [
       { label: 'New messages', value: d.counts.newMessages, link: '/admin/messages', hot: d.counts.newMessages > 0 },
+      { label: 'New applications', value: d.counts.newApplications ?? 0, link: '/admin/applications', hot: (d.counts.newApplications ?? 0) > 0 },
+      { label: 'New ideas', value: d.counts.newIdeas ?? 0, link: '/admin/ideas', hot: (d.counts.newIdeas ?? 0) > 0 },
       { label: 'Services', value: d.counts.services, link: '/admin/content/services', hot: false },
       { label: 'Projects', value: d.counts.projects, link: '/admin/content/projects', hot: false },
       { label: 'Products', value: d.counts.products, link: '/admin/content/products', hot: false },

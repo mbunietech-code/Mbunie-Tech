@@ -79,6 +79,8 @@ export function applySiteContent(data: Dict): void {
   overlay(page.PROJECT_DETAIL, data['project_detail']);
   overlay(page.PRODUCTS_PAGE, data['products_page']);
   overlay(page.CONTACT_PAGE, data['contact_page']);
+  overlay(page.CAREERS_PAGE, data['careers']);
+  overlay(page.IDEAS_PAGE, data['ideas']);
   overlay(page.NOT_FOUND, data['not_found']);
 
   const clients = data['clients'];

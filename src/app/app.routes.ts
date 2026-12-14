@@ -29,6 +29,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/services/services').then((m) => m.ServicesPage),
       },
       {
+        path: 'services/:slug',
+        title: `Service | ${BRAND.name}`,
+        loadComponent: () =>
+          import('./pages/services/service-detail/service-detail').then((m) => m.ServiceDetailPage),
+      },
+      {
         path: 'products',
         title: PAGE_TITLES['products'],
         loadComponent: () => import('./pages/products/products').then((m) => m.ProductsPage),
@@ -43,6 +49,34 @@ export const routes: Routes = [
         title: `Project case study | ${BRAND.name}`,
         loadComponent: () =>
           import('./pages/projects/project-detail/project-detail').then((m) => m.ProjectDetailPage),
+      },
+      {
+        path: 'careers',
+        title: `Careers | ${BRAND.name}`,
+        loadComponent: () => import('./pages/careers/careers').then((m) => m.CareersPage),
+      },
+      {
+        path: 'ideas',
+        title: `Share an idea | ${BRAND.name}`,
+        loadComponent: () => import('./pages/ideas/ideas').then((m) => m.IdeasPage),
+      },
+      {
+        path: 'privacy',
+        title: `Privacy Policy | ${BRAND.name}`,
+        data: { kind: 'privacy' },
+        loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
+      },
+      {
+        path: 'terms',
+        title: `Terms of Service | ${BRAND.name}`,
+        data: { kind: 'terms' },
+        loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
+      },
+      {
+        path: 'accessibility',
+        title: `Accessibility | ${BRAND.name}`,
+        data: { kind: 'accessibility' },
+        loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
       },
       {
         path: 'contact',

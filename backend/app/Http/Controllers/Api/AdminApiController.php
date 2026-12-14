@@ -11,6 +11,7 @@ use App\Models\IdeaSubmission;
 use App\Models\Invitation;
 use App\Models\JobApplication;
 use App\Models\Role;
+use App\Models\SharedFile;
 use App\Models\SiteSection;
 use App\Models\User;
 use App\Services\AccountService;
@@ -349,6 +350,107 @@ class AdminApiController extends Controller
         Audit::log('idea.attachment_downloaded', $idea);
 
         return Storage::disk('local')->download($idea->attachment_path, $idea->attachment_name ?: 'attachment');
+    }
+
+    // ---- Admin file sharing ----------------------------------------------
+
+    private function sharedFile(SharedFile $file): array
+    {
+        $file->loadMissing(['uploader:id,name', 'recipient:id,name']);
+
+        return [
+            'id' => $file->id,
+            'title' => $file->title,
+            'note' => $file->note,
+            'fileName' => $file->original_name,
+            'mime' => $file->mime,
+            'size' => $file->size,
+            'sharedById' => $file->user_id,
+            'sharedBy' => $file->uploader?->name,
+            'recipientId' => $file->recipient_id,
+            'recipientName' => $file->recipient?->name,
+            'createdAt' => $file->created_at->toIso8601String(),
+        ];
+    }
+
+    private function visibleFiles(Request $request)
+    {
+        $userId = $request->user()->id;
+
+        return SharedFile::with(['uploader:id,name', 'recipient:id,name'])
+            ->where(fn ($q) => $q->whereNull('recipient_id')->orWhere('recipient_id', $userId)->orWhere('user_id', $userId))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('title', 'like', "%{$t}%")->orWhere('note', 'like', "%{$t}%")->orWhere('original_name', 'like', "%{$t}%")))
+            ->latest('id');
+    }
+
+    private function authorizeSharedFile(Request $request, SharedFile $file): void
+    {
+        $userId = $request->user()->id;
+        abort_unless($file->recipient_id === null || $file->recipient_id === $userId || $file->user_id === $userId, 403, 'You do not have access to this file.');
+    }
+
+    public function files(Request $request): JsonResponse
+    {
+        return $this->paged($this->visibleFiles($request)->paginate(20), fn ($f) => $this->sharedFile($f));
+    }
+
+    public function fileRecipients(): JsonResponse
+    {
+        return response()->json([
+            'data' => User::staff()->where('status', 'active')->orderBy('name')->get(['id', 'name', 'email'])
+                ->map(fn ($u) => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email])->all(),
+        ]);
+    }
+
+    public function shareFile(Request $request): JsonResponse
+    {
+        $allowed = 'pdf,doc,docx,xls,xlsx,ppt,pptx,csv,txt,png,jpg,jpeg,webp,zip';
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:160'],
+            'note' => ['nullable', 'string', 'max:1000'],
+            'recipient_id' => ['nullable', 'integer', 'exists:users,id'],
+            'file' => ['required', 'file', 'max:20480', 'mimes:'.$allowed, 'extensions:'.$allowed],
+        ], ['file.*' => 'Choose a supported file up to 20 MB.']);
+
+        if (! empty($data['recipient_id'])) {
+            $recipient = User::staff()->where('status', 'active')->find($data['recipient_id']);
+            abort_unless($recipient, 422, 'Choose an active staff account.');
+        }
+
+        $file = $request->file('file');
+        $path = $file->store('shared-files', 'local');
+        $shared = SharedFile::create([
+            'user_id' => $request->user()->id,
+            'recipient_id' => $data['recipient_id'] ?? null,
+            'title' => $data['title'],
+            'note' => $data['note'] ?? null,
+            'path' => $path,
+            'original_name' => Str::limit($file->getClientOriginalName(), 180, ''),
+            'mime' => $file->getMimeType(),
+            'size' => $file->getSize(),
+        ]);
+        Audit::log('file.shared', $shared, ['name' => $shared->original_name, 'recipient' => $shared->recipient_id]);
+
+        return response()->json($this->sharedFile($shared), 201);
+    }
+
+    public function downloadSharedFile(Request $request, SharedFile $file)
+    {
+        $this->authorizeSharedFile($request, $file);
+        abort_unless($file->path && Storage::disk('local')->exists($file->path), 404, 'File not found.');
+        Audit::log('file.downloaded', $file);
+
+        return Storage::disk('local')->download($file->path, $file->original_name);
+    }
+
+    public function deleteSharedFile(Request $request, SharedFile $file): Response
+    {
+        abort_unless($file->user_id === $request->user()->id, 403, 'Only the person who shared this file can remove it.');
+        Audit::log('file.deleted', $file, ['name' => $file->original_name]);
+        Storage::disk('local')->delete($file->path);
+        $file->delete();
+
+        return response()->noContent();
     }
 
     // ---- Users -----------------------------------------------------------

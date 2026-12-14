@@ -40,6 +40,11 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
             Route::get('ideas', 'ideas');
             Route::get('ideas/{idea}/attachment', 'ideaAttachment')->whereNumber('idea');
             Route::put('ideas/{idea}', 'updateIdea')->middleware('perm:messages.manage')->whereNumber('idea');
+            Route::get('files', 'files');
+            Route::get('files/recipients', 'fileRecipients');
+            Route::get('files/{file}/download', 'downloadSharedFile')->whereNumber('file');
+            Route::post('files', 'shareFile')->middleware(['perm:messages.manage', 'throttle:30,1']);
+            Route::delete('files/{file}', 'deleteSharedFile')->middleware('perm:messages.manage')->whereNumber('file');
         });
 
         Route::get('users', 'users')->middleware('perm:users.view');

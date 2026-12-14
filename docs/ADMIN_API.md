@@ -158,6 +158,18 @@ Admin endpoints:
 
 Statuses use the same set as messages: `new`, `in_progress`, `replied`, `closed`, `spam`.
 
+### 3.4c Admin file sharing (`messages.view`; upload/delete need `messages.manage`)
+
+Private admin-to-admin file sharing inside the dashboard:
+
+| Method and path | Body | Response |
+|---|---|---|
+| `GET /files?q=&page=` | | Paged list of files shared with everyone, to you, or by you |
+| `GET /files/recipients` | | Active staff accounts for the recipient picker |
+| `POST /files` | multipart: `title`, `note?`, `recipient_id?`, `file` (max 20 MB) | `201` SharedFile |
+| `GET /files/{id}/download` | | Private download, only for sender, recipient or all-staff files |
+| `DELETE /files/{id}` | | `204`; only the uploader may remove a file |
+
 ### 3.5 Users
 
 | Method and path | Permission | Body | Response |

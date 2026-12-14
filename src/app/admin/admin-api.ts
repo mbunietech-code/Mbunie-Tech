@@ -56,6 +56,11 @@ export interface Idea {
   description: string; status: MessageStatus; notes: string | null; attachmentName: string | null;
   createdAt: string;
 }
+export interface SharedFile {
+  id: number; title: string; note: string | null; fileName: string; mime: string | null; size: number;
+  sharedById: number; sharedBy: string | null; recipientId: number | null; recipientName: string | null; createdAt: string;
+}
+export interface StaffOption { id: number; name: string; email: string; }
 export interface Account {
   id: number; name: string; email: string; status: 'active' | 'invited' | 'suspended';
   roles: Role[]; lastLoginAt: string | null;
@@ -116,6 +121,12 @@ export class AdminApi {
   ideas = (params: { status: string; q: string; page: number }) => this.get<Page<Idea>>('/ideas', params);
   updateIdea = (id: number, status: MessageStatus, notes: string) => this.put<Idea>(`/ideas/${id}`, { status, notes });
   attachmentUrl = (id: number) => `${BASE}/ideas/${id}/attachment`;
+
+  files = (params: { q: string; page: number }) => this.get<Page<SharedFile>>('/files', params);
+  fileRecipients = () => this.get<{ data: StaffOption[] }>('/files/recipients');
+  shareFile = (body: FormData) => this.post<SharedFile>('/files', body);
+  deleteFile = (id: number) => firstValueFrom(this.http.delete<void>(`${BASE}/files/${id}`));
+  fileUrl = (id: number) => `${BASE}/files/${id}/download`;
 
   users = (params: { q: string; page: number }) => this.get<Page<Account>>('/users', params);
   roles = () => this.get<{ data: Role[] }>('/roles');

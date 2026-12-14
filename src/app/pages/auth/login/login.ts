@@ -93,9 +93,6 @@ import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
             New client?
             <a routerLink="/register" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Create an account</a>
           </p>
-          <p class="mt-2 text-center text-xs leading-relaxed text-mist-600">
-            Staff accounts are created by an administrator or through MbunieEduHub SSO.
-          </p>
         </div>
       </div>
     </section>

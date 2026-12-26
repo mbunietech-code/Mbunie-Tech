@@ -30,6 +30,8 @@ export const ADMIN_ROUTES: Routes = [
           { path: 'ideas', title: 'Ideas | Admin', loadComponent: () => import('./pages/ideas').then((m) => m.IdeasPage) },
           { path: 'files', title: 'File sharing | Admin', loadComponent: () => import('./pages/files').then((m) => m.FilesPage) },
           { path: 'users', title: 'Users | Admin', loadComponent: () => import('./pages/users').then((m) => m.UsersPage) },
+          { path: 'clients', title: 'Clients | Admin', loadComponent: () => import('./pages/clients').then((m) => m.ClientsPage) },
+          { path: 'analytics', title: 'Visitors | Admin', loadComponent: () => import('./pages/analytics').then((m) => m.AnalyticsPage) },
           { path: 'account', title: 'My account | Admin', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
           { path: '**', redirectTo: '' },
         ],

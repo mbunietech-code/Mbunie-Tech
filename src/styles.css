@@ -1140,6 +1140,13 @@
       linear-gradient(180deg, var(--color-ink-950) 0, rgba(2, 29, 68, 0.55) 220px, rgba(2, 29, 68, 0.7) 100%),
       url('/images/bg-earth.jpg');
     background-position: center 65%;
+    /* the veil scrolls with the section (keeping the seam), the picture stays put */
+    background-attachment: scroll, fixed;
+  }
+
+  /* touch browsers handle fixed backgrounds badly, so there the picture scrolls with the page */
+  @media (hover: none), (max-width: 1023px) {
+    .nx-photo-bg--melt { background-attachment: scroll; }
   }
 }
 

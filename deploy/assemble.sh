@@ -26,5 +26,8 @@ cp "$root/deploy/index.php" "$root/deploy/.htaccess" "$out/"
 # Server-only files that a deployment must never overwrite.
 printf '%s\n' '/laravel/.env' '/uploads/' > "$out/.gitignore"
 
+# Which commit is live: https://mt.co.tz/version.txt
+git rev-parse --short=7 HEAD > "$out/version.txt"
+
 test -f "$out/index.html"
 test -f "$out/laravel/vendor/autoload.php"

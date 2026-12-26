@@ -6,13 +6,12 @@ import { TeamCard } from '../../components/team-card/team-card';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { NxSectionHeading } from '../../shared/components/section-heading/section-heading';
-import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
 import { NxTechVisual } from '../../shared/components/tech-visual/tech-visual';
 import { ABOUT } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-about-page',
-  imports: [RevealDirective, TeamCard, NxIcon, NxPageHero, NxSectionHeading, NxCtaBand, NxTechVisual],
+  imports: [RevealDirective, TeamCard, NxIcon, NxPageHero, NxSectionHeading, NxTechVisual],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './about.html',
 })

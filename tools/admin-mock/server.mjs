@@ -141,7 +141,7 @@ createServer(async (req, res) => {
     return send(204);
   }
   if (route === 'GET /api/admin/overview') return send(200, {
-    counts: { newMessages: messages.filter((x) => x.status === 'new').length, newApplications: applications.filter((x) => x.status === 'new').length, newIdeas: ideas.filter((x) => x.status === 'new').length, services: content.services.items.length, projects: content.projects.items.length, products: content.products.items.length },
+    counts: { newMessages: messages.filter((x) => x.status === 'new').length, newApplications: applications.filter((x) => x.status === 'new').length, newIdeas: ideas.filter((x) => x.status === 'new').length, services: content.services.items.length, products: content.products.items.length },
     recentMessages: messages.slice(0, 5), recentActivity: activity.slice(0, 10),
   });
   if (route === 'GET /api/admin/schema') return send(200, schema);

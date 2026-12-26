@@ -18,14 +18,11 @@
             "stats",
             "testimonials"
         ],
-        "Products, services and work": [
+        "Products and services": [
             "products",
             "products_page",
             "services",
-            "services_page",
-            "projects",
-            "projects_page",
-            "project_detail"
+            "services_page"
         ],
         "About page": [
             "about",
@@ -272,11 +269,6 @@
                 "products": {
                     "type": "text",
                     "label": "Products title",
-                    "required": true
-                },
-                "projects": {
-                    "type": "text",
-                    "label": "Projects title",
                     "required": true
                 },
                 "contact": {
@@ -870,227 +862,6 @@
                 "relatedLabel": {
                     "type": "text",
                     "label": "Link on each service",
-                    "required": true
-                },
-                "cta": {
-                    "type": "group",
-                    "label": "Call to action at the bottom",
-                    "fields": {
-                        "title": {
-                            "type": "text",
-                            "label": "Heading",
-                            "required": true
-                        },
-                        "description": {
-                            "type": "text",
-                            "label": "Supporting line"
-                        },
-                        "primaryLabel": {
-                            "type": "text",
-                            "label": "Main button",
-                            "required": true
-                        },
-                        "secondaryLabel": {
-                            "type": "text",
-                            "label": "Second button",
-                            "required": true
-                        }
-                    }
-                }
-            }
-        },
-        "projects": {
-            "label": "Projects and case studies",
-            "help": "Your portfolio. \"Featured\" ones appear on the home page (first three).",
-            "fields": {
-                "items": {
-                    "type": "list",
-                    "label": "Projects",
-                    "item": "project",
-                    "title": "title",
-                    "fields": {
-                        "title": {
-                            "type": "text",
-                            "label": "Name",
-                            "required": true
-                        },
-                        "slug": {
-                            "type": "slug",
-                            "label": "Web address ID",
-                            "from": "title"
-                        },
-                        "client": {
-                            "type": "text",
-                            "label": "Client"
-                        },
-                        "category": {
-                            "type": "text",
-                            "label": "Category",
-                            "required": true,
-                            "help": "The filter buttons are built from these, e.g. Web, Mobile."
-                        },
-                        "year": {
-                            "type": "number",
-                            "label": "Year",
-                            "required": true,
-                            "min": 1990,
-                            "max": 2100
-                        },
-                        "featured": {
-                            "type": "toggle",
-                            "label": "Featured on the home page"
-                        },
-                        "summary": {
-                            "type": "textarea",
-                            "label": "One-line summary"
-                        },
-                        "challenge": {
-                            "type": "textarea",
-                            "label": "Challenge"
-                        },
-                        "solution": {
-                            "type": "textarea",
-                            "label": "Solution"
-                        },
-                        "outcomes": {
-                            "type": "list",
-                            "label": "Outcomes",
-                            "item": "outcome",
-                            "title": "label",
-                            "fields": {
-                                "value": {
-                                    "type": "text",
-                                    "label": "Figure",
-                                    "required": true
-                                },
-                                "label": {
-                                    "type": "text",
-                                    "label": "What it measures",
-                                    "required": true
-                                }
-                            }
-                        },
-                        "technologies": {
-                            "type": "strings",
-                            "label": "Technologies",
-                            "help": "One per line."
-                        },
-                        "services": {
-                            "type": "strings",
-                            "label": "Services provided",
-                            "help": "One per line."
-                        },
-                        "image": {
-                            "type": "image",
-                            "label": "Cover picture (optional)",
-                            "help": "Empty keeps the drawn illustration."
-                        },
-                        "visual": {
-                            "type": "select",
-                            "label": "Illustration",
-                            "options": {
-                                "dashboard": "Dashboard",
-                                "mobile": "Mobile",
-                                "design": "Design",
-                                "cloud": "Cloud",
-                                "network": "Network"
-                            }
-                        },
-                        "accent": {
-                            "type": "select",
-                            "label": "Illustration colour",
-                            "options": {
-                                "brand": "Blue",
-                                "iris": "Light blue"
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "projects_page": {
-            "label": "Projects page headings",
-            "help": "Wording around the portfolio.",
-            "fields": {
-                "hero": {
-                    "type": "group",
-                    "label": "Top of the page",
-                    "fields": {
-                        "title": {
-                            "type": "text",
-                            "label": "Heading",
-                            "required": true
-                        },
-                        "description": {
-                            "type": "text",
-                            "label": "Supporting line"
-                        }
-                    }
-                },
-                "cta": {
-                    "type": "group",
-                    "label": "Call to action at the bottom",
-                    "fields": {
-                        "title": {
-                            "type": "text",
-                            "label": "Heading",
-                            "required": true
-                        },
-                        "description": {
-                            "type": "text",
-                            "label": "Supporting line"
-                        },
-                        "primaryLabel": {
-                            "type": "text",
-                            "label": "Main button",
-                            "required": true
-                        },
-                        "secondaryLabel": {
-                            "type": "text",
-                            "label": "Second button",
-                            "required": true
-                        }
-                    }
-                }
-            }
-        },
-        "project_detail": {
-            "label": "Case study page wording",
-            "help": "Headings used on every case study.",
-            "fields": {
-                "challengeTitle": {
-                    "type": "text",
-                    "label": "Challenge heading",
-                    "required": true
-                },
-                "solutionTitle": {
-                    "type": "text",
-                    "label": "Solution heading",
-                    "required": true
-                },
-                "outcomesTitle": {
-                    "type": "text",
-                    "label": "Outcomes heading",
-                    "required": true
-                },
-                "technologyTitle": {
-                    "type": "text",
-                    "label": "Technology heading",
-                    "required": true
-                },
-                "servicesTitle": {
-                    "type": "text",
-                    "label": "Services heading",
-                    "required": true
-                },
-                "buttonLabel": {
-                    "type": "text",
-                    "label": "Button text",
-                    "required": true
-                },
-                "moreTitle": {
-                    "type": "text",
-                    "label": "Related projects heading",
                     "required": true
                 },
                 "cta": {

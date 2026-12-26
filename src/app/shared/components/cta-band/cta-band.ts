@@ -28,7 +28,7 @@ import { NxIcon } from '../nx-icon/nx-icon';
                 <nx-icon name="arrowRight" [size]="17" />
               </a>
             }
-            <a nxButton="ghost-dark" routerLink="/projects" class="w-full sm:w-auto">
+            <a nxButton="ghost-dark" routerLink="/products" class="w-full sm:w-auto">
               {{ secondaryLabel() }}
             </a>
           </div>

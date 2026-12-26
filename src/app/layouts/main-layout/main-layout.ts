@@ -79,7 +79,7 @@ export class MainLayout {
   protected readonly actions = [
     { label: 'Email us', icon: 'mail' as const, href: 'mailto:' + CONTACT_INFO.email, link: null },
     { label: 'Call us', icon: 'phone' as const, href: 'tel:' + CONTACT_INFO.phone.replace(/\s+/g, ''), link: null },
-    { label: 'Our projects', icon: 'monitor' as const, href: null, link: '/projects' },
+    { label: 'Our products', icon: 'monitor' as const, href: null, link: '/products' },
     { label: 'Start a project', icon: 'message' as const, href: null, link: '/contact' },
   ];
 

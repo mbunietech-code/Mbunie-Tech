@@ -22,7 +22,7 @@
               Discuss this service
               <nx-icon name="arrowRight" [size]="17" />
             </a>
-            <a nxButton="ghost-dark" routerLink="/projects">See related work</a>
+            <a nxButton="ghost-dark" routerLink="/products">See our products</a>
           </div>
         </div>
 
@@ -126,32 +126,6 @@
       </ol>
     </div>
   </section>
-
-  <!-- ══ Related projects ═══════════════════════════════════════════════ -->
-  @if (related().length) {
-    <section class="bg-white py-10 sm:py-14">
-      <div class="nx-container">
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" nxReveal>
-          <div>
-            <p class="nx-eyebrow nx-eyebrow--light">Selected work</p>
-            <h2 class="nx-h2 mt-4 max-w-2xl text-ink-950">Related projects</h2>
-          </div>
-          <a nxLink routerLink="/projects" class="shrink-0 text-sm">
-            All projects
-            <nx-icon name="arrowRight" [size]="15" />
-          </a>
-        </div>
-
-        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          @for (project of related(); track project.slug; let index = $index) {
-            <div nxReveal nxRevealDelay="{{ index * 100 }}">
-              <nx-project-card [project]="project" />
-            </div>
-          }
-        </div>
-      </div>
-    </section>
-  }
 
   <!-- ══ Other services ═════════════════════════════════════════════════ -->
   <section class="border-t border-mist-200 bg-mist-50 py-10 sm:py-12">

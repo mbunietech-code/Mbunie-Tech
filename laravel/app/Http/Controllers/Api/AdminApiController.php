@@ -174,7 +174,6 @@ class AdminApiController extends Controller
                 'newApplications' => $canMessages ? JobApplication::where('status', 'new')->count() : 0,
                 'newIdeas' => $canMessages ? IdeaSubmission::where('status', 'new')->count() : 0,
                 'services' => count($site['services']['items'] ?? []),
-                'projects' => count($site['projects']['items'] ?? []),
                 'products' => count($site['products']['items'] ?? []),
             ],
             'recentMessages' => $canMessages ? ContactMessage::latest('id')->where('status', '!=', 'spam')->limit(5)->get()->map(fn ($m) => $this->message($m))->all() : [],

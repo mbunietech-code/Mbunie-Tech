@@ -24,9 +24,9 @@ import type { TeamMember } from '../../models/team.model';
         </div>
       </div>
 
-      <p class="mt-4 text-sm leading-relaxed text-mist-400">{{ member().bio }}</p>
+      <p class="nx-clamp mt-4 text-sm leading-relaxed text-mist-400" [title]="member().bio">{{ member().bio }}</p>
 
-      <p class="mt-4 text-xs leading-relaxed text-mist-400">
+      <p class="nx-clamp mt-4 text-xs leading-relaxed [--lines:2] text-mist-400">
         {{ member().expertise.join(' · ') }}
       </p>
     </article>

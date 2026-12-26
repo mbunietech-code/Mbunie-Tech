@@ -116,14 +116,14 @@
       />
     </div>
 
-    <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-mist-200 bg-mist-200 sm:grid-cols-2">
+    <div class="nx-equal mt-8 grid gap-px overflow-hidden rounded-2xl border border-mist-200 bg-mist-200 sm:grid-cols-2">
       @for (value of values; track value.title; let index = $index) {
         <div class="bg-white p-8 transition-colors duration-500 hover:bg-mist-50" nxReveal nxRevealDelay="{{ index * 70 }}">
           <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             <nx-icon [name]="value.icon" [size]="20" />
           </span>
           <h3 class="nx-h4 mt-5 text-ink-950">{{ value.title }}</h3>
-          <p class="mt-2.5 text-sm leading-relaxed text-mist-600">{{ value.description }}</p>
+          <p class="nx-clamp mt-2.5 text-sm leading-relaxed text-mist-600" [title]="value.description">{{ value.description }}</p>
         </div>
       }
     </div>
@@ -175,7 +175,7 @@
       />
     </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="nx-equal mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       @for (member of team; track member.name; let index = $index) {
         <div nxReveal nxRevealDelay="{{ index * 70 }}">
           <nx-team-card [member]="member" />

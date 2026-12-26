@@ -23,8 +23,8 @@ import type { ProcessStep as ProcessStepData } from '../../models/site.model';
       <p class="mt-3 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-brand-600 sm:mt-5 sm:text-xs">
         {{ step().step }}
       </p>
-      <h3 class="nx-h4 mt-1.5 text-[0.9rem] text-ink-950 sm:mt-2 sm:text-[1.05rem]">{{ step().title }}</h3>
-      <p class="mt-1.5 text-[0.74rem] leading-snug text-mist-600 sm:mt-2 sm:text-sm">
+      <h3 class="nx-h4 nx-clamp-title mt-1.5 text-[0.9rem] text-ink-950 sm:mt-2 sm:text-[1.05rem]">{{ step().title }}</h3>
+      <p [title]="step().description" class="nx-clamp [--lines:5] mt-1.5 text-[0.74rem] leading-snug text-mist-600 sm:mt-2 sm:text-sm">
         {{ step().description }}
       </p>
     </li>

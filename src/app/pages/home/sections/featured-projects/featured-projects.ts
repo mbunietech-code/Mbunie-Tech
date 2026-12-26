@@ -26,15 +26,15 @@ import { HOME, PRODUCTS_PAGE } from '../../../../data/page-content.data';
           </a>
         </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="nx-equal mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           @for (product of products; track product.slug; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 110 }}">
               <article class="nx-card flex h-full flex-col overflow-hidden p-6">
                 @if (product.image) {
                   <img [src]="product.image" [alt]="product.name" loading="lazy" class="mb-5 aspect-video w-full rounded-xl object-cover" />
                 }
-                <h3 class="nx-h3 text-ink-950">{{ product.name }}</h3>
-                <p class="mt-3 text-sm leading-relaxed text-mist-600">{{ product.summary || comingSoon }}</p>
+                <h3 class="nx-h3 nx-clamp-title text-ink-950" [title]="product.name">{{ product.name }}</h3>
+                <p class="nx-clamp mt-3 text-sm leading-relaxed text-mist-600">{{ product.summary || comingSoon }}</p>
                 <a nxLink routerLink="/products" class="mt-auto pt-5 text-sm">View product</a>
               </article>
             </div>

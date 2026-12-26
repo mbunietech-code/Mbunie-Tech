@@ -490,6 +490,7 @@ class ComposerStaticInitcda2add6397422fb1a2eb5b9207f1575
         'App\\Http\\Controllers\\Api\\AdminApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AdminApiController.php',
         'App\\Http\\Controllers\\Api\\ClientAuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ClientAuthController.php',
         'App\\Http\\Controllers\\Api\\ClientPortalController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ClientPortalController.php',
+        'App\\Http\\Controllers\\Api\\VisitController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/VisitController.php',
         'App\\Http\\Controllers\\ApprovalController' => __DIR__ . '/../..' . '/app/Http/Controllers/ApprovalController.php',
         'App\\Http\\Controllers\\AuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/AuthController.php',
         'App\\Http\\Controllers\\ClientController' => __DIR__ . '/../..' . '/app/Http/Controllers/ClientController.php',

@@ -12,6 +12,7 @@ return array(
     'App\\Http\\Controllers\\Api\\AdminApiController' => $baseDir . '/app/Http/Controllers/Api/AdminApiController.php',
     'App\\Http\\Controllers\\Api\\ClientAuthController' => $baseDir . '/app/Http/Controllers/Api/ClientAuthController.php',
     'App\\Http\\Controllers\\Api\\ClientPortalController' => $baseDir . '/app/Http/Controllers/Api/ClientPortalController.php',
+    'App\\Http\\Controllers\\Api\\VisitController' => $baseDir . '/app/Http/Controllers/Api/VisitController.php',
     'App\\Http\\Controllers\\ApprovalController' => $baseDir . '/app/Http/Controllers/ApprovalController.php',
     'App\\Http\\Controllers\\AuthController' => $baseDir . '/app/Http/Controllers/AuthController.php',
     'App\\Http\\Controllers\\ClientController' => $baseDir . '/app/Http/Controllers/ClientController.php',

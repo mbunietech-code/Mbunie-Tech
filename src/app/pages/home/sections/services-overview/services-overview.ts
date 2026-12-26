@@ -27,7 +27,7 @@ import { HOME } from '../../../../data/page-content.data';
           </a>
         </div>
 
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="nx-equal mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (service of services; track service.slug; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 70 }}">
               <nx-service-card [service]="service" [index]="index" />

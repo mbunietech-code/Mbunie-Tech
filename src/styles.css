@@ -1140,6 +1140,13 @@
       linear-gradient(180deg, var(--color-ink-950) 0, rgba(2, 29, 68, 0.55) 220px, rgba(2, 29, 68, 0.7) 100%),
       url('/images/bg-earth.jpg');
     background-position: center 65%;
+    /* the veil scrolls with the section (keeping the seam), the picture stays put */
+    background-attachment: scroll, fixed;
+  }
+
+  /* touch browsers handle fixed backgrounds badly, so there the picture scrolls with the page */
+  @media (hover: none), (max-width: 1023px) {
+    .nx-photo-bg--melt { background-attachment: scroll; }
   }
 }
 
@@ -1416,4 +1423,30 @@ html[data-theme='light'] nx-main-layout nx-cta-band .nx-card-dark {
   outline: 2px solid var(--color-brand-400);
   outline-offset: -2px;
   border-radius: 0.5rem;
+}
+
+/* ==========================================================================
+   Card consistency: every card in a grid gets the same size, and long text is
+   cut at a fixed number of lines (override with --lines on the element).
+   ========================================================================== */
+@layer components {
+  .nx-equal { grid-auto-rows: 1fr; }
+  .nx-equal > * { min-width: 0; }
+  .nx-equal :is(nx-service-card, nx-testimonial-card, nx-team-card, nx-process-step) { display: block; height: 100%; }
+
+  .nx-clamp,
+  .nx-clamp-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lines, 4);
+    line-clamp: var(--lines, 4);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    /* reserve the space even when the text is short */
+    min-height: calc(var(--lines, 4) * 1lh);
+  }
+  .nx-clamp-title { --lines: 2; }
+
+  .nx-features li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .nx-features li:nth-child(n + 6) { display: none; }
 }

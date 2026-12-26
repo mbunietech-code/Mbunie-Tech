@@ -23,7 +23,7 @@ import { HOME } from '../../../../data/page-content.data';
             <p class="text-lg font-semibold leading-relaxed text-white">{{ t.description }}</p>
             <p class="mt-4 max-w-2xl leading-relaxed text-mist-300">{{ t.body }}</p>
 
-            <ul class="mt-8 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 md:grid-cols-3">
+            <ul class="nx-equal mt-8 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 md:grid-cols-3">
               @for (item of highlights; track item.title) {
                 <li class="group bg-ink-950 p-6 transition-colors duration-300 hover:bg-ink-900">
                   <span
@@ -31,8 +31,8 @@ import { HOME } from '../../../../data/page-content.data';
                   >
                     <nx-icon [name]="icon(item.icon)" [size]="20" />
                   </span>
-                  <h3 class="nx-h4 mt-5 text-white">{{ item.title }}</h3>
-                  <p class="mt-2 text-sm leading-relaxed text-mist-400">{{ item.text }}</p>
+                  <h3 class="nx-h4 nx-clamp-title mt-5 text-white">{{ item.title }}</h3>
+                  <p class="nx-clamp mt-2 text-sm leading-relaxed text-mist-400 [--lines:5]" [title]="item.text">{{ item.text }}</p>
                 </li>
               }
             </ul>

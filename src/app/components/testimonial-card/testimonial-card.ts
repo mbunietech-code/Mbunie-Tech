@@ -13,7 +13,7 @@ import type { Testimonial } from '../../models/testimonial.model';
         <nx-icon name="quote" [size]="26" />
       </span>
 
-      <blockquote class="mt-5 flex-1 text-[0.97rem] leading-relaxed text-mist-700">
+      <blockquote [title]="testimonial().quote" class="nx-clamp mt-5 mb-auto [--lines:8] text-[0.97rem] leading-relaxed text-mist-700">
         “{{ testimonial().quote }}”
       </blockquote>
 

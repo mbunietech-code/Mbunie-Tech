@@ -222,7 +222,7 @@ export const FOOTER_TEXT = {
 export const WHATSAPP = {
   enabled: true,
   /** International format, e.g. 2557XXXXXXXX. */
-  number: '',
+  number: '255749288072',
   message: 'Hello MbunieTech, I would like to ask about your services.',
   label: 'WhatsApp',
 };

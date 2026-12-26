@@ -19,8 +19,8 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
         <nx-icon [name]="service().icon" [size]="22" />
       </span>
 
-      <h3 class="nx-h4 mt-6 text-white">{{ service().title }}</h3>
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-mist-300">{{ service().summary }}</p>
+      <h3 class="nx-h4 nx-clamp-title mt-6 text-white">{{ service().title }}</h3>
+      <p class="nx-clamp mt-3 mb-auto text-sm leading-relaxed text-mist-300">{{ service().summary }}</p>
 
       <span class="nx-svc-link mt-6 inline-flex items-center gap-2 text-sm font-bold">
         Learn more

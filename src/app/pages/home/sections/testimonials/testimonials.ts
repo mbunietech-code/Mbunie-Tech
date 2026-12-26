@@ -21,7 +21,7 @@ import { HOME } from '../../../../data/page-content.data';
           />
         </div>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div class="nx-equal mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           @for (testimonial of testimonials; track testimonial.author; let index = $index) {
             <div nxReveal nxRevealDelay="{{ index * 90 }}">
               <nx-testimonial-card [testimonial]="testimonial" />

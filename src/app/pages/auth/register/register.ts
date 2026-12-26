@@ -6,7 +6,7 @@ import { ButtonDirective } from '../../../core/directives/button.directive';
 import { ApiRequestError, ClientAuthService } from '../../../core/services/client-auth.service';
 import { BRAND, CONTACT_INFO } from '../../../data/site.data';
 import { NxIcon } from '../../../shared/components/nx-icon/nx-icon';
-import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
+import { NxAuthShell } from '../../../shared/components/auth-shell/auth-shell';
 
 function passwordsMatch(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -16,19 +16,19 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'nx-register-page',
-  imports: [RouterLink, ReactiveFormsModule, ButtonDirective, NxIcon, NxPageHero],
+  imports: [RouterLink, ReactiveFormsModule, ButtonDirective, NxIcon, NxAuthShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nx-page-hero title="Create a client account" description="Register once to request services and follow every request in your client portal." />
-
-    <section class="bg-mist-50 py-10 sm:py-14">
-      <div class="nx-container">
-        <div class="nx-card mx-auto max-w-xl p-7 sm:p-8">
+    <nx-auth-shell
+      title="Create a client account"
+      description="Register once to request services and follow every request in your client portal."
+      [points]="['Send service requests in a few minutes', 'Track the status of each request', 'Keep your contact details in one place']"
+    >
           <p class="nx-eyebrow nx-eyebrow--light">Client registration</p>
           <h2 class="nx-h3 mt-3 text-ink-950">Your MbunieTech account</h2>
           <p class="mt-2 text-sm leading-relaxed text-mist-600">
             Already have an account?
-            <a routerLink="/login" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Sign in</a>.
+            <a routerLink="/login" class="nx-inline-link">Sign in</a>.
           </p>
 
           @if (failure()) {
@@ -72,25 +72,29 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
                 <label class="nx-label" for="reg-password">Password *</label>
-                <input id="reg-password" type="password" class="nx-field" formControlName="password" autocomplete="new-password" placeholder="At least 10 characters" />
+                <input id="reg-password" [type]="showPassword() ? 'text' : 'password'" class="nx-field" formControlName="password" autocomplete="new-password" placeholder="At least 10 characters" />
                 @if (error('password')) { <p class="nx-field-error"><nx-icon name="info" [size]="13" /> {{ error('password') }}</p> }
                 <p class="mt-1.5 text-xs text-mist-600">At least 10 characters, including letters and numbers.</p>
               </div>
               <div>
                 <label class="nx-label" for="reg-confirm">Confirm password *</label>
-                <input id="reg-confirm" type="password" class="nx-field" formControlName="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" />
+                <input id="reg-confirm" [type]="showPassword() ? 'text' : 'password'" class="nx-field" formControlName="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" />
                 @if (error('confirmPassword')) { <p class="nx-field-error"><nx-icon name="info" [size]="13" /> {{ error('confirmPassword') }}</p> }
               </div>
             </div>
+
+            <button type="button" class="nx-inline-link text-xs" (click)="showPassword.set(!showPassword())">
+              {{ showPassword() ? 'Hide passwords' : 'Show passwords' }}
+            </button>
 
             <div>
               <label class="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-mist-600" for="reg-consent">
                 <input id="reg-consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded border-mist-300 accent-brand-500" formControlName="consent" />
                 <span>
                   I agree to the
-                  <a routerLink="/terms" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Terms of Service</a>
+                  <a routerLink="/terms" target="_blank" rel="noopener" class="nx-inline-link">Terms of Service</a>
                   and
-                  <a routerLink="/privacy" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Privacy Policy</a>,
+                  <a routerLink="/privacy" target="_blank" rel="noopener" class="nx-inline-link">Privacy Policy</a>,
                   and I agree that MbunieTech may store my details and contact me about my account and service requests. *
                 </span>
               </label>
@@ -108,12 +112,10 @@ function passwordsMatch(control: AbstractControl): ValidationErrors | null {
             </button>
             <p class="text-center text-xs leading-relaxed text-mist-600">
               Need help? Email
-              <a [href]="'mailto:' + contact.email" class="font-semibold text-brand-700 underline underline-offset-4">{{ contact.email }}</a>.
+              <a [href]="'mailto:' + contact.email" class="nx-inline-link">{{ contact.email }}</a>.
             </p>
           </form>
-        </div>
-      </div>
-    </section>
+    </nx-auth-shell>
   `,
 })
 export class RegisterPage {
@@ -138,6 +140,7 @@ export class RegisterPage {
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);
   protected readonly failure = signal('');
+  protected readonly showPassword = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
 
   constructor() {

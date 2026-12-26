@@ -6,18 +6,18 @@ import { ButtonDirective } from '../../../core/directives/button.directive';
 import { ApiRequestError, ClientAuthService } from '../../../core/services/client-auth.service';
 import { BRAND, EDUHUB_SSO_URL } from '../../../data/site.data';
 import { NxIcon } from '../../../shared/components/nx-icon/nx-icon';
-import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
+import { NxAuthShell } from '../../../shared/components/auth-shell/auth-shell';
 
 @Component({
   selector: 'nx-login-page',
-  imports: [RouterLink, ReactiveFormsModule, ButtonDirective, NxIcon, NxPageHero],
+  imports: [RouterLink, ReactiveFormsModule, ButtonDirective, NxIcon, NxAuthShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nx-page-hero title="Sign in" description="One account for clients and staff — enter your email and password to continue." />
-
-    <section class="bg-mist-50 py-10 sm:py-14">
-      <div class="nx-container">
-        <div class="nx-card mx-auto max-w-md p-7 sm:p-8">
+    <nx-auth-shell
+      title="Sign in"
+      description="One account for clients and staff. Enter your email and password to continue."
+      [points]="['Request services and follow every request', 'Staff go straight to the admin dashboard', 'MbunieEduHub members can use their existing account']"
+    >
           <p class="nx-eyebrow nx-eyebrow--light">Account</p>
           <h2 class="nx-h3 mt-3 text-ink-950">Welcome back</h2>
           <p class="mt-2 text-sm leading-relaxed text-mist-600">
@@ -95,10 +95,7 @@ import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
             <span class="h-px flex-1 bg-mist-200"></span>
           </div>
 
-          <a
-            [href]="ssoUrl"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-mist-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-950 shadow-sm transition hover:bg-mist-50"
-          >
+          <a [href]="ssoUrl" class="nx-sso">
             <img src="/images/logo-192.png" alt="" class="h-5 w-5 rounded object-contain" />
             Sign in with MbunieEduHub
           </a>
@@ -108,17 +105,15 @@ import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
 
           <p class="mt-6 text-center text-sm text-mist-600">
             New client?
-            <a routerLink="/register" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Create an account</a>
+            <a routerLink="/register" class="nx-inline-link">Create an account</a>
           </p>
           <p class="mt-3 text-center text-xs leading-relaxed text-mist-600">
             By signing in you agree to our
-            <a routerLink="/terms" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Terms of Service</a>
+            <a routerLink="/terms" class="nx-inline-link">Terms of Service</a>
             and
-            <a routerLink="/privacy" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Privacy Policy</a>.
+            <a routerLink="/privacy" class="nx-inline-link">Privacy Policy</a>.
           </p>
-        </div>
-      </div>
-    </section>
+    </nx-auth-shell>
   `,
 })
 export class LoginPage {

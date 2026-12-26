@@ -1,14 +1,14 @@
 # Deployment ya mt.co.tz (Hostinger)
 
-`main` -> GitHub Actions inajenga Angular na Laravel -> tawi `deploy` -> Hostinger `public_html`.
+`main` -> GitHub Actions inajenga Angular na Laravel -> tawi `deploy` -> Hostinger `public_html/mbunietech`.
 
 ## Mara ya kwanza
 
 1. **PHP:** hPanel -> Advanced -> PHP Configuration: chagua **8.4** au zaidi.
 2. **Database:** hPanel -> Databases: unda MySQL database na mtumiaji.
 3. **Merge** tawi hili kwenda `main`, subiri Actions "Build for Hostinger" imalizike. Tawi `deploy` litatokea.
-4. **hPanel -> Git:** badilisha tawi kutoka `main` kwenda `deploy`, install directory `public_html`, kisha deploy.
-5. **`.env`:** kwenye File Manager nakili `public_html/laravel/.env.example` iwe `public_html/laravel/.env`, kisha weka:
+4. **hPanel -> Git:** badilisha tawi kutoka `main` kwenda `deploy`, install directory `public_html/mbunietech`, kisha deploy. Halafu weka faili `deploy/root.htaccess` kama `public_html/.htaccess` (kwa mkono, File Manager); ikiwepo ya zamani, ibadilishe jina kwanza.
+5. **`.env`:** kwenye File Manager nakili `public_html/mbunietech/laravel/.env.example` iwe `public_html/mbunietech/laravel/.env`, kisha weka:
 
    ```
    APP_ENV=production
@@ -30,7 +30,7 @@
 6. **SSH** (hPanel -> SSH Access):
 
    ```
-   cd domains/mt.co.tz/public_html/laravel
+   cd domains/mt.co.tz/public_html/mbunietech/laravel
    php artisan key:generate --force
    php artisan migrate --force
    php artisan app:create-admin

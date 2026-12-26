@@ -257,6 +257,12 @@ export class ClientPortalPage {
   }
 
   protected signOut(): void {
-    void this.auth.logout().finally(() => this.router.navigateByUrl('/'));
+    void this.auth.logout().then((logoutUrl) => {
+      if (logoutUrl) {
+        window.location.assign(logoutUrl);
+        return;
+      }
+      void this.router.navigateByUrl('/');
+    });
   }
 }

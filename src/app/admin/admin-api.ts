@@ -101,7 +101,7 @@ export class AdminApi {
   me = () => this.get<{ user: User }>('/me');
   login = (email: string, password: string, remember: boolean) => this.post<{ user: User }>('/login', { email, password, remember });
   sso = (token: string) => this.post<{ user: User }>('/sso', { token });
-  logout = () => this.post<void>('/logout');
+  logout = () => this.post<{ logout_url?: string | null }>('/logout');
   password = (body: { current_password: string; password: string; password_confirmation: string }) => this.put<void>('/password', body);
 
   overview = () => this.get<Overview>('/overview');

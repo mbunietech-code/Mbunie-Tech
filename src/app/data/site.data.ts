@@ -25,6 +25,9 @@ import type {
   Value,
 } from '../models/site.model';
 
+/** Launch URL for unified MbunieEduHub SSO (clients and staff/admins). */
+export const EDUHUB_SSO_URL = 'https://mbuniehub.com/sso/launch?target=mt';
+
 export const BRAND = {
   name: 'MbunieTech',
   legalName: 'MbunieTech',

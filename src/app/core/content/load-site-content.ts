@@ -83,6 +83,20 @@ export function applySiteContent(data: Dict): void {
   overlay(page.IDEAS_PAGE, data['ideas']);
   overlay(page.NOT_FOUND, data['not_found']);
 
+  // Keep the top navigation in sync with the Careers / Ideas switches in the admin.
+  const syncNav = (path: string, label: string, enabled: boolean): void => {
+    const index = site.NAV_ITEMS.findIndex((item) => item.path === path);
+    if (!enabled) {
+      if (index !== -1) site.NAV_ITEMS.splice(index, 1);
+      return;
+    }
+    if (index !== -1) return;
+    const contactIndex = site.NAV_ITEMS.findIndex((item) => item.path === '/contact');
+    site.NAV_ITEMS.splice(contactIndex === -1 ? site.NAV_ITEMS.length : contactIndex, 0, { label, path });
+  };
+  syncNav('/careers', 'Careers', page.CAREERS_PAGE.enabled);
+  syncNav('/ideas', 'Ideas', page.IDEAS_PAGE.enabled);
+
   const clients = data['clients'];
   if (isObject(clients) && Array.isArray(clients['items'])) {
     site.CLIENT_LOGOS.splice(0, site.CLIENT_LOGOS.length, ...(clients['items'] as string[]));

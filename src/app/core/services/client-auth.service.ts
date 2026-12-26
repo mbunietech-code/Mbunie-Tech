@@ -104,18 +104,27 @@ export class ClientAuthService {
     return data.user;
   }
 
+  async sso(token: string): Promise<PublicUser> {
+    const data = await this.request<{ user: PublicUser; redirect: string }>('/api/auth/sso', this.json({ token }));
+    this.user.set(data.user);
+    return data.user;
+  }
+
   async register(body: Record<string, unknown>): Promise<PublicUser> {
     const data = await this.request<{ user: PublicUser | null; redirect: string }>('/api/auth/register', this.json(body));
     if (data.user) this.user.set(data.user);
     return (data.user ?? { id: 0, name: '', email: '', type: 'client', redirect: '/login' }) as PublicUser;
   }
 
-  async logout(): Promise<void> {
+  async logout(): Promise<string | null> {
+    let logoutUrl: string | null = null;
     try {
-      await this.request<void>('/api/auth/logout', this.json({}));
+      const data = await this.request<{ logout_url?: string | null }>('/api/auth/logout', this.json({}));
+      logoutUrl = data?.logout_url ?? null;
     } finally {
       this.user.set(null);
     }
+    return logoutUrl;
   }
 
   async requests(): Promise<ClientServiceRequest[]> {

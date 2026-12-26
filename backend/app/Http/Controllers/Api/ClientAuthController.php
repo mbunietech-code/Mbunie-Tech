@@ -4,12 +4,17 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Client;
+use App\Models\Employee;
+use App\Models\Role;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\SsoLogout;
+use App\Support\SsoToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -128,8 +133,90 @@ class ClientAuthController extends Controller
         return response()->json(['user' => $this->payload($user)]);
     }
 
-    public function logout(Request $request): Response
+    /**
+     * Sign in with a short-lived token issued by MbunieEduHub. Regular EduHub
+     * users become client portal accounts; administrators become staff admins.
+     * Accounts that already exist here are matched by email and keep their type.
+     */
+    public function ssoLogin(Request $request): JsonResponse
     {
+        $data = $request->validate(['token' => ['required', 'string', 'max:4096']]);
+        $claims = SsoToken::verify($data['token'], 'mt');
+        if (! $claims) {
+            throw ValidationException::withMessages(['token' => 'This sign-in link is invalid or has expired.']);
+        }
+        if (! Cache::add('sso-used:'.hash('sha256', $claims['jti']), 1, 300)) {
+            throw ValidationException::withMessages(['token' => 'This sign-in link has already been used.']);
+        }
+
+        $email = Str::lower(trim((string) $claims['sub']));
+        $name = trim((string) ($claims['name'] ?: $email));
+        $isAdmin = in_array($claims['role'], ['admin', 'super_admin'], true);
+        $user = User::where('email', $email)->first();
+
+        if ($user) {
+            if (! $user->isActive() || (! $user->isStaff() && ! $user->isClient())) {
+                abort(403, 'This account cannot sign in.');
+            }
+            if ($isAdmin && ! $user->isStaff()) {
+                abort(403, 'This account cannot sign in to the dashboard.');
+            }
+        } elseif ($isAdmin) {
+            $role = Role::where('slug', 'system-administrator')->first();
+            $user = User::create([
+                'name' => $name,
+                'email' => $email,
+                'password' => bin2hex(random_bytes(24)),
+                'status' => 'active',
+                'last_login_at' => now(),
+            ]);
+            $user->forceFill(['type' => 'staff', 'email_verified_at' => now()])->save();
+            if ($role) {
+                $user->roles()->syncWithoutDetaching([$role->id]);
+            }
+            Employee::create([
+                'user_id' => $user->id,
+                'employee_no' => 'U-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT),
+                'employment_status' => 'onboarding',
+            ]);
+        } else {
+            $clientName = $name ?: $email;
+            $baseName = $clientName;
+            $counter = 2;
+            while (Client::where('name', $clientName)->exists()) {
+                $clientName = $baseName.' ('.$counter++.')';
+            }
+            $client = Client::create([
+                'name' => $clientName,
+                'portal_enabled' => true,
+            ]);
+            $user = User::create([
+                'name' => $name,
+                'email' => $email,
+                'password' => bin2hex(random_bytes(24)),
+                'status' => 'active',
+                'last_login_at' => now(),
+            ]);
+            $user->forceFill([
+                'type' => 'client',
+                'client_id' => $client->id,
+                'email_verified_at' => now(),
+            ])->save();
+        }
+
+        Auth::guard('web')->login($user, false);
+        $request->session()->regenerate();
+        $request->session()->put('sso_login', true);
+        $user->update(['last_login_at' => now()]);
+        Audit::log('auth.sso_login', $user, ['issuer' => SsoToken::ISSUER, 'audience' => 'mt']);
+        $payload = $this->payload($user->fresh());
+
+        return response()->json(['user' => $payload, 'redirect' => $payload['redirect']]);
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $fromSso = (bool) $request->session()->get('sso_login', false);
         if ($user = $request->user()) {
             Audit::log('auth.logout', $user);
         }
@@ -137,6 +224,6 @@ class ClientAuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return response()->noContent();
+        return response()->json(['logout_url' => $fromSso ? SsoLogout::url('/login') : null]);
     }
 }

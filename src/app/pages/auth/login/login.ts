@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonDirective } from '../../../core/directives/button.directive';
 import { ApiRequestError, ClientAuthService } from '../../../core/services/client-auth.service';
-import { BRAND } from '../../../data/site.data';
+import { BRAND, EDUHUB_SSO_URL } from '../../../data/site.data';
 import { NxIcon } from '../../../shared/components/nx-icon/nx-icon';
 import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
 
@@ -89,6 +89,23 @@ import { NxPageHero } from '../../../shared/components/page-hero/page-hero';
             </button>
           </form>
 
+          <div class="my-5 flex items-center gap-3" aria-hidden="true">
+            <span class="h-px flex-1 bg-mist-200"></span>
+            <span class="text-xs font-medium uppercase tracking-wider text-mist-500">or</span>
+            <span class="h-px flex-1 bg-mist-200"></span>
+          </div>
+
+          <a
+            [href]="ssoUrl"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-mist-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink-950 shadow-sm transition hover:bg-mist-50"
+          >
+            <img src="/images/logo-192.png" alt="" class="h-5 w-5 rounded object-contain" />
+            Sign in with MbunieEduHub
+          </a>
+          <p class="mt-2 text-center text-xs leading-relaxed text-mist-600">
+            For MbunieEduHub members, clients and administrators.
+          </p>
+
           <p class="mt-6 text-center text-sm text-mist-600">
             New client?
             <a routerLink="/register" class="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink-950">Create an account</a>
@@ -119,6 +136,7 @@ export class LoginPage {
   protected readonly submitted = signal(false);
   protected readonly failure = signal('');
   protected readonly showPassword = signal(false);
+  protected readonly ssoUrl = EDUHUB_SSO_URL;
 
   constructor() {
     inject(Title).setTitle(`Sign in | ${BRAND.name}`);

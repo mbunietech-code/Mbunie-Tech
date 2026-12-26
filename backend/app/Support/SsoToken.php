@@ -83,6 +83,9 @@ class SsoToken
             return null;
         }
         $roles = ['admin', 'super_admin', 'institution_admin', 'department_head', 'staff_member', 'employee'];
+        if ($audience === 'mt') {
+            $roles[] = 'user';
+        }
         if (! in_array($claims['role'] ?? '', $roles, true)) {
             return null;
         }

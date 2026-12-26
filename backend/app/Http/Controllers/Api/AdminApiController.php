@@ -20,6 +20,7 @@ use App\Services\SiteContent;
 use App\Support\Access;
 use App\Support\Audit;
 use App\Support\Csv;
+use App\Support\SsoLogout;
 use App\Support\SsoToken;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -117,6 +118,7 @@ class AdminApiController extends Controller
 
         Auth::login($user, false);
         $request->session()->regenerate();
+        $request->session()->put('sso_login', true);
         $user->update(['last_login_at' => now()]);
         Audit::log('auth.sso_login', $user, ['issuer' => SsoToken::ISSUER]);
 
@@ -133,14 +135,15 @@ class AdminApiController extends Controller
         ];
     }
 
-    public function logout(Request $request): Response
+    public function logout(Request $request): JsonResponse
     {
+        $fromSso = (bool) $request->session()->get('sso_login', false);
         Audit::log('auth.logout', $request->user());
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return response()->noContent();
+        return response()->json(['logout_url' => $fromSso ? SsoLogout::url('/admin/login') : null]);
     }
 
     public function password(Request $request): Response

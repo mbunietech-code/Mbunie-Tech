@@ -16,6 +16,7 @@ Route::prefix('auth')->middleware('web')->controller(ClientAuthController::class
     Route::get('csrf', 'csrf');
     Route::post('register', 'register')->middleware('throttle:5,1');
     Route::post('login', 'login')->middleware('throttle:6,1');
+    Route::post('sso', 'ssoLogin')->middleware('throttle:10,1');
     Route::get('me', 'me');
     Route::post('logout', 'logout');
 });

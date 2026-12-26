@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { BRAND } from '../../data/site.data';
+import { BRAND, EDUHUB_SSO_URL } from '../../data/site.data';
 import { AdminApi, errorText } from '../admin-api';
 import { Session } from '../session';
 
@@ -20,6 +20,7 @@ import { Session } from '../session';
         <label class="mt-4 flex items-center gap-2 text-sm"><input #remember type="checkbox" class="h-4 w-4 accent-brand-600" /> Keep me signed in</label>
         @if (error()) { <p class="mt-4 rounded-md bg-red-50 p-3 text-sm font-semibold text-danger" role="alert">{{ error() }}</p> }
         <button class="nx-btn nx-btn--primary mt-6 w-full disabled:cursor-wait disabled:opacity-60" type="submit" [disabled]="busy()">{{ busy() ? 'Signing in…' : 'Sign in' }}</button>
+        <a [href]="ssoUrl" class="mt-4 block w-full rounded-lg border border-mist-200 bg-white px-4 py-2.5 text-center text-sm font-semibold text-ink-950 shadow-sm transition hover:bg-mist-50">Sign in with MbunieEduHub</a>
         <a routerLink="/" class="mt-4 block text-center text-sm font-bold text-brand-700">Back to the website</a>
       </form>
     </main>
@@ -31,6 +32,7 @@ export class LoginPage {
   private readonly session = inject(Session);
   private readonly router = inject(Router);
   protected readonly brand = BRAND.name;
+  protected readonly ssoUrl = EDUHUB_SSO_URL;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
 

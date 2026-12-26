@@ -10,6 +10,11 @@ export const routes: Routes = [
   // The dashboard has its own shell, so it sits outside the public layout.
   { path: 'admin', loadChildren: () => import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES) },
   {
+    path: 'auth/sso',
+    title: `Signing in | ${BRAND.name}`,
+    loadComponent: () => import('./pages/auth/sso/sso').then((m) => m.SsoCallbackPage),
+  },
+  {
     path: '',
     component: MainLayout,
     children: [

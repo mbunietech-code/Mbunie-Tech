@@ -151,9 +151,13 @@ export class AdminLayout {
 
   protected async logout(): Promise<void> {
     if (this.session.drafts.size && !confirm('You have unpublished changes. Sign out and discard them?')) return;
-    await this.api.logout().catch(() => undefined);
+    const result = await this.api.logout().catch(() => null);
     this.session.drafts.clear();
     this.session.user.set(null);
+    if (result?.logout_url) {
+      window.location.assign(result.logout_url);
+      return;
+    }
     await this.router.navigate(['/admin/login']);
   }
 }

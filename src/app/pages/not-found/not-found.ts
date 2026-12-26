@@ -27,7 +27,7 @@ import { NOT_FOUND } from '../../data/page-content.data';
             Back to homepage
             <nx-icon name="arrowRight" [size]="17" />
           </a>
-          <a nxButton="ghost-dark" routerLink="/projects">Browse projects</a>
+          <a nxButton="ghost-dark" routerLink="/products">Browse products</a>
         </div>
       </div>
     </section>

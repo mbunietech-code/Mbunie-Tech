@@ -11,7 +11,7 @@ export const HOME = {
     primaryLabel: 'Explore our services',
     primaryLink: '/services',
     secondaryLabel: 'View our work',
-    secondaryLink: '/projects',
+    secondaryLink: '/products',
   },
   intro: {
     visible: true,
@@ -53,7 +53,7 @@ export const HOME = {
     visible: true,
     title: 'Products we have shipped',
     description: 'Recent work, with the outcomes attached.',
-    linkLabel: 'All projects',
+    linkLabel: 'All products',
   },
   process: {
     visible: true,
@@ -71,7 +71,7 @@ export const HOME = {
     title: 'Tell us what you are building',
     description: 'A 30-minute call tells us whether we are a fit.',
     primaryLabel: 'Get in touch',
-    secondaryLabel: 'See our projects',
+    secondaryLabel: 'See our products',
   },
 };
 
@@ -119,7 +119,7 @@ export const ABOUT = {
 export const SERVICES_PAGE = {
   hero: { title: 'Six ways we can build with you', description: 'Six practices, one accountable team.' },
   discussLabel: 'Discuss this service',
-  relatedLabel: 'See related projects',
+  relatedLabel: 'See our products',
   cta: {
     title: 'Describe the problem, we will map it to a service',
     description: 'Bring us the constraint and we will bring the options.',

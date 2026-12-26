@@ -37,7 +37,7 @@ return [
     'groups' => [
         'Whole website' => ['brand', 'appearance', 'navigation', 'contact_info', 'whatsapp', 'footer', 'seo'],
         'Home page' => ['home', 'clients', 'why_us', 'process_steps', 'stats', 'testimonials'],
-        'Products, services and work' => ['products', 'products_page', 'services', 'services_page', 'projects', 'projects_page', 'project_detail'],
+        'Products and services' => ['products', 'products_page', 'services', 'services_page'],
         'About page' => ['about', 'team', 'milestones', 'core_values', 'approach'],
         'Careers and ideas' => ['careers', 'ideas'],
         'Other pages' => ['contact_page', 'not_found'],
@@ -76,7 +76,7 @@ return [
         ]],
         'seo' => ['label' => 'Search engines and tab titles', 'help' => 'Browser titles and the search description.', 'fields' => [
             'home' => $req('Home title'), 'about' => $req('About title'), 'services' => $req('Services title'),
-            'products' => $req('Products title'), 'projects' => $req('Projects title'), 'contact' => $req('Contact title'),
+            'products' => $req('Products title'), 'contact' => $req('Contact title'),
             'description' => $area('Search engine description'),
         ]],
 
@@ -128,22 +128,7 @@ return [
         'services_page' => ['label' => 'Services page headings', 'help' => 'Wording around the services.', 'fields' => [
             'hero' => $heading('Top of the page'), 'discussLabel' => $req('Button on each service'), 'relatedLabel' => $req('Link on each service'), 'cta' => $cta,
         ]],
-        'projects' => ['label' => 'Projects and case studies', 'help' => 'Your portfolio. "Featured" ones appear on the home page (first three).', 'fields' => ['items' => $list('Projects', 'project', 'title', [
-            'title' => $req('Name'), 'slug' => ['type' => 'slug', 'label' => 'Web address ID', 'from' => 'title'], 'client' => $text('Client'),
-            'category' => $req('Category', ['help' => 'The filter buttons are built from these, e.g. Web, Mobile.']),
-            'year' => ['type' => 'number', 'label' => 'Year', 'required' => true, 'min' => 1990, 'max' => 2100], 'featured' => $toggle('Featured on the home page'),
-            'summary' => $area('One-line summary'), 'challenge' => $area('Challenge'), 'solution' => $area('Solution'),
-            'outcomes' => $list('Outcomes', 'outcome', 'label', ['value' => $req('Figure'), 'label' => $req('What it measures')]),
-            'technologies' => $strings('Technologies'), 'services' => $strings('Services provided'),
-            'image' => $image('Cover picture (optional)', 'Empty keeps the drawn illustration.'), 'visual' => $visuals,
-            'accent' => $select('Illustration colour', ['brand' => 'Blue', 'iris' => 'Light blue']),
-        ])]],
-        'projects_page' => ['label' => 'Projects page headings', 'help' => 'Wording around the portfolio.', 'fields' => ['hero' => $heading('Top of the page'), 'cta' => $cta]],
-        'project_detail' => ['label' => 'Case study page wording', 'help' => 'Headings used on every case study.', 'fields' => [
-            'challengeTitle' => $req('Challenge heading'), 'solutionTitle' => $req('Solution heading'), 'outcomesTitle' => $req('Outcomes heading'),
-            'technologyTitle' => $req('Technology heading'), 'servicesTitle' => $req('Services heading'), 'buttonLabel' => $req('Button text'),
-            'moreTitle' => $req('Related projects heading'), 'cta' => $cta,
-        ]],
+
 
         'about' => ['label' => 'About page wording', 'help' => 'Introduction, mission, vision and headings.', 'fields' => [
             'hero' => $heading('Top of the page'),

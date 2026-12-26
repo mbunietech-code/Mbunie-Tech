@@ -43,7 +43,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'About', path: '/about' },
   { label: 'Services', path: '/services' },
   { label: 'Products', path: '/products' },
-  { label: 'Projects', path: '/projects' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -245,7 +244,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Resources',
     links: [
-      { label: 'Case studies', path: '/projects' },
       { label: 'Our process', path: '/#process' },
       { label: 'Why MbunieTech', path: '/about' },
       { label: 'Open roles', path: '/contact' },
@@ -258,6 +256,5 @@ export const PAGE_TITLES: Record<string, string> = {
   about: 'About MbunieTech | Story, values and team',
   services: 'Services | Web, Mobile, Cloud, Data & Consultancy | MbunieTech',
   products: 'Products | MbunieTech',
-  projects: 'Projects | Selected work | MbunieTech',
   contact: 'Contact MbunieTech | Start a project',
 };

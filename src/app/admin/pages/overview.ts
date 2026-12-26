@@ -73,7 +73,6 @@ export class OverviewPage {
   protected readonly actions = [
     { key: 'services', label: 'Manage services' },
     { key: 'products', label: 'Manage products' },
-    { key: 'projects', label: 'Manage projects' },
     { key: 'home', label: 'Edit home page' },
   ];
 
@@ -98,7 +97,6 @@ export class OverviewPage {
       { label: 'New applications', value: d.counts.newApplications ?? 0, link: '/admin/applications', hot: (d.counts.newApplications ?? 0) > 0 },
       { label: 'New ideas', value: d.counts.newIdeas ?? 0, link: '/admin/ideas', hot: (d.counts.newIdeas ?? 0) > 0 },
       { label: 'Services', value: d.counts.services, link: '/admin/content/services', hot: false },
-      { label: 'Projects', value: d.counts.projects, link: '/admin/content/projects', hot: false },
       { label: 'Products', value: d.counts.products, link: '/admin/content/products', hot: false },
     ];
   }

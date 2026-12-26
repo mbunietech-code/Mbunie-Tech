@@ -1,11 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { ButtonDirective, LinkDirective } from '../../../core/directives/button.directive';
+import { ButtonDirective } from '../../../core/directives/button.directive';
 import { RevealDirective } from '../../../core/directives/reveal.directive';
 import { ProcessStep } from '../../../components/process-step/process-step';
-import { ProjectCard } from '../../../components/project-card/project-card';
-import { PROJECTS } from '../../../data/projects.data';
 import { SERVICES } from '../../../data/services.data';
 import { BRAND, PROCESS_STEPS } from '../../../data/site.data';
 import { NxCtaBand } from '../../../shared/components/cta-band/cta-band';
@@ -17,10 +15,8 @@ import { NxTechVisual } from '../../../shared/components/tech-visual/tech-visual
   imports: [
     RouterLink,
     ButtonDirective,
-    LinkDirective,
     RevealDirective,
     ProcessStep,
-    ProjectCard,
     NxCtaBand,
     NxIcon,
     NxTechVisual,
@@ -36,14 +32,6 @@ export class ServiceDetailPage {
 
   protected readonly processSteps = PROCESS_STEPS;
   protected readonly service = computed(() => SERVICES.find((service) => service.slug === this.slug()) ?? null);
-
-  protected readonly related = computed(() => {
-    const service = this.service();
-    if (!service) return [];
-    return PROJECTS.filter((project) =>
-      project.services.some((name) => name.toLowerCase() === service.title.toLowerCase()),
-    ).slice(0, 3);
-  });
 
   protected readonly otherServices = computed(() =>
     SERVICES.filter((service) => service.slug !== this.slug()).slice(0, 5),

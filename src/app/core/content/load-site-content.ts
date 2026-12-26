@@ -5,13 +5,11 @@
  * received is used, and failing that the defaults: the site never goes blank.
  */
 import { PRODUCTS } from '../../data/products.data';
-import { PROJECTS, PROJECT_CATEGORIES, FEATURED_PROJECTS } from '../../data/projects.data';
 import { SERVICES } from '../../data/services.data';
 import * as page from '../../data/page-content.data';
 import * as site from '../../data/site.data';
 import { TEAM } from '../../data/team.data';
 import { TESTIMONIALS } from '../../data/testimonials.data';
-import type { ProjectCategory } from '../../models/project.model';
 import { iconByName } from '../icons';
 
 const URL = '/api/site';
@@ -75,8 +73,6 @@ export function applySiteContent(data: Dict): void {
   overlay(page.HOME, data['home']);
   overlay(page.ABOUT, data['about']);
   overlay(page.SERVICES_PAGE, data['services_page']);
-  overlay(page.PROJECTS_PAGE, data['projects_page']);
-  overlay(page.PROJECT_DETAIL, data['project_detail']);
   overlay(page.PRODUCTS_PAGE, data['products_page']);
   overlay(page.CONTACT_PAGE, data['contact_page']);
   overlay(page.CAREERS_PAGE, data['careers']);
@@ -112,12 +108,20 @@ export function applySiteContent(data: Dict): void {
   replaceList(TEAM, data['team']);
   replaceList(TESTIMONIALS, data['testimonials']);
   replaceList(PRODUCTS, data['products']);
-  replaceList(PROJECTS, data['projects']);
+  retireProjectLinks();
+}
 
-  // Lists derived from the projects.
-  FEATURED_PROJECTS.splice(0, FEATURED_PROJECTS.length, ...PROJECTS.filter((project) => project.featured));
-  const categories = [...new Set(PROJECTS.map((project) => project.category))] as ProjectCategory[];
-  PROJECT_CATEGORIES.splice(0, PROJECT_CATEGORIES.length, 'All', ...categories);
+/** Content published before Projects was merged into Products may still point at it. */
+function retireProjectLinks(): void {
+  const isOld = (path: string): boolean => /^\/projects(\/|$)/.test(path);
+  const keep = <T extends { path: string }>(links: T[]): T[] => links.filter((link) => !isOld(link.path));
+
+  site.NAV_ITEMS.splice(0, site.NAV_ITEMS.length, ...keep(site.NAV_ITEMS));
+  for (const column of site.FOOTER_COLUMNS) {
+    column.links.splice(0, column.links.length, ...keep(column.links));
+  }
+  if (isOld(page.HOME.hero.secondaryLink)) page.HOME.hero.secondaryLink = '/products';
+  if (page.HOME.featured.linkLabel === 'All projects') page.HOME.featured.linkLabel = 'All products';
 }
 
 /** Recolours the accent from one admin-chosen colour. Empty keeps the design's own. */

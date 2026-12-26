@@ -1464,3 +1464,139 @@ html[data-theme='light'] nx-main-layout .nx-svc-card { --svc: var(--color-brand-
 @media (hover: none), (max-width: 1023px) {
   .nx-photo-bg--still { background-attachment: scroll; }
 }
+
+/* ==========================================================================
+   Sign-in and registration.
+   ========================================================================== */
+@layer components {
+  .nx-auth-panel {
+    border-radius: 0.5rem;
+    border-top: 3px solid var(--color-brand-400);
+    background: #fff;
+    padding: 1.5rem;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  @media (min-width: 640px) {
+    .nx-auth-panel {
+      padding: 2.25rem;
+    }
+  }
+
+  .nx-auth-point {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-top-width: 1px;
+    padding: 1rem 0;
+    font-size: 0.9375rem;
+  }
+
+  .nx-auth-tick {
+    display: grid;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+  }
+
+  .nx-auth-panel .nx-field:hover:not(:focus):not([aria-invalid='true']) {
+    border-color: var(--color-brand-700);
+  }
+
+  /* underline grows from the left on hover and keyboard focus */
+  .nx-inline-link {
+    font-weight: 600;
+    color: var(--color-brand-700);
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat,
+      linear-gradient(var(--color-mist-200), var(--color-mist-200)) left bottom / 100% 2px no-repeat;
+    padding-bottom: 2px;
+    transition:
+      background-size 0.3s var(--ease-out-expo),
+      color 0.2s ease;
+  }
+
+  .nx-inline-link:hover,
+  .nx-inline-link:focus-visible {
+    color: var(--color-ink-950);
+    background-size: 100% 2px, 100% 2px;
+  }
+
+  /* navy fill wipes across the two sign-in buttons */
+  .nx-auth-panel .nx-btn--primary,
+  .nx-sso {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .nx-auth-panel .nx-btn--primary::before,
+  .nx-sso::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-ink-950);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+
+  .nx-auth-panel .nx-btn--primary:hover:not(:disabled),
+  .nx-auth-panel .nx-btn--primary:focus-visible {
+    background: var(--color-brand-400);
+    color: #fff;
+  }
+
+  .nx-sso {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border: 1px solid var(--color-mist-200);
+    border-radius: 3px;
+    padding: 0.8rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-950);
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.35s var(--ease-out-expo);
+  }
+
+  .nx-sso:hover,
+  .nx-sso:focus-visible {
+    border-color: var(--color-ink-950);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .nx-auth-panel .nx-btn:hover:not(:disabled)::before,
+  .nx-auth-panel .nx-btn:focus-visible::before,
+  .nx-sso:hover::before,
+  .nx-sso:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .nx-auth-panel .nx-btn nx-icon {
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+
+  .nx-auth-panel .nx-btn:hover:not(:disabled) nx-icon:not(.animate-spin) {
+    transform: translateX(5px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nx-inline-link,
+    .nx-sso,
+    .nx-sso::before,
+    .nx-auth-panel .nx-btn::before,
+    .nx-auth-panel .nx-btn nx-icon {
+      transition: none;
+    }
+  }
+}

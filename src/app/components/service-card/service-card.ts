@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { serviceStyle } from '../../core/service-colors';
 import type { Service } from '../../models/service.model';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 
-/** Service tile used on the home overview. Each service carries its own colour. */
+/** Service tile used on the home overview. One accent colour for every tile. */
 @Component({
   selector: 'nx-service-card',
   imports: [RouterLink, NxIcon],
@@ -12,7 +11,6 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
   template: `
     <a
       [routerLink]="['/services', service().slug]"
-      [style]="style()"
       class="nx-svc-card group flex h-full flex-col rounded-lg p-7"
     >
       <span class="nx-svc-icon inline-flex h-12 w-12 items-center justify-center rounded-lg">
@@ -32,5 +30,4 @@ import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 export class ServiceCard {
   readonly service = input.required<Service>();
   readonly index = input(0);
-  protected readonly style = computed(() => serviceStyle(this.index()));
 }

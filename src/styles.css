@@ -1450,3 +1450,17 @@ html[data-theme='light'] nx-main-layout nx-cta-band .nx-card-dark {
   .nx-features li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .nx-features li:nth-child(n + 6) { display: none; }
 }
+
+/* One accent for every capability card (they sit side by side, so mixed tints read as noise). */
+.nx-svc-card { --svc: var(--color-brand-400); }
+html[data-theme='light'] nx-main-layout .nx-svc-card { --svc: var(--color-brand-700); }
+
+/* Story timeline: the part still ahead, and the current chapter. */
+.nx-track-ahead { background: repeating-linear-gradient(180deg, var(--color-brand-500) 0 6px, transparent 6px 12px); }
+.nx-track-now { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-brand-500) 25%, transparent); }
+
+/* Section picture that stays put while the content scrolls past (computer screens only). */
+.nx-photo-bg--still { background-attachment: scroll, fixed; }
+@media (hover: none), (max-width: 1023px) {
+  .nx-photo-bg--still { background-attachment: scroll; }
+}

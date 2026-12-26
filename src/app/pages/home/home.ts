@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NxCtaBand } from '../../shared/components/cta-band/cta-band';
+import { RequestSection } from './sections/request/request';
 import { ClientsSection } from './sections/clients/clients';
 import { FaqSection } from './sections/faq/faq';
 import { FeaturedProjectsSection } from './sections/featured-projects/featured-projects';
@@ -25,7 +25,7 @@ import { HOME } from '../../data/page-content.data';
     StatsSection,
     TestimonialsSection,
     FaqSection,
-    NxCtaBand,
+    RequestSection,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -54,12 +54,7 @@ import { HOME } from '../../data/page-content.data';
     }
     <nx-home-faq />
     @if (home.cta.visible) {
-      <nx-cta-band
-        [title]="home.cta.title"
-        [description]="home.cta.description"
-        [primaryLabel]="home.cta.primaryLabel"
-        [secondaryLabel]="home.cta.secondaryLabel"
-      />
+      <nx-home-request />
     }
   `,
 })

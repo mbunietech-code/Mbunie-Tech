@@ -71,6 +71,20 @@ export interface Account {
   roles: Role[]; lastLoginAt: string | null;
 }
 export interface Role { id: number; name: string; }
+export interface Analytics {
+  days: number; visits: number; views: number; averageSeconds: number;
+  pages: { path: string; views: number; seconds: number }[];
+  sections: { path: string; section: string; seconds: number }[];
+  countries: { code: string | null; visits: number }[];
+  devices: { device: 'mobile' | 'desktop'; visits: number }[];
+}
+export interface ClientAccount {
+  id: number; name: string; email: string; company: string | null; phone: string | null;
+  registeredAt: string | null; lastLoginAt: string | null;
+}
+export interface ClientPage extends Page<ClientAccount> {
+  stats: { total: number; newThisMonth: number; activeThisMonth: number };
+}
 export interface Page<T> { data: T[]; meta: { currentPage: number; lastPage: number; total: number }; }
 
 export interface Overview {
@@ -139,6 +153,8 @@ export class AdminApi {
   fileUrl = (id: number) => `${BASE}/files/${id}/download`;
 
   users = (params: { q: string; page: number }) => this.get<Page<Account>>('/users', params);
+  clients = (params: { q: string; page: number }) => this.get<ClientPage>('/clients', params);
+  analytics = (days: number) => this.get<Analytics>('/analytics', { days });
   roles = () => this.get<{ data: Role[] }>('/roles');
   invite = (name: string, email: string) => this.post<{ user: Account; inviteLink: string }>('/users', { name, email });
   reinvite = (id: number) => this.post<{ inviteLink: string }>(`/users/${id}/invite`);

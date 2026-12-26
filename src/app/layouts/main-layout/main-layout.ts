@@ -7,6 +7,7 @@ import { NxNavbar } from '../navbar/navbar';
 import { NxWhatsappButton } from '../../shared/components/whatsapp-button/whatsapp-button';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { CONTACT_INFO } from '../../data/site.data';
+import { VisitTracker } from '../../core/analytics/visit-tracker';
 
 /** App shell: navigation, routed content, footer, reading progress and a quick-action rail. */
 @Component({
@@ -112,6 +113,7 @@ export class MainLayout {
     // Lazy pages and entrance animations settle after navigation, so keep the check cheap and frequent.
     const timer = setInterval(() => this.sampleBackground(), 400);
     this.pointerEffects();
+    inject(VisitTracker).start();
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 

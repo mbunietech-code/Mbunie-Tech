@@ -3,10 +3,12 @@
 use App\Http\Controllers\Api\AdminApiController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\ClientPortalController;
+use App\Http\Controllers\Api\VisitController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('site', [PublicSiteController::class, 'content'])->middleware('throttle:120,1');
+Route::post('track', [VisitController::class, 'store'])->middleware('throttle:60,1');
 Route::post('contact', [PublicSiteController::class, 'contact'])->middleware('throttle:5,1');
 Route::post('careers/apply', [PublicSiteController::class, 'apply'])->middleware('throttle:5,1');
 Route::post('ideas/submit', [PublicSiteController::class, 'submitIdea'])->middleware('throttle:5,1');
@@ -70,6 +72,8 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
         });
 
         Route::get('users', 'users')->middleware('perm:users.view');
+        Route::get('clients', 'clients')->middleware('perm:users.view');
+        Route::get('analytics', [VisitController::class, 'summary'])->middleware('perm:users.view');
         Route::get('roles', 'roles')->middleware('perm:roles.manage');
         Route::middleware('perm:users.manage')->group(function () {
             Route::post('users', 'inviteUser');

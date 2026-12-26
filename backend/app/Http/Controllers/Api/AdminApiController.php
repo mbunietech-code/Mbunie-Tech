@@ -581,6 +581,31 @@ class AdminApiController extends Controller
         return $this->paged($users, fn ($u) => $this->account($u));
     }
 
+    /** People who registered on the website or signed in through EduHub as clients. */
+    public function clients(Request $request): JsonResponse
+    {
+        $clients = User::where('type', 'client')->with('client')
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%")))
+            ->latest('id')->paginate(20);
+
+        return response()->json([
+            ...$this->paged($clients, fn (User $u) => [
+                'id' => $u->id,
+                'name' => $u->name,
+                'email' => $u->email,
+                'company' => $u->client?->name,
+                'phone' => $u->client?->phone,
+                'registeredAt' => $u->created_at?->toIso8601String(),
+                'lastLoginAt' => $u->last_login_at?->toIso8601String(),
+            ])->getData(true),
+            'stats' => [
+                'total' => User::where('type', 'client')->count(),
+                'newThisMonth' => User::where('type', 'client')->where('created_at', '>=', now()->subDays(30))->count(),
+                'activeThisMonth' => User::where('type', 'client')->where('last_login_at', '>=', now()->subDays(30))->count(),
+            ],
+        ]);
+    }
+
     public function roles(): JsonResponse
     {
         return response()->json(['data' => Role::orderBy('name')->get(['id', 'name'])->map(fn ($r) => ['id' => $r->id, 'name' => $r->name])->all()]);

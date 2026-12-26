@@ -1,0 +1,1232 @@
+{
+  "brand": {
+    "name": "MbunieTech",
+    "legalName": "MbunieTech",
+    "tagline": "Product engineering for ambitious teams",
+    "description": "A Tanzanian product engineering studio that designs, builds and manages web, mobile, cloud and data systems.",
+    "foundedYear": 2014,
+    "logo": "/images/logo-192.png"
+  },
+  "appearance": {
+    "accentColor": ""
+  },
+  "seo": {
+    "home": "MbunieTech | Product Engineering, Cloud & Data Studio, Tanzania",
+    "about": "About MbunieTech | Story, values and team",
+    "services": "Services | Web, Mobile, Cloud, Data & Consultancy | MbunieTech",
+    "products": "Products | MbunieTech",
+    "projects": "Projects | Selected work | MbunieTech",
+    "contact": "Contact MbunieTech | Start a project",
+    "description": "MbunieTech is a Tanzania-based technology company designing, building and managing web, mobile, cloud and data products for businesses across East Africa."
+  },
+  "navigation": {
+    "items": [
+      {
+        "label": "Home",
+        "path": "/"
+      },
+      {
+        "label": "About",
+        "path": "/about"
+      },
+      {
+        "label": "Services",
+        "path": "/services"
+      },
+      {
+        "label": "Products",
+        "path": "/products"
+      },
+      {
+        "label": "Projects",
+        "path": "/projects"
+      },
+      {
+        "label": "Contact",
+        "path": "/contact"
+      }
+    ],
+    "ctaLabel": "Get in touch",
+    "mobileCtaLabel": "Start a project"
+  },
+  "contact_info": {
+    "email": "hello@mbunietech.co.tz",
+    "phone": "+255 22 123 4567",
+    "location": "Sam Nujoma Road, Dar es Salaam, Tanzania",
+    "hours": "Monday to Friday · 08:00 to 17:00 EAT",
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com",
+        "brand": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com",
+        "brand": "linkedin"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com",
+        "brand": "x"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com",
+        "brand": "instagram"
+      }
+    ]
+  },
+  "whatsapp": {
+    "enabled": true,
+    "number": "",
+    "message": "Hello MbunieTech, I would like to ask about your services.",
+    "label": "WhatsApp"
+  },
+  "footer": {
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "rights": "All rights reserved.",
+    "note": "Designed & engineered in Dar es Salaam, Tanzania",
+    "columns": [
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "Home",
+            "path": "/"
+          },
+          {
+            "label": "About",
+            "path": "/about"
+          },
+          {
+            "label": "Services",
+            "path": "/services"
+          },
+          {
+            "label": "Products",
+            "path": "/products"
+          },
+          {
+            "label": "Projects",
+            "path": "/projects"
+          },
+          {
+            "label": "Contact",
+            "path": "/contact"
+          }
+        ]
+      },
+      {
+        "title": "Resources",
+        "links": [
+          {
+            "label": "Case studies",
+            "path": "/projects"
+          },
+          {
+            "label": "Our process",
+            "path": "/#process"
+          },
+          {
+            "label": "Why MbunieTech",
+            "path": "/about"
+          },
+          {
+            "label": "Open roles",
+            "path": "/contact"
+          }
+        ]
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "titleStart": "We build the technology your",
+      "titleHighlight": "business runs on.",
+      "subtitle": "MbunieTech designs, builds and manages web, mobile, cloud and data systems for businesses across Tanzania and East Africa.",
+      "primaryLabel": "Explore our services",
+      "primaryLink": "/services",
+      "secondaryLabel": "View our work",
+      "secondaryLink": "/projects"
+    },
+    "intro": {
+      "visible": true,
+      "title": "Engineering partners, not vendors",
+      "description": "Shipping production software since 2014.",
+      "body": "Senior designers and engineers who stay from discovery to hand-over. Small teams, short feedback loops.",
+      "linkLabel": "More about MbunieTech",
+      "highlights": [
+        {
+          "icon": "users",
+          "title": "Senior teams, end to end",
+          "text": "The people who scope your project are the people who build it, no hand-off to a junior bench."
+        },
+        {
+          "icon": "gitBranch",
+          "title": "Delivery you can watch",
+          "text": "Weekly demos, an open board and a preview environment for every branch you approve."
+        },
+        {
+          "icon": "shield",
+          "title": "Built to be handed over",
+          "text": "Tests, documentation and runbooks are part of the definition of done, not an afterthought."
+        }
+      ]
+    },
+    "services": {
+      "visible": true,
+      "title": "Capabilities that cover the whole build",
+      "description": "Pick one service or let us run the whole product.",
+      "linkLabel": "All services"
+    },
+    "why": {
+      "visible": true,
+      "title": "Why teams choose MbunieTech",
+      "description": "Clients stay because the work holds up.",
+      "buttonLabel": "Talk to our team"
+    },
+    "featured": {
+      "visible": true,
+      "title": "Products we have shipped",
+      "description": "Recent work, with the outcomes attached.",
+      "linkLabel": "All projects"
+    },
+    "process": {
+      "visible": true,
+      "title": "A process built for momentum",
+      "description": "Six stages, visible at every step."
+    },
+    "stats": {
+      "visible": true
+    },
+    "testimonials": {
+      "visible": true,
+      "title": "What working with us feels like",
+      "description": "The teams we built with, in their words."
+    },
+    "cta": {
+      "visible": true,
+      "title": "Tell us what you are building",
+      "description": "A 30-minute call tells us whether we are a fit.",
+      "primaryLabel": "Get in touch",
+      "secondaryLabel": "See our projects"
+    }
+  },
+  "clients": {
+    "items": [
+      "Aureon",
+      "Fintrail",
+      "Northwind",
+      "Vectra Health",
+      "Meridian Bank",
+      "Orbital Logistics"
+    ]
+  },
+  "why_us": {
+    "items": [
+      {
+        "title": "Practical innovation",
+        "description": "We adopt new technology when it removes cost or risk, never for the novelty. Every stack decision is defensible in a year.",
+        "icon": "lightbulb"
+      },
+      {
+        "title": "Experienced development approach",
+        "description": "Senior engineers stay on your project from kickoff to handover. Reviews, tests and documentation are part of the definition of done.",
+        "icon": "shield"
+      },
+      {
+        "title": "User focused design",
+        "description": "Research, prototypes and usability sessions shape the product before build, so we solve the right problem the first time.",
+        "icon": "eye"
+      },
+      {
+        "title": "Scalable technologies",
+        "description": "Modular architecture, infrastructure as code and CI/CD pipelines that hold up when traffic grows tenfold.",
+        "icon": "layers"
+      }
+    ]
+  },
+  "process_steps": {
+    "items": [
+      {
+        "step": "01",
+        "title": "Discovery",
+        "description": "We map your users, constraints and commercial goals, then agree on what success actually looks like.",
+        "icon": "search"
+      },
+      {
+        "step": "02",
+        "title": "Planning",
+        "description": "Scope is cut into deliverable slices with a realistic roadmap, technical approach and risk register.",
+        "icon": "compass"
+      },
+      {
+        "step": "03",
+        "title": "Design",
+        "description": "Flows, wireframes and a reusable design system, validated with real users before a line of code.",
+        "icon": "palette"
+      },
+      {
+        "step": "04",
+        "title": "Development",
+        "description": "Short iterations, frequent delivery and code reviews. You see progress every week.",
+        "icon": "code"
+      },
+      {
+        "step": "05",
+        "title": "Testing",
+        "description": "Automated unit, integration and full coverage, accessibility checks and performance budgets.",
+        "icon": "flask"
+      },
+      {
+        "step": "06",
+        "title": "Deployment",
+        "description": "Releases with no downtime, observability dashboards and a handover your team can actually run.",
+        "icon": "rocket"
+      }
+    ]
+  },
+  "stats": {
+    "items": [
+      {
+        "value": 148,
+        "suffix": "",
+        "label": "Projects delivered",
+        "hint": "Across Tanzania and East Africa since 2014"
+      },
+      {
+        "value": 40,
+        "suffix": "+",
+        "label": "Technologies in use",
+        "hint": "Chosen for fit, not hype"
+      },
+      {
+        "value": 98,
+        "suffix": "%",
+        "label": "Client satisfaction",
+        "hint": "Measured after every launch"
+      },
+      {
+        "value": 12,
+        "suffix": "+",
+        "label": "Years of experience",
+        "hint": "Founded in 2014"
+      }
+    ]
+  },
+  "testimonials": {
+    "items": [
+      {
+        "quote": "MbunieTech rebuilt our reporting platform in four months. What used to take the data team a full day now updates while you watch, and the interface finally makes sense to everyday users.",
+        "author": "Atanas",
+        "role": "VP Product",
+        "company": "Aureon",
+        "initials": "AT",
+        "rating": 5,
+        "photo": ""
+      },
+      {
+        "quote": "They pushed back on half our initial scope, and they were right to. The team that shipped our mobile app is the same team that supports it, which is rarer than it should be.",
+        "author": "Amiri",
+        "role": "CTO",
+        "company": "Vectra Health",
+        "initials": "AM",
+        "rating": 5,
+        "photo": ""
+      },
+      {
+        "quote": "The migration ran for eleven weeks without a single minute of downtime. Our platform engineers learned more in that engagement than in the previous two years of consulting.",
+        "author": "Mussa",
+        "role": "Director of Engineering",
+        "company": "Orbital Logistics",
+        "initials": "MU",
+        "rating": 5,
+        "photo": ""
+      },
+      {
+        "quote": "Their data team refused to ship anything without a test suite. It slowed the first sprint and saved us the next six months of arguing about whether the numbers were right.",
+        "author": "Sophia",
+        "role": "Head of Risk",
+        "company": "Fintrail",
+        "initials": "SO",
+        "rating": 5,
+        "photo": ""
+      }
+    ]
+  },
+  "about": {
+    "hero": {
+      "title": "We build software that earns its place.",
+      "description": "A product engineering studio based in Dar es Salaam, Tanzania."
+    },
+    "overview": {
+      "title": "Three engineers, one stubborn rule",
+      "description": "Founded in 2014 on one rule: only ship work we would maintain.",
+      "body": "We work with startups and enterprise teams to remove risk, keep momentum and leave the team stronger than we found it.",
+      "facts": [
+        {
+          "label": "Founded",
+          "value": "2014"
+        },
+        {
+          "label": "Team",
+          "value": "42 people"
+        },
+        {
+          "label": "Based in",
+          "value": "Dar es Salaam"
+        }
+      ]
+    },
+    "mission": {
+      "title": "Turn ambitious ideas into software people rely on every day.",
+      "body": "We measure ourselves by what happens after launch: adoption, uptime, speed, and whether your team can keep shipping without us."
+    },
+    "vision": {
+      "title": "An industry where clients finally get predictability from software teams.",
+      "body": "Clear scope, visible progress, honest trade-offs. Delivery should feel like a partnership with a shared scoreboard, not a black box with an invoice."
+    },
+    "timelineTitle": "Twelve years, in five chapters",
+    "values": {
+      "title": "What we optimise for",
+      "description": "Four principles we hire by and work by."
+    },
+    "approach": {
+      "title": "How we think about technology",
+      "description": "Five habits that shape every engagement."
+    },
+    "team": {
+      "title": "People you will actually work with",
+      "description": "You talk to the people building the product."
+    },
+    "cta": {
+      "title": "Bring us the problem you keep postponing",
+      "description": "Tell us what is stuck. We will reply with a plan.",
+      "primaryLabel": "Start a conversation",
+      "secondaryLabel": "Explore services"
+    }
+  },
+  "milestones": {
+    "items": [
+      {
+        "year": "2014",
+        "title": "Three engineers, one promise",
+        "description": "MbunieTech started in a small office in Dar es Salaam with a simple rule: only ship work we would put our own name on."
+      },
+      {
+        "year": "2017",
+        "title": "First enterprise platform",
+        "description": "We delivered a shared operations platform for a logistics client that still runs, and scales, today."
+      },
+      {
+        "year": "2020",
+        "title": "Cloud practice opens",
+        "description": "Remote delivery and a dedicated cloud team brought infrastructure as code into every engagement."
+      },
+      {
+        "year": "2023",
+        "title": "Data & analytics practice",
+        "description": "A focused team began shipping reporting, document automation and analytics products for regulated clients."
+      },
+      {
+        "year": "2026",
+        "title": "Where we are now",
+        "description": "42 people across product design, engineering and platform, building for businesses across Tanzania and East Africa."
+      }
+    ]
+  },
+  "core_values": {
+    "items": [
+      {
+        "title": "Craft over shortcuts",
+        "description": "Clean architecture and considered interfaces age well. We refuse debt we would not accept in our own products.",
+        "icon": "wrench"
+      },
+      {
+        "title": "Transparency by default",
+        "description": "Open budgets, open roadmaps, open demos. You always know what is being built, what it costs and why.",
+        "icon": "gauge"
+      },
+      {
+        "title": "Ownership end to end",
+        "description": "We do not disappear at launch. We instrument, monitor and iterate until the numbers move.",
+        "icon": "target"
+      },
+      {
+        "title": "Curiosity with intent",
+        "description": "Time is reserved each sprint for evaluating tools, patterns and workflows that make delivery faster.",
+        "icon": "handshake"
+      }
+    ]
+  },
+  "approach": {
+    "items": [
+      {
+        "title": "Start with the problem, not the stack",
+        "description": "Technology choices come last. We spend the first days understanding users, constraints and the economics behind the request."
+      },
+      {
+        "title": "Ship in small, reversible slices",
+        "description": "Every increment is deployable. Feedback arrives while changes are still cheap to make."
+      },
+      {
+        "title": "Design systems, not screens",
+        "description": "Tokens, components and documented patterns keep a product consistent as teams and platforms grow."
+      },
+      {
+        "title": "Automate the boring parts",
+        "description": "Testing, provisioning, releases and reporting are pipelines, so engineers spend time on the product."
+      },
+      {
+        "title": "Measure what matters",
+        "description": "Performance budgets, product analytics and error budgets turn opinions into decisions."
+      }
+    ]
+  },
+  "team": {
+    "items": [
+      {
+        "name": "Amara Okafor",
+        "role": "Co-founder & CEO",
+        "bio": "Former platform lead at a payments company. Keeps the roadmap honest and the coffee strong.",
+        "initials": "AO",
+        "expertise": [
+          "Product strategy",
+          "Delivery",
+          "Client partnerships"
+        ],
+        "photo": ""
+      },
+      {
+        "name": "Tomás Herrera",
+        "role": "Co-founder & CTO",
+        "bio": "Twenty years in distributed systems. Believes most performance problems are architecture problems.",
+        "initials": "TH",
+        "expertise": [
+          "System architecture",
+          "Cloud",
+          "Go & TypeScript"
+        ],
+        "photo": ""
+      },
+      {
+        "name": "Ines Kowalski",
+        "role": "Head of Design",
+        "bio": "Design systems obsessive. Runs the research sessions that stop us building the wrong thing.",
+        "initials": "IK",
+        "expertise": [
+          "UX research",
+          "Design systems",
+          "Accessibility"
+        ],
+        "photo": ""
+      },
+      {
+        "name": "Jonah Weiss",
+        "role": "Lead Frontend Engineer",
+        "bio": "Angular contributor and accessibility advocate. Obsessed with render budgets and input delay.",
+        "initials": "JW",
+        "expertise": [
+          "Angular",
+          "Performance",
+          "Frontend architecture"
+        ],
+        "photo": ""
+      },
+      {
+        "name": "Sofia Almeida",
+        "role": "Head of Data",
+        "bio": "Builds data platforms with tests and documentation. Previously reporting systems for retail at scale.",
+        "initials": "SA",
+        "expertise": [
+          "Data platforms",
+          "Analytics",
+          "Python"
+        ],
+        "photo": ""
+      },
+      {
+        "name": "Kwame Boateng",
+        "role": "Head of Cloud",
+        "bio": "Turns fragile infrastructure into code you can read. Terraform reviewer by temperament.",
+        "initials": "KB",
+        "expertise": [
+          "AWS",
+          "Kubernetes",
+          "Terraform"
+        ],
+        "photo": ""
+      }
+    ]
+  },
+  "services_page": {
+    "hero": {
+      "title": "Six ways we can build with you",
+      "description": "Six practices, one accountable team."
+    },
+    "discussLabel": "Discuss this service",
+    "relatedLabel": "See related projects",
+    "cta": {
+      "title": "Describe the problem, we will map it to a service",
+      "description": "Bring us the constraint and we will bring the options.",
+      "primaryLabel": "Get in touch",
+      "secondaryLabel": "View our work"
+    }
+  },
+  "services": {
+    "items": [
+      {
+        "slug": "web-application-development",
+        "title": "Web Application Development",
+        "summary": "Fast, accessible web products built on modern frontend and API architectures.",
+        "description": "From marketing platforms to complex shared products, we build web applications that stay fast under load and easy to extend. Every engagement ships with a component library, automated tests and a CI pipeline your team can take over without a rewrite.",
+        "icon": "code",
+        "visual": "dashboard",
+        "benefits": [
+          "Fast page loads with Core Web Vitals held to a budget",
+          "Accessible interfaces that meet WCAG 2.2 AA by default",
+          "Design system shared between product, marketing and mobile",
+          "Automated release pipeline with preview environments per branch"
+        ],
+        "technologies": [
+          "Angular",
+          "TypeScript",
+          "Node.js",
+          "NestJS",
+          "PostgreSQL",
+          "GraphQL",
+          "Playwright"
+        ],
+        "deliverables": [
+          "Application shell & architecture",
+          "Component library",
+          "Test suite",
+          "CI/CD pipeline"
+        ]
+      },
+      {
+        "slug": "mobile-application-development",
+        "title": "Mobile Application Development",
+        "summary": "High quality iOS and Android apps with one codebase and platform aware detail.",
+        "description": "We ship mobile products that feel native on both platforms, offline ready data, biometric auth, push flows and app store release management included. Shared logic keeps cost predictable while platform specific UI keeps the experience honest.",
+        "icon": "smartphone",
+        "visual": "mobile",
+        "benefits": [
+          "Single codebase with platform specific interaction patterns",
+          "Offline ready sync for field and travel use cases",
+          "Reliable sessions tracked from day one",
+          "Store submission and phased rollout handled for you"
+        ],
+        "technologies": [
+          "Ionic",
+          "Angular",
+          "Capacitor",
+          "Swift",
+          "Kotlin",
+          "Firebase",
+          "Fastlane"
+        ],
+        "deliverables": [
+          "Cross platform app",
+          "Design kit for iOS & Android",
+          "Analytics schema",
+          "Store listing assets"
+        ]
+      },
+      {
+        "slug": "ui-ux-design",
+        "title": "UI/UX Design",
+        "summary": "Research led interfaces and design systems that make complex products feel simple.",
+        "description": "We start with the jobs your users are trying to finish, then design flows that remove friction instead of adding features. Output is a production ready system, tokens, components and usage rules, so engineering never guesses at spacing, states or colour.",
+        "icon": "palette",
+        "visual": "design",
+        "benefits": [
+          "User research and usability testing before visual design",
+          "Design tokens that sync straight into the codebase",
+          "Documented states, empty states and error handling",
+          "Prototypes that validate riskiest flows first"
+        ],
+        "technologies": [
+          "Figma",
+          "Design Tokens",
+          "Storybook",
+          "Maze",
+          "WCAG 2.2",
+          "Framer"
+        ],
+        "deliverables": [
+          "Research report",
+          "High fidelity prototypes",
+          "Design system",
+          "Usability test results"
+        ]
+      },
+      {
+        "slug": "cloud-solutions",
+        "title": "Cloud Solutions",
+        "summary": "Secure, cost aware infrastructure that scales with demand instead of with headcount.",
+        "description": "We design and operate cloud platforms with infrastructure as code, sensible guard rails and real observability. Whether you are migrating a legacy system or starting greenfield, you get environments that are reproducible, auditable and cheap to run.",
+        "icon": "cloud",
+        "visual": "cloud",
+        "benefits": [
+          "Reproducible environments defined entirely as code",
+          "Autoscaling and cost dashboards with alert thresholds",
+          "Restricted access, secrets management and audit trails",
+          "99.9% availability targets backed by SLOs"
+        ],
+        "technologies": [
+          "AWS",
+          "Azure",
+          "Kubernetes",
+          "Terraform",
+          "Docker",
+          "GitHub Actions",
+          "Datadog"
+        ],
+        "deliverables": [
+          "Reference architecture",
+          "IaC modules",
+          "Observability stack",
+          "Runbook & handover"
+        ]
+      },
+      {
+        "slug": "data-analytics",
+        "title": "Data & Analytics",
+        "summary": "Reliable data pipelines and dashboards that answer real business questions.",
+        "description": "We build the data foundations your team relies on: ingestion pipelines, a documented data model and dashboards people actually open. Every number has an owner, a source and a test behind it.",
+        "icon": "database",
+        "visual": "dashboard",
+        "benefits": [
+          "One documented source of truth for every reported number",
+          "Automated ingestion with validation and alerting",
+          "Dashboards designed around real decisions, not vanity charts",
+          "Query performance and cost monitored over time"
+        ],
+        "technologies": [
+          "SQL",
+          "Python",
+          "PostgreSQL",
+          "ClickHouse",
+          "Airflow",
+          "Power BI"
+        ],
+        "deliverables": [
+          "Data model",
+          "Ingestion pipelines",
+          "Dashboard suite",
+          "Documentation"
+        ]
+      },
+      {
+        "slug": "it-consultancy",
+        "title": "IT Consultancy & Managed Support",
+        "summary": "Technical leadership and direct management of your whole technology estate.",
+        "description": "We look after the systems your business depends on. That means architecture audits and roadmaps, but also monitoring, security, incident response and daily support, one accountable team for all of your technology.",
+        "icon": "compass",
+        "visual": "network",
+        "benefits": [
+          "Independent audit of architecture, code and delivery flow",
+          "Prioritised modernisation roadmap with cost estimates",
+          "Fractional CTO and technical due diligence",
+          "Managed monitoring, incident response and vendor coordination",
+          "Team enablement: reviews, pairing and documentation"
+        ],
+        "technologies": [
+          "Architecture review",
+          "Threat modelling",
+          "FinOps",
+          "Monitoring & SLOs",
+          "Jira & Linear"
+        ],
+        "deliverables": [
+          "Audit report",
+          "Risk register",
+          "12-month roadmap",
+          "Support runbook"
+        ]
+      }
+    ]
+  },
+  "projects_page": {
+    "hero": {
+      "title": "Selected work, with the numbers attached",
+      "description": "Nine case studies across web, mobile, cloud, data and design."
+    },
+    "cta": {
+      "title": "Let us put a case study like these on your desk",
+      "description": "Share the goal and deadline. We will send an honest estimate.",
+      "primaryLabel": "Start a project",
+      "secondaryLabel": "About MbunieTech"
+    }
+  },
+  "project_detail": {
+    "challengeTitle": "Where things stood before we arrived",
+    "solutionTitle": "The approach, end to end",
+    "outcomesTitle": "Outcomes",
+    "technologyTitle": "Technology",
+    "servicesTitle": "Services provided",
+    "buttonLabel": "Start something similar",
+    "moreTitle": "More projects",
+    "cta": {
+      "title": "We can walk you through exactly how this would work for you",
+      "description": "Tell us the challenge, we will map the approach.",
+      "primaryLabel": "Get in touch",
+      "secondaryLabel": "Explore services"
+    }
+  },
+  "projects": {
+    "items": [
+      {
+        "slug": "helio-analytics-platform",
+        "title": "Helio Analytics Platform",
+        "client": "Aureon",
+        "category": "Web",
+        "year": 2025,
+        "summary": "A live analytics workspace used by 12,000 operators daily.",
+        "challenge": "Aureon’s reporting lived in 40+ spreadsheets and a nightly batch job. Analysts waited until morning to see yesterday’s numbers, and every new metric required a developer.",
+        "solution": "We built a streaming ingestion pipeline and a configurable workspace on Angular with a typed query layer. Drag and drop widgets, saved views and row level permissions let analysts answer their own questions while governance stayed intact.",
+        "outcomes": [
+          {
+            "value": "12k",
+            "label": "Daily operators"
+          },
+          {
+            "value": "8s",
+            "label": "Report time, down from 6h"
+          },
+          {
+            "value": "63%",
+            "label": "Fewer unplanned data requests"
+          }
+        ],
+        "technologies": [
+          "Angular",
+          "TypeScript",
+          "ClickHouse",
+          "Kafka",
+          "Node.js",
+          "GraphQL"
+        ],
+        "services": [
+          "Web Application Development",
+          "UI/UX Design"
+        ],
+        "featured": true,
+        "visual": "dashboard",
+        "accent": "brand",
+        "image": ""
+      },
+      {
+        "slug": "fieldnote-mobile-app",
+        "title": "Fieldnote",
+        "client": "Vectra Health",
+        "category": "Mobile",
+        "year": 2025,
+        "summary": "Offline ready clinical notes app for home care nurses.",
+        "challenge": "Nurses documented visits on paper because the existing app lost data whenever connectivity dropped in rural homes. Records had to be entered again at the end of every shift.",
+        "solution": "Fieldnote writes locally first and syncs when the network returns, with conflict resolution designed around clinical priority. Biometric sign in, templated notes and a two tap flow cut documentation to under three minutes per visit.",
+        "outcomes": [
+          {
+            "value": "3 min",
+            "label": "Average visit note"
+          },
+          {
+            "value": "99.98%",
+            "label": "Sync success rate"
+          },
+          {
+            "value": "4.8",
+            "label": "App store rating"
+          }
+        ],
+        "technologies": [
+          "Ionic",
+          "Angular",
+          "Capacitor",
+          "SQLite",
+          "PostgreSQL",
+          "Fastlane"
+        ],
+        "services": [
+          "Mobile Application Development",
+          "UI/UX Design"
+        ],
+        "featured": true,
+        "visual": "mobile",
+        "accent": "iris",
+        "image": ""
+      },
+      {
+        "slug": "fintrail-fraud-detection",
+        "title": "Fintrail Fraud Radar",
+        "client": "Fintrail",
+        "category": "Web",
+        "year": 2024,
+        "summary": "A fraud scoring service that reviews transactions in real time.",
+        "challenge": "Manual screening rules produced a 91% false positive rate. Analysts burned hours each day clearing legitimate payments while genuine fraud slipped through in new patterns.",
+        "solution": "We shipped a scoring service with a review queue for borderline cases and full decision attribution for auditors. Thresholds are tuned weekly against confirmed outcomes.",
+        "outcomes": [
+          {
+            "value": "-71%",
+            "label": "False positives"
+          },
+          {
+            "value": "40ms",
+            "label": "p95 scoring latency"
+          },
+          {
+            "value": "3.4×",
+            "label": "Analyst throughput"
+          }
+        ],
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "Redis",
+          "AWS",
+          "Angular"
+        ],
+        "services": [
+          "Data & Analytics",
+          "Cloud Solutions"
+        ],
+        "featured": true,
+        "visual": "dashboard",
+        "accent": "brand",
+        "image": ""
+      },
+      {
+        "slug": "orbital-fleet-cloud",
+        "title": "Orbital Fleet Migration",
+        "client": "Orbital Logistics",
+        "category": "Cloud",
+        "year": 2024,
+        "summary": "Migration of a 14 year old monolith to Kubernetes with no downtime.",
+        "challenge": "A freight tracking monolith ran on ageing hardware with weekly maintenance windows. Releases took a full day and scaled badly during seasonal peaks.",
+        "solution": "We progressively migrated the platform into domain services, containerised each with Terraform managed infrastructure and moved traffic progressively behind feature flags. Rollbacks became a single command.",
+        "outcomes": [
+          {
+            "value": "0 min",
+            "label": "Downtime during cutover"
+          },
+          {
+            "value": "-46%",
+            "label": "Infrastructure cost"
+          },
+          {
+            "value": "18×",
+            "label": "Release frequency"
+          }
+        ],
+        "technologies": [
+          "Kubernetes",
+          "Terraform",
+          "AWS",
+          "Docker",
+          "GitHub Actions",
+          "Datadog"
+        ],
+        "services": [
+          "Cloud Solutions",
+          "IT Consultancy & Managed Support"
+        ],
+        "featured": true,
+        "visual": "cloud",
+        "accent": "iris",
+        "image": ""
+      },
+      {
+        "slug": "meridian-mobile-banking",
+        "title": "Meridian Mobile Banking",
+        "client": "Meridian Bank",
+        "category": "Mobile",
+        "year": 2024,
+        "summary": "A rebuilt retail banking app with biometric onboarding.",
+        "challenge": "Onboarding abandoned at 62% and the legacy app took eleven seconds to open. Support tickets were dominated by failed identity checks.",
+        "solution": "We redesigned onboarding into six short steps with progressive document capture, shipped a cold start budget of 1.2 seconds and added biometric extra verification for sensitive actions.",
+        "outcomes": [
+          {
+            "value": "+38%",
+            "label": "Onboarding completion"
+          },
+          {
+            "value": "1.2s",
+            "label": "Cold start"
+          },
+          {
+            "value": "-52%",
+            "label": "Identity check tickets"
+          }
+        ],
+        "technologies": [
+          "Ionic",
+          "Capacitor",
+          "Swift",
+          "Kotlin",
+          "Node.js"
+        ],
+        "services": [
+          "Mobile Application Development",
+          "UI/UX Design"
+        ],
+        "featured": false,
+        "visual": "mobile",
+        "accent": "brand",
+        "image": ""
+      },
+      {
+        "slug": "northwind-commerce",
+        "title": "Northwind Commerce",
+        "client": "Northwind",
+        "category": "Web",
+        "year": 2023,
+        "summary": "Headless storefront with editorial merchandising tools.",
+        "challenge": "Merchandising teams waited on developers for every homepage change, and page speed suffered under a heavy third party tag load.",
+        "solution": "A headless storefront with server rendering, an editorial CMS for campaigns and a strict tag budget. Editors publish without deploys; performance is enforced in CI.",
+        "outcomes": [
+          {
+            "value": "+24%",
+            "label": "Conversion rate"
+          },
+          {
+            "value": "96",
+            "label": "Lighthouse performance"
+          },
+          {
+            "value": "0",
+            "label": "Developer deploys per campaign"
+          }
+        ],
+        "technologies": [
+          "Angular",
+          "Node.js",
+          "GraphQL",
+          "Contentful",
+          "Vercel",
+          "Playwright"
+        ],
+        "services": [
+          "Web Application Development",
+          "UI/UX Design"
+        ],
+        "featured": false,
+        "visual": "dashboard",
+        "accent": "iris",
+        "image": ""
+      },
+      {
+        "slug": "aperture-design-system",
+        "title": "Aperture Design System",
+        "client": "Internal product group",
+        "category": "Design",
+        "year": 2023,
+        "summary": "A token based system unifying four products and two brands.",
+        "challenge": "Four product teams maintained separate component libraries. A button change took weeks to propagate and accessibility fixes were applied inconsistently.",
+        "solution": "We consolidated to a single token pipeline feeding Figma and code, rebuilt the shared components with tests, and documented usage rules including dark mode and reduced motion.",
+        "outcomes": [
+          {
+            "value": "4→1",
+            "label": "Component libraries"
+          },
+          {
+            "value": "-62%",
+            "label": "UI defect rate"
+          },
+          {
+            "value": "AA",
+            "label": "WCAG conformance"
+          }
+        ],
+        "technologies": [
+          "Figma",
+          "Storybook",
+          "Angular",
+          "Design Tokens",
+          "Chromatic"
+        ],
+        "services": [
+          "UI/UX Design",
+          "Web Application Development"
+        ],
+        "featured": false,
+        "visual": "design",
+        "accent": "iris",
+        "image": ""
+      },
+      {
+        "slug": "vectra-care-portal",
+        "title": "Vectra Care Portal",
+        "client": "Vectra Health",
+        "category": "Design",
+        "year": 2023,
+        "summary": "Patient portal redesign researched with 40+ patients.",
+        "challenge": "Patients could not find results or book appointments without calling support, and the existing interface failed basic contrast checks.",
+        "solution": "We ran contextual research with patients and carers, redesigned the information architecture around three core tasks and validated the flows with moderated testing before build.",
+        "outcomes": [
+          {
+            "value": "-44%",
+            "label": "Support calls"
+          },
+          {
+            "value": "92%",
+            "label": "Task success rate"
+          },
+          {
+            "value": "4.7/5",
+            "label": "Satisfaction score"
+          }
+        ],
+        "technologies": [
+          "Figma",
+          "Maze",
+          "Accessibility audit",
+          "Angular"
+        ],
+        "services": [
+          "UI/UX Design"
+        ],
+        "featured": false,
+        "visual": "design",
+        "accent": "brand",
+        "image": ""
+      },
+      {
+        "slug": "atlas-demand-forecasting",
+        "title": "Atlas Demand Forecasting",
+        "client": "Northwind",
+        "category": "Cloud",
+        "year": 2022,
+        "summary": "Demand planning that cut stock shortages across 300 stores.",
+        "challenge": "Buyers relied on spreadsheets and intuition. Stock shortages cost revenue in peak weeks while slow movers tied up working capital the rest of the year.",
+        "solution": "A hierarchical forecasting service blending sales history, promotions and local events, with scenario planning in the buying tool and confidence bands buyers actually trust.",
+        "outcomes": [
+          {
+            "value": "-27%",
+            "label": "Stock shortage events"
+          },
+          {
+            "value": "19%",
+            "label": "Lower excess inventory"
+          },
+          {
+            "value": "300",
+            "label": "Stores covered"
+          }
+        ],
+        "technologies": [
+          "Python",
+          "Airflow",
+          "FastAPI",
+          "PostgreSQL",
+          "Azure",
+          "Angular"
+        ],
+        "services": [
+          "Data & Analytics",
+          "IT Consultancy & Managed Support"
+        ],
+        "featured": false,
+        "visual": "network",
+        "accent": "iris",
+        "image": ""
+      }
+    ]
+  },
+  "products_page": {
+    "hero": {
+      "title": "Our products",
+      "description": "Software built by MbunieTech."
+    },
+    "comingSoon": "Details coming soon.",
+    "cta": {
+      "title": "Need something built for your business?",
+      "description": "Tell us what you need and we will reply with next steps.",
+      "primaryLabel": "Start a project",
+      "secondaryLabel": "View our work"
+    }
+  },
+  "products": {
+    "items": [
+      {
+        "slug": "mbunie-wifi",
+        "name": "Mbunie WiFi",
+        "summary": "Manage WiFi hotspot access with vouchers, using a web dashboard connected to an ESP32 device.",
+        "features": [
+          "WiFi access vouchers",
+          "Web dashboard",
+          "ESP32 device connection"
+        ],
+        "url": "",
+        "image": "",
+        "published": true
+      },
+      {
+        "slug": "mbunie-shop",
+        "name": "Mbunie Shop",
+        "summary": "",
+        "features": [],
+        "url": "",
+        "image": "",
+        "published": true
+      },
+      {
+        "slug": "mbunie-mail",
+        "name": "Mbunie Mail",
+        "summary": "",
+        "features": [],
+        "url": "",
+        "image": "",
+        "published": true
+      },
+      {
+        "slug": "mbunie-vpn",
+        "name": "Mbunie VPN",
+        "summary": "",
+        "features": [],
+        "url": "",
+        "image": "",
+        "published": true
+      }
+    ]
+  },
+  "careers": {
+    "enabled": true,
+    "heroTitle": "Careers and volunteering",
+    "heroDescription": "Join a senior product engineering team, or volunteer your skills on projects that matter.",
+    "formTitle": "Send an application",
+    "formNote": "Required fields are marked *. We review every application and reply when there is a fit.",
+    "consent": "I agree that the team may store and review my application and CV.",
+    "successTitle": "Application received",
+    "successText": "Thank you. Our team will review your application and contact you if there is a fit."
+  },
+  "ideas": {
+    "enabled": true,
+    "heroTitle": "Have an idea? Tell us about it",
+    "heroDescription": "A product idea, a business problem worth solving, or a partnership in mind — share the short version and we will reply with honest feedback.",
+    "formTitle": "Share your idea",
+    "formNote": "Required fields are marked *. Please do not include passwords or confidential customer data.",
+    "consent": "I agree that the team may contact me about this idea.",
+    "successTitle": "Idea received",
+    "successText": "Thanks for sharing it. We will review your idea and get back to you if there is a next step."
+  },
+  "contact_page": {
+    "title": "Tell us what you are building",
+    "subtitle": "One form, one business day.",
+    "formTitle": "Send a message",
+    "formNote": "Required fields are marked *. We usually reply within one business day.",
+    "messagePlaceholder": "What are you building, what is the constraint, and when does it need to be live?",
+    "consent": "I agree that MbunieTech may contact me about this enquiry.",
+    "buttonLabel": "Send message",
+    "footnote": "No newsletters, no third parties, just a reply.",
+    "successTitle": "Thanks, your message is in",
+    "successText": "A member of the team will reply within one business day."
+  },
+  "not_found": {
+    "title": "This page took a different route",
+    "description": "That page has moved. These links will get you back on track."
+  }
+}

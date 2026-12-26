@@ -1,0 +1,55 @@
+name: Build for Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only the MbunieTech repository publishes.
+    if: github.repository == 'mbunietech-code/Mbunie-Tech'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Build
+        run: bash deploy/assemble.sh "$RUNNER_TEMP/site"
+
+      - name: Publish to the deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin deploy >/dev/null; then
+            git fetch origin deploy
+            git worktree add "$RUNNER_TEMP/deploy" -B deploy origin/deploy
+          else
+            git worktree add --detach "$RUNNER_TEMP/deploy"
+            git -C "$RUNNER_TEMP/deploy" checkout --orphan deploy
+          fi
+          cd "$RUNNER_TEMP/deploy"
+          git rm -rfq --ignore-unmatch .
+          cp -R "$RUNNER_TEMP/site/." .
+          # -f: vendor/ is listed in the backend's own .gitignore but must ship.
+          git add -A -f
+          git diff --cached --quiet || git commit -qm "Build ${GITHUB_SHA::7}"
+          git push origin deploy

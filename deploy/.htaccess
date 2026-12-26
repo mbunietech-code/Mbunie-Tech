@@ -1,0 +1,25 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Never serve the application code, .env, .git or other dot files.
+    RewriteRule ^laravel(/|$) - [F,L]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Laravel: the API, the health check and the pages linked from emails.
+    RewriteRule ^(api|up|invitation|forgot-password|reset-password)(/|$) index.php [L]
+
+    # Real files are served as they are.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else is an Angular route.
+    RewriteRule ^ index.html [L]
+</IfModule>

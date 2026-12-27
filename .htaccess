@@ -14,7 +14,7 @@ DirectoryIndex index.html
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
     # Laravel: the API, the health check and the pages linked from emails.
-    RewriteRule ^(api|up|invitation|forgot-password|reset-password)(/|$) index.php [L]
+    RewriteRule ^(api|up|invitation)(/|$) index.php [L]
 
     # Real files are served as they are.
     RewriteCond %{REQUEST_FILENAME} -f

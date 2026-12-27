@@ -7,7 +7,9 @@ use App\Models\Client;
 use App\Models\Employee;
 use App\Models\Role;
 use App\Models\User;
+use App\Notifications\VerifyEmail;
 use App\Support\Audit;
+use App\Support\Mailer;
 use App\Support\SsoLogout;
 use App\Support\SsoToken;
 use Illuminate\Http\JsonResponse;
@@ -70,7 +72,9 @@ class ClientAuthController extends Controller
         }
 
         // One transaction: never leave a client record without its sign-in.
-        $user = DB::transaction(function () use ($data, $email, $clientName) {
+        $mustVerify = Mailer::mustVerifyEmail();
+
+        $user = DB::transaction(function () use ($data, $email, $clientName, $mustVerify) {
             $client = Client::create([
                 'name' => $clientName,
                 'phone' => $data['phone'] ?? null,
@@ -87,15 +91,22 @@ class ClientAuthController extends Controller
             $user->forceFill([
                 'type' => 'client',
                 'client_id' => $client->id,
-                'email_verified_at' => now(),
+                'email_verified_at' => $mustVerify ? null : now(),
             ])->save();
 
             return $user;
         });
 
+        Audit::log('auth.registered', $user);
+
+        if ($mustVerify) {
+            Mailer::attempt(fn () => $user->notify(new VerifyEmail));
+
+            return response()->json(['user' => null, 'verify' => true, 'redirect' => '/login'], 201);
+        }
+
         Auth::guard('web')->login($user, false);
         $request->session()->regenerate();
-        Audit::log('auth.registered', $user);
 
         return response()->json(['user' => $this->payload($user->fresh()), 'redirect' => '/portal'], 201);
     }
@@ -119,6 +130,12 @@ class ClientAuthController extends Controller
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             throw ValidationException::withMessages(['email' => 'These details do not match an active account.']);
+        }
+
+        if ($user->isClient() && ! $user->hasVerifiedEmail() && Mailer::mustVerifyEmail()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            throw ValidationException::withMessages(['unverified' => 'Confirm your email first. Open the link we sent you.']);
         }
 
         $request->session()->regenerate();

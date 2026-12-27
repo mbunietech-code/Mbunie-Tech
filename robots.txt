@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /portal
+Disallow: /reset-password
 
 Sitemap: https://mt.co.tz/sitemap.xml

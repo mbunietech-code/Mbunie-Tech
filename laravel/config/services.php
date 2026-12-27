@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    // Long-lived access token of our own Instagram professional account.
+    'instagram' => [
+        'token' => env('INSTAGRAM_ACCESS_TOKEN', ''),
+    ],
+
     // Single sign-on bridge with MbunieEduHub (identity master) and the
     // Django file sharing platform. All three apps share SSO_SHARED_SECRET.
     'sso' => [

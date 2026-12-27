@@ -1,3 +1,4 @@
+import { confirmAction, notify } from '../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { NxIcon } from '../shared/components/nx-icon/nx-icon';
 import { AdminApi, errorText, type Data, type Field } from './admin-api';
@@ -160,10 +161,16 @@ export class AdminField {
     this.items().push(item);
     this.changed.emit();
   }
-  protected remove(index: number): void {
-    if (!confirm(`Remove "${this.heading(this.items()[index], index)}"? It leaves the website when you publish.`)) return;
-    this.items().splice(index, 1);
+  protected async remove(index: number): Promise<void> {
+    const item = this.items()[index];
+    const name = this.heading(item, index);
+    if (!(await confirmAction({ title: `Remove "${name}"?`, text: 'It leaves the website when you publish.', confirmText: 'Remove', danger: true }))) return;
+    // The list may have changed while the dialog was open, so look the entry up again.
+    const at = this.items().indexOf(item);
+    if (at < 0) return;
+    this.items().splice(at, 1);
     this.changed.emit();
+    void notify.success(`Removed "${name}". Publish to update the website.`);
   }
   protected move(index: number, step: number): void {
     const list = this.items();
@@ -177,8 +184,8 @@ export class AdminField {
     this.uploadError.set('');
     if (file.size > 3 * 1024 * 1024) { this.uploadError.set('The picture must be 3 MB or smaller.'); element.value = ''; return; }
     this.uploading.set(true);
-    try { this.set((await this.api.upload(file)).url); }
-    catch (error) { this.uploadError.set(errorText(error)); }
+    try { this.set((await this.api.upload(file)).url); void notify.success('Picture uploaded. Publish to use it on the website.'); }
+    catch (error) { this.uploadError.set(errorText(error)); void notify.error(`Upload failed. ${errorText(error)}`); }
     finally { this.uploading.set(false); element.value = ''; }
   }
 }

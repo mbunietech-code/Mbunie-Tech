@@ -1600,3 +1600,29 @@ html[data-theme='light'] nx-main-layout .nx-svc-card { --svc: var(--color-brand-
     }
   }
 }
+
+/* ==========================================================================
+   SweetAlert2: dialogs and toasts. Scoped under .swal2-container so these win
+   over the stylesheet the library injects at runtime.
+   ========================================================================== */
+.swal2-container .swal2-popup.nx-alert {
+  border-radius: 0.5rem;
+  border-top: 3px solid var(--color-brand-500);
+  background: #fff;
+  color: var(--color-ink-950);
+  font-family: var(--font-sans);
+}
+.swal2-container .nx-alert .swal2-title { font-size: 1.15rem; color: var(--color-ink-950); }
+.swal2-container .nx-alert .swal2-html-container { font-size: 0.9rem; color: var(--color-mist-600); }
+.swal2-container .nx-alert .swal2-actions { gap: 0.75rem; }
+.swal2-container .nx-alert--toast .swal2-title { font-size: 0.875rem; font-weight: 700; }
+.swal2-container .nx-alert .swal2-timer-progress-bar { background: var(--color-brand-500); }
+.swal2-container .nx-alert__cancel { border: 1px solid var(--color-mist-300); color: var(--color-ink-900); }
+.swal2-container .nx-alert__cancel:hover { background: var(--color-mist-100); }
+.swal2-container .nx-alert__danger { background: #c4363b; color: #fff; }
+.swal2-container .nx-alert__danger:hover { background: #a82b30; }
+.swal2-container button:focus-visible { outline: 2px solid var(--color-ink-600); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .swal2-container :is(.swal2-popup, .swal2-icon, .swal2-icon *) { animation: none !important; }
+}

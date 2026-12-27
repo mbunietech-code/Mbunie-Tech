@@ -1,3 +1,4 @@
+import { notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, MESSAGE_STATUSES, errorText, type Idea, type MessageStatus, type Page } from '../admin-api';
@@ -111,7 +112,7 @@ export class IdeasPage {
     try {
       const saved = await this.api.updateIdea(idea.id, status as MessageStatus, notes);
       this.page.update((p) => p && { ...p, data: p.data.map((i) => (i.id === saved.id ? saved : i)) });
-      this.say('Saved.');
-    } catch (error) { this.say(errorText(error), true); }
+      void notify.success(`Idea "${saved.title}" saved as ${this.label(saved.status)}.`);
+    } catch (error) { void notify.error(`Changes not saved. ${errorText(error)}`); }
   }
 }

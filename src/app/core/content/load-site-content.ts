@@ -75,11 +75,10 @@ export function applySiteContent(data: Dict): void {
   overlay(page.SERVICES_PAGE, data['services_page']);
   overlay(page.PRODUCTS_PAGE, data['products_page']);
   overlay(page.CONTACT_PAGE, data['contact_page']);
-  overlay(page.CAREERS_PAGE, data['careers']);
   overlay(page.IDEAS_PAGE, data['ideas']);
   overlay(page.NOT_FOUND, data['not_found']);
 
-  // Keep the top navigation in sync with the Careers / Ideas switches in the admin.
+  // Keep the top navigation in sync with the Ideas switch in the admin.
   const syncNav = (path: string, label: string, enabled: boolean): void => {
     const index = site.NAV_ITEMS.findIndex((item) => item.path === path);
     if (!enabled) {
@@ -90,7 +89,6 @@ export function applySiteContent(data: Dict): void {
     const contactIndex = site.NAV_ITEMS.findIndex((item) => item.path === '/contact');
     site.NAV_ITEMS.splice(contactIndex === -1 ? site.NAV_ITEMS.length : contactIndex, 0, { label, path });
   };
-  syncNav('/careers', 'Careers', page.CAREERS_PAGE.enabled);
   syncNav('/ideas', 'Ideas', page.IDEAS_PAGE.enabled);
 
   const clients = data['clients'];
@@ -108,17 +106,17 @@ export function applySiteContent(data: Dict): void {
   replaceList(TEAM, data['team']);
   replaceList(TESTIMONIALS, data['testimonials']);
   replaceList(PRODUCTS, data['products']);
-  retireProjectLinks();
+  retireRemovedLinks();
 }
 
-/** Content published before Projects was merged into Products may still point at it. */
-function retireProjectLinks(): void {
-  const isOld = (path: string): boolean => /^\/projects(\/|$)/.test(path);
+/** Published content may still link to pages that have since been removed. */
+function retireRemovedLinks(): void {
+  const isOld = (path: string): boolean => /^\/(projects|careers)(\/|$)/.test(path);
   const keep = <T extends { path: string }>(links: T[]): T[] => links.filter((link) => !isOld(link.path));
 
   site.NAV_ITEMS.splice(0, site.NAV_ITEMS.length, ...keep(site.NAV_ITEMS));
   for (const column of site.FOOTER_COLUMNS) {
-    column.links.splice(0, column.links.length, ...keep(column.links));
+    column.links.splice(0, column.links.length, ...keep(column.links).filter((link) => link.label !== 'Open roles'));
   }
   if (isOld(page.HOME.hero.secondaryLink)) page.HOME.hero.secondaryLink = '/products';
   if (page.HOME.featured.linkLabel === 'All projects') page.HOME.featured.linkLabel = 'All products';

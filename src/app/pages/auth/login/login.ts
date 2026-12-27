@@ -1,3 +1,4 @@
+import { notify } from '../../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -166,6 +167,7 @@ export class LoginPage {
     void this.auth
       .login(email, password, remember)
       .then((user) => {
+        void notify.success(`Welcome back, ${user.name}.`);
         const next = this.route.snapshot.queryParamMap.get('next');
         const safeNext = next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/admin/login') ? next : null;
         const destination = safeNext ?? (user.type === 'staff' ? '/admin' : '/portal');
@@ -179,6 +181,7 @@ export class LoginPage {
         } else {
           this.failure.set('Sign in failed. Please check your connection and try again.');
         }
+        void notify.error(this.failure());
       })
       .finally(() => this.submitting.set(false));
   }

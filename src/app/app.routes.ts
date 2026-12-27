@@ -48,11 +48,6 @@ export const routes: Routes = [
       { path: 'projects', redirectTo: 'products', pathMatch: 'full' },
       { path: 'projects/:slug', redirectTo: '/products' },
       {
-        path: 'careers',
-        title: `Careers | ${BRAND.name}`,
-        loadComponent: () => import('./pages/careers/careers').then((m) => m.CareersPage),
-      },
-      {
         path: 'ideas',
         title: `Share an idea | ${BRAND.name}`,
         loadComponent: () => import('./pages/ideas/ideas').then((m) => m.IdeasPage),

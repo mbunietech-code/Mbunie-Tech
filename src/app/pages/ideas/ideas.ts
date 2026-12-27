@@ -1,3 +1,4 @@
+import { alertDialog, notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
@@ -126,6 +127,7 @@ export class IdeasPage {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.form.updateValueAndValidity();
+      void notify.warning('Please complete the highlighted fields.');
       return;
     }
 
@@ -159,12 +161,14 @@ export class IdeasPage {
       if (!response.ok) throw new Error(String(response.status));
 
       this.success.set(true);
+      void alertDialog('success', 'Idea sent', `Thank you, ${value.name}. Your idea "${value.title}" was received.`);
       this.form.reset({ name: '', email: '', phone: '', category: '', title: '', description: '', consent: false });
       this.attachment.set(null);
       this.attachmentError.set('');
       this.submitted.set(false);
     } catch {
       this.failure.set(`Your idea was not sent. Please try again, or email ${this.contact.email}.`);
+      void alertDialog('error', 'Idea not sent', this.failure());
     } finally {
       this.submitting.set(false);
     }

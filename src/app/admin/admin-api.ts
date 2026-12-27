@@ -46,11 +46,6 @@ export interface Message {
   status: MessageStatus; notes: string | null; createdAt: string;
 }
 
-export interface Application {
-  id: number; name: string; email: string; phone: string | null; role: string;
-  portfolio: string | null; message: string; status: MessageStatus; notes: string | null;
-  cvName: string | null; createdAt: string;
-}
 export interface Idea {
   id: number; name: string; email: string; phone: string | null; category: string; title: string;
   description: string; status: MessageStatus; notes: string | null; attachmentName: string | null;
@@ -88,7 +83,7 @@ export interface ClientPage extends Page<ClientAccount> {
 export interface Page<T> { data: T[]; meta: { currentPage: number; lastPage: number; total: number }; }
 
 export interface Overview {
-  counts: { newMessages: number; newApplications: number; newIdeas: number; services: number; projects: number; products: number };
+  counts: { newMessages: number; newIdeas: number; services: number; projects: number; products: number };
   recentMessages: Message[];
   recentActivity: { id: number; action: string; user: string | null; createdAt: string }[];
 }
@@ -137,9 +132,6 @@ export class AdminApi {
   serviceRequests = (params: { status: string; q: string; page: number }) => this.get<Page<ServiceRequest>>('/service-requests', params);
   updateServiceRequest = (id: number, status: MessageStatus, notes: string) => this.put<ServiceRequest>(`/service-requests/${id}`, { status, notes });
 
-  applications = (params: { status: string; q: string; page: number }) => this.get<Page<Application>>('/applications', params);
-  updateApplication = (id: number, status: MessageStatus, notes: string) => this.put<Application>(`/applications/${id}`, { status, notes });
-  cvUrl = (id: number) => `${BASE}/applications/${id}/cv`;
 
   ideas = (params: { status: string; q: string; page: number }) => this.get<Page<Idea>>('/ideas', params);
   updateIdea = (id: number, status: MessageStatus, notes: string) => this.put<Idea>(`/ideas/${id}`, { status, notes });

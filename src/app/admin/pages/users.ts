@@ -1,11 +1,13 @@
+import { confirmAction, notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, errorText, type Account, type Page, type Role } from '../admin-api';
+import { NxRoleSelect } from '../role-select';
 import { Session } from '../session';
 
 @Component({
   selector: 'nx-admin-users',
-  imports: [DatePipe],
+  imports: [DatePipe, NxRoleSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="adm-title">Users</h1>
@@ -57,14 +59,7 @@ import { Session } from '../session';
             <div class="mt-3 border-t border-mist-200 pt-3">
               @if (session.can('roles.manage') && u.id !== session.user()?.id) {
                 <p class="adm-section-title mb-2">Roles</p>
-                <div class="flex flex-wrap gap-2">
-                  @for (role of roles(); track role.id) {
-                    <label class="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors"
-                           [class.border-brand-600]="has(u, role.id)" [class.bg-brand-50]="has(u, role.id)" [class.border-mist-200]="!has(u, role.id)">
-                      <input type="checkbox" class="h-3.5 w-3.5 accent-brand-600" [checked]="has(u, role.id)" (change)="toggle(u, role.id, $any($event.target).checked)" /> {{ role.name }}
-                    </label>
-                  }
-                </div>
+                <nx-role-select [roles]="roles()" [selected]="u.roles" (saved)="setRoles(u, $event)" />
               } @else { <p class="text-mist-600"><span class="adm-section-title mr-2">Roles</span>{{ roleNames(u) }}</p> }
             </div>
           </li>
@@ -108,11 +103,10 @@ export class UsersPage {
   }
 
   protected async copy(): Promise<void> {
-    try { await navigator.clipboard.writeText(this.link()); this.copied.set(true); setTimeout(() => this.copied.set(false), 2000); }
-    catch { this.say('Select the link and copy it manually.', true); }
+    try { await navigator.clipboard.writeText(this.link()); void notify.success('Invitation link copied.'); this.copied.set(true); setTimeout(() => this.copied.set(false), 2000); }
+    catch { void notify.error('Copy failed. Select the link and copy it manually.'); }
   }
 
-  protected has(user: Account, id: number): boolean { return user.roles.some((r) => r.id === id); }
   protected roleNames(user: Account): string { return user.roles.map((r) => r.name).join(', ') || 'none'; }
 
   protected async load(page: number): Promise<void> {
@@ -123,25 +117,24 @@ export class UsersPage {
   /** Runs a change, then re-reads the list so the screen always shows what the server holds. */
   private async run(action: () => Promise<unknown>, done: string): Promise<boolean> {
     this.say('');
-    try { await action(); this.say(done); return true; }
-    catch (error) { this.say(errorText(error), true); return false; }
+    try { await action(); void notify.success(done); return true; }
+    catch (error) { void notify.error(errorText(error)); return false; }
     finally { await this.load(this.current); }
   }
 
   protected async invite(name: HTMLInputElement, email: HTMLInputElement): Promise<void> {
-    if (!name.value.trim() || !email.checkValidity() || !email.value) { this.say('Enter a name and a valid email.', true); return; }
+    if (!name.value.trim() || !email.checkValidity() || !email.value) { void notify.warning('Enter a name and a valid email.'); return; }
     this.link.set('');
-    if (await this.run(async () => this.link.set((await this.api.invite(name.value.trim(), email.value)).inviteLink), 'Invitation created.')) {
+    if (await this.run(async () => this.link.set((await this.api.invite(name.value.trim(), email.value)).inviteLink), `Invitation created for ${email.value}. Copy the link and send it to them.`)) {
       name.value = email.value = '';
     }
   }
-  protected reinvite(id: number) { return this.run(async () => this.link.set((await this.api.reinvite(id)).inviteLink), 'New link created.'); }
-  protected status(user: Account, status: 'active' | 'suspended') {
-    if (status === 'suspended' && !confirm(`Suspend ${user.name}? They are signed out immediately.`)) return;
-    void this.run(() => this.api.setStatus(user.id, status), 'Account updated.');
+  protected reinvite(id: number) { return this.run(async () => this.link.set((await this.api.reinvite(id)).inviteLink), 'New invitation link created. Copy it and send it to the person.'); }
+  protected async status(user: Account, status: 'active' | 'suspended'): Promise<void> {
+    if (status === 'suspended' && !(await confirmAction({ title: `Suspend ${user.name}?`, text: 'They are signed out immediately.', confirmText: 'Suspend', danger: true }))) return;
+    await this.run(() => this.api.setStatus(user.id, status), `${user.name} has been ${status === 'suspended' ? 'suspended' : 'reactivated'}.`);
   }
-  protected toggle(user: Account, id: number, on: boolean) {
-    const ids = user.roles.map((r) => r.id).filter((r) => r !== id);
-    void this.run(() => this.api.setRoles(user.id, on ? [...ids, id] : ids), 'Roles updated.');
+  protected setRoles(user: Account, ids: number[]) {
+    void this.run(() => this.api.setRoles(user.id, ids), `Roles updated for ${user.name}.`);
   }
 }

@@ -1,3 +1,4 @@
+import { alertDialog, notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
 import { ButtonDirective } from '../../core/directives/button.directive';
@@ -94,6 +95,7 @@ export class ContactPage {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.form.updateValueAndValidity();
+      void notify.warning('Please complete the highlighted fields.');
       return;
     }
 
@@ -106,19 +108,23 @@ export class ContactPage {
   private async send(): Promise<void> {
     const website = document.querySelector<HTMLInputElement>('#contact-website')?.value ?? '';
 
+    const sent = this.form.getRawValue();
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...this.form.getRawValue(), website }),
+        body: JSON.stringify({ ...sent, website }),
       });
       if (!response.ok) throw new Error(String(response.status));
 
       this.success.set(true);
+      void alertDialog('success', 'Message sent', `Thank you, ${sent.name}. Your message was sent and we will reply to ${sent.email}.`);
       this.form.reset({ name: '', email: '', service: '', message: '', consent: false });
       this.submitted.set(false);
     } catch {
       this.failure.set(`Your message was not sent. Please try again, or email ${CONTACT_INFO.email}.`);
+      void alertDialog('error', 'Message not sent', this.failure());
     } finally {
       this.submitting.set(false);
     }

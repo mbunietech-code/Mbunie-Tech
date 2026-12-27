@@ -4,7 +4,6 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxPageHero } from '../../shared/components/page-hero/page-hero';
 import { CONTACT_INFO } from '../../data/site.data';
-import { CAREERS_PAGE } from '../../data/page-content.data';
 
 type LegalKind = 'privacy' | 'terms' | 'accessibility';
 
@@ -35,7 +34,7 @@ const COPY: Record<LegalKind, LegalCopy> = {
         heading: 'Information we collect',
         points: [
           'Details you submit through our contact or project enquiry forms, such as your name, email address, company, phone number and project description.',
-          'Application details and CVs you submit through the careers page, and idea descriptions or attachments you submit through the idea page. These are stored privately and used only to review and respond to your submission.',
+          'Idea descriptions and attachments you submit through the idea page. These are stored privately and used only to review and respond to your submission.',
           'Technical information sent by your browser, such as device type, browser version, referring page and general usage logs, used to keep the site secure and reliable.',
           'Preference data stored locally in your browser, such as your colour-mode choice, so the site remembers your settings.',
         ],
@@ -184,16 +183,6 @@ const LEGAL_LINKS: { kind: LegalKind; label: string; path: string }[] = [
                   </a>
                 </li>
               }
-              @if (careersEnabled) {
-                <li>
-                  <a
-                    routerLink="/careers"
-                    class="block rounded-md px-3 py-2 text-sm font-semibold text-mist-600 transition-colors duration-200 hover:text-ink-950"
-                  >
-                    Careers
-                  </a>
-                </li>
-              }
             </ul>
             <p class="mt-6 px-3 text-xs leading-relaxed text-mist-600">Last updated: December 2026</p>
           </nav>
@@ -241,6 +230,5 @@ export class LegalPage {
 
   protected readonly contact = CONTACT_INFO;
   protected readonly legalLinks = LEGAL_LINKS;
-  protected readonly careersEnabled = CAREERS_PAGE.enabled;
   protected readonly copy = computed(() => COPY[this.kind()] ?? COPY.privacy);
 }

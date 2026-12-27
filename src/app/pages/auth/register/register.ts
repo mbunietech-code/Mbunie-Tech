@@ -1,3 +1,4 @@
+import { notify } from '../../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -188,7 +189,10 @@ export class RegisterPage {
         consent: value.consent ? '1' : '0',
         website,
       })
-      .then((user) => this.router.navigateByUrl(user.redirect || '/portal'))
+      .then((user) => {
+        void notify.success(`Account created. Welcome, ${value.name}.`);
+        return this.router.navigateByUrl(user.redirect || '/portal');
+      })
       .catch((error: unknown) => {
         if (error instanceof ApiRequestError) {
           const errors = error.data?.errors ?? {};
@@ -203,6 +207,7 @@ export class RegisterPage {
         } else {
           this.failure.set('Account could not be created. Please check your connection and try again.');
         }
+        void notify.error(this.failure() || Object.values(this.serverErrors())[0] || 'Account could not be created.');
       })
       .finally(() => this.submitting.set(false));
   }

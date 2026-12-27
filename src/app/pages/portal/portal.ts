@@ -1,3 +1,4 @@
+import { alertDialog, confirmAction, notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -228,6 +229,7 @@ export class ClientPortalPage {
     this.failure.set('');
     if (this.form.invalid || this.submitting()) {
       this.form.markAllAsTouched();
+      if (this.form.invalid) void notify.warning('Please complete the highlighted fields.');
       return;
     }
     this.submitting.set(true);
@@ -245,6 +247,7 @@ export class ClientPortalPage {
         this.form.reset({ service: '', title: '', budget: '', timeline: '', message: '' });
         this.submitted.set(false);
         this.notice.set('Your request has been sent. Our team will review it and update the status here.');
+        void notify.success(`Request "${value.title}" sent.`);
       })
       .catch((error: unknown) => {
         if (error instanceof ApiRequestError && error.status === 401) {
@@ -252,17 +255,20 @@ export class ClientPortalPage {
           return;
         }
         this.failure.set('Your request could not be sent. Please try again.');
+        void alertDialog('error', 'Request not sent', this.failure());
       })
       .finally(() => this.submitting.set(false));
   }
 
-  protected signOut(): void {
-    void this.auth.logout().then((logoutUrl) => {
+  protected async signOut(): Promise<void> {
+    if (!(await confirmAction({ title: 'Sign out?', text: 'You will need to sign in again to see your requests.', confirmText: 'Sign out' }))) return;
+    await this.auth.logout().then(async (logoutUrl) => {
       if (logoutUrl) {
         window.location.assign(logoutUrl);
         return;
       }
-      void this.router.navigateByUrl('/');
-    });
+      await this.router.navigateByUrl('/');
+      void notify.success('You have been signed out.');
+    }).catch(() => void notify.error('Sign out failed. Please try again.'));
   }
 }

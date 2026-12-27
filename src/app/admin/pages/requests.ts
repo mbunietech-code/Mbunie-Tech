@@ -1,3 +1,4 @@
+import { notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, MESSAGE_STATUSES, errorText, type MessageStatus, type Page, type ServiceRequest } from '../admin-api';
@@ -109,7 +110,7 @@ export class ServiceRequestsPage {
     try {
       const saved = await this.api.updateServiceRequest(item.id, status as MessageStatus, notes);
       this.page.update((p) => p && { ...p, data: p.data.map((r) => (r.id === saved.id ? saved : r)) });
-      this.say('Saved.');
-    } catch (error) { this.say(errorText(error), true); }
+      void notify.success(`Service request "${saved.title}" saved as ${this.label(saved.status)}.`);
+    } catch (error) { void notify.error(`Changes not saved. ${errorText(error)}`); }
   }
 }

@@ -1,3 +1,4 @@
+import { notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { BRAND, EDUHUB_SSO_URL } from '../../data/site.data';
@@ -46,9 +47,11 @@ export class LoginPage {
       this.session.user.set((await this.api.login(email, password, remember)).user);
       const next = this.next();
       // Only ever return to a dashboard address.
+      void notify.success(`Signed in as ${this.session.user()?.name}.`);
       await this.router.navigateByUrl(next && /^\/admin(\/|$)/.test(next) ? next : '/admin');
     } catch (error) {
       this.error.set(errorText(error));
+      void notify.error(errorText(error));
     } finally {
       this.busy.set(false);
     }

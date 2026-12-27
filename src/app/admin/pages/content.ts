@@ -1,3 +1,4 @@
+import { confirmAction, notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { AdminApi, errorText, fieldErrors, type Content, type Data, type Schema, type Version } from '../admin-api';
@@ -124,19 +125,20 @@ export class ContentPage {
   }
 
   protected async discard(): Promise<void> {
-    if (!confirm('Discard your unpublished changes to this section?')) return;
+    if (!(await confirmAction({ title: 'Discard changes?', text: 'Your unpublished changes to this section will be lost.', confirmText: 'Discard', danger: true }))) return;
     this.session.drafts.delete(this.key());
     await this.load(this.key());
+    void notify.success('Unpublished changes discarded.');
   }
 
   protected async restore(id: number): Promise<void> {
     const key = this.key();
-    if (confirm('Publish this earlier version? Current content is kept in the history.')) await this.apply(key, () => this.api.restore(key, id), 'Earlier version published.');
+    if (await confirmAction({ title: 'Publish this earlier version?', text: 'Current content is kept in the history.', confirmText: 'Publish version' })) await this.apply(key, () => this.api.restore(key, id), 'Earlier version published.');
   }
 
   protected async reset(): Promise<void> {
     const key = this.key();
-    if (confirm('Replace this section with the original content? Current content is kept in the history.')) await this.apply(key, () => this.api.reset(key), 'Original content restored.');
+    if (await confirmAction({ title: 'Restore original content?', text: 'This replaces the section. Current content is kept in the history.', confirmText: 'Replace', danger: true })) await this.apply(key, () => this.api.reset(key), 'Original content restored.');
   }
 
   private async apply(key: string, action: () => Promise<Content>, success: string): Promise<void> {
@@ -150,11 +152,13 @@ export class ContentPage {
       this.show(content);
       this.failed.set(false);
       this.message.set(success);
+      void notify.success(success);
       await this.loadVersions(key);
     } catch (error) {
       this.errors.set(fieldErrors(error));
       this.failed.set(true);
       this.message.set(`Nothing was saved. ${errorText(error)}`);
+      void notify.error(`Nothing was saved. ${errorText(error)}`);
     } finally {
       this.busy.set(false);
     }

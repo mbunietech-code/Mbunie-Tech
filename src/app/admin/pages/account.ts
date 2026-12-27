@@ -1,3 +1,4 @@
+import { notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, errorText } from '../admin-api';
 import { Session } from '../session';
@@ -27,13 +28,14 @@ export class AccountPage {
 
   protected async save(form: HTMLFormElement, current: string, password: string, repeat: string): Promise<void> {
     this.ok.set(false);
-    if (!current || !password) { this.notice.set('Fill in all three fields.'); return; }
-    if (password !== repeat) { this.notice.set('The new passwords do not match.'); return; }
+    if (!current || !password) { this.notice.set('Fill in all three fields.'); void notify.warning('Fill in all three fields.'); return; }
+    if (password !== repeat) { this.notice.set('The new passwords do not match.'); void notify.warning('The new passwords do not match.'); return; }
     try {
       await this.api.password({ current_password: current, password, password_confirmation: repeat });
       form.reset();
       this.ok.set(true);
       this.notice.set('Password changed.');
-    } catch (error) { this.notice.set(errorText(error)); }
+      void notify.success('Your password has been changed.');
+    } catch (error) { this.notice.set(errorText(error)); void notify.error(errorText(error)); }
   }
 }

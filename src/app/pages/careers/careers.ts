@@ -1,3 +1,4 @@
+import { alertDialog, notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
@@ -129,6 +130,7 @@ export class CareersPage {
     if (this.form.invalid || !file) {
       this.form.markAllAsTouched();
       this.form.updateValueAndValidity();
+      void notify.warning('Please complete the highlighted fields.');
       return;
     }
 
@@ -161,12 +163,14 @@ export class CareersPage {
       if (!response.ok) throw new Error(String(response.status));
 
       this.success.set(true);
+      void alertDialog('success', 'Application sent', `Thank you, ${value.name}. Your application for ${value.role} was received.`);
       this.form.reset({ name: '', email: '', phone: '', role: '', portfolio: '', message: '', consent: false });
       this.cv.set(null);
       this.cvError.set('');
       this.submitted.set(false);
     } catch {
       this.failure.set(`Your application was not sent. Please try again, or email ${this.contact.email}.`);
+      void alertDialog('error', 'Application not sent', this.failure());
     } finally {
       this.submitting.set(false);
     }

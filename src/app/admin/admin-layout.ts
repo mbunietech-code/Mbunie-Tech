@@ -1,3 +1,4 @@
+import { confirmAction, notify } from '../core/alerts';
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Meta } from '@angular/platform-browser';
@@ -152,7 +153,7 @@ export class AdminLayout {
   }
 
   protected async logout(): Promise<void> {
-    if (this.session.drafts.size && !confirm('You have unpublished changes. Sign out and discard them?')) return;
+    if (this.session.drafts.size && !(await confirmAction({ title: 'Discard and sign out?', text: 'You have unpublished changes. Signing out discards them.', confirmText: 'Sign out', danger: true }))) return;
     const result = await this.api.logout().catch(() => null);
     this.session.drafts.clear();
     this.session.user.set(null);
@@ -161,5 +162,6 @@ export class AdminLayout {
       return;
     }
     await this.router.navigate(['/admin/login']);
+    void notify.success('You have been signed out.');
   }
 }

@@ -1,3 +1,4 @@
+import { confirmAction, notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, errorText, type Page, type SharedFile, type StaffOption } from '../admin-api';
@@ -134,7 +135,7 @@ export class FilesPage {
       const { url } = await this.api.fileSsoLink();
       window.location.href = url;
     } catch (error) {
-      this.say(errorText(error), true);
+      void notify.error(`File sharing could not be opened. ${errorText(error)}`);
       this.opening.set(false);
     }
   }
@@ -152,7 +153,7 @@ export class FilesPage {
     if (this.busy()) return;
     const file = fileInput.files?.[0];
     if (!title.trim() || !file) {
-      this.say('Add a title and choose a file.', true);
+      void notify.warning('Add a title and choose a file.');
       return;
     }
     const body = new FormData();
@@ -167,22 +168,22 @@ export class FilesPage {
       this.page.update((p) => (p ? { ...p, data: [created, ...p.data], meta: { ...p.meta, total: p.meta.total + 1 } } : p));
       form.reset();
       fileInput.value = '';
-      this.say('File shared.');
+      void notify.success(`"${created.title}" shared${created.recipientName ? ` with ${created.recipientName}` : ''}.`);
     } catch (error) {
-      this.say(errorText(error), true);
+      void notify.error(`File not shared. ${errorText(error)}`);
     } finally {
       this.busy.set(false);
     }
   }
 
   protected async remove(file: SharedFile): Promise<void> {
-    if (!confirm(`Remove "${file.title}"? The recipient will no longer be able to download it.`)) return;
+    if (!(await confirmAction({ title: `Delete "${file.title}"?`, text: 'The recipient will no longer be able to download it.', confirmText: 'Delete', danger: true }))) return;
     try {
       await this.api.deleteFile(file.id);
       this.page.update((p) => (p ? { ...p, data: p.data.filter((f) => f.id !== file.id), meta: { ...p.meta, total: Math.max(0, p.meta.total - 1) } } : p));
-      this.say('File removed.');
+      void notify.success(`"${file.title}" deleted.`);
     } catch (error) {
-      this.say(errorText(error), true);
+      void notify.error(`File not deleted. ${errorText(error)}`);
     }
   }
 }

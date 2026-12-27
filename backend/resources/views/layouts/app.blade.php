@@ -6,6 +6,7 @@
     <title>@yield('title') | {{ $company }} Workspace</title>
     <link rel="icon" href="{{ asset('images/logo-192.png') }}">
     <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/vendor/sweetalert2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -67,6 +68,7 @@
         @yield('content')
     </main>
 </div>
+<script src="{{ asset('js/vendor/sweetalert2.min.js') }}"></script>
 <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

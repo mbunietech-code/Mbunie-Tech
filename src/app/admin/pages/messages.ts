@@ -1,3 +1,4 @@
+import { notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, MESSAGE_STATUSES, errorText, type Message, type MessageStatus, type Page } from '../admin-api';
@@ -104,7 +105,7 @@ export class MessagesPage {
     try {
       const saved = await this.api.updateMessage(message.id, status as MessageStatus, notes);
       this.page.update((p) => p && { ...p, data: p.data.map((m) => (m.id === saved.id ? saved : m)) });
-      this.say('Saved.');
-    } catch (error) { this.say(errorText(error), true); }
+      void notify.success(`Message from ${saved.name} saved as ${this.label(saved.status)}.`);
+    } catch (error) { void notify.error(`Changes not saved. ${errorText(error)}`); }
   }
 }

@@ -25,6 +25,20 @@ import { NxAuthShell } from '../../../shared/components/auth-shell/auth-shell';
             Clients sign in to request services and follow their requests. Staff sign in to the admin dashboard.
           </p>
 
+          @if (verified) {
+            <p class="nx-note nx-note--ok mt-4" role="status">Your email is confirmed. You can sign in now.</p>
+          }
+          @if (awaiting) {
+            <div class="nx-note mt-4" role="status">
+              <p>We sent a confirmation link to <strong class="break-all">{{ awaiting }}</strong>. Open it, then sign in.</p>
+            </div>
+          }
+          @if (awaiting || unverified()) {
+            <button type="button" class="nx-inline-link mt-3 text-sm" (click)="resend()" [disabled]="resending()">
+              Send the confirmation email again
+            </button>
+          }
+
           @if (failure()) {
             <p class="nx-field-error mt-4" role="alert">
               <nx-icon name="info" [size]="13" />
@@ -74,10 +88,13 @@ import { NxAuthShell } from '../../../shared/components/auth-shell/auth-shell';
               }
             </div>
 
-            <label class="flex cursor-pointer items-center gap-2.5 text-sm text-mist-600" for="login-remember">
-              <input id="login-remember" type="checkbox" class="h-4 w-4 rounded border-mist-300 accent-brand-500" formControlName="remember" />
-              <span>Keep me signed in on this device</span>
-            </label>
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <label class="flex cursor-pointer items-center gap-2.5 text-sm text-mist-600" for="login-remember">
+                <input id="login-remember" type="checkbox" class="h-4 w-4 rounded border-mist-300 accent-brand-500" formControlName="remember" />
+                <span>Keep me signed in on this device</span>
+              </label>
+              <a routerLink="/forgot-password" class="nx-inline-link text-sm">Forgot password?</a>
+            </div>
 
             <button type="submit" nxButton="primary" class="w-full" [disabled]="submitting()">
               @if (submitting()) {
@@ -133,6 +150,10 @@ export class LoginPage {
   protected readonly failure = signal('');
   protected readonly showPassword = signal(false);
   protected readonly ssoUrl = EDUHUB_SSO_URL;
+  protected readonly verified = this.route.snapshot.queryParamMap.has('verified');
+  protected readonly awaiting = this.route.snapshot.queryParamMap.get('confirm') ?? '';
+  protected readonly unverified = signal(false);
+  protected readonly resending = signal(false);
 
   constructor() {
     inject(Title).setTitle(`Sign in | ${BRAND.name}`);
@@ -155,6 +176,17 @@ export class LoginPage {
     return 'Enter your password.';
   }
 
+  protected resend(): void {
+    const email = this.form.controls.email.value || this.awaiting;
+    if (!email) return;
+    this.resending.set(true);
+    void this.auth
+      .resendVerification(email)
+      .then(({ message }) => void notify.success(message))
+      .catch((error: unknown) => void notify.error(error instanceof Error ? error.message : 'Please try again.'))
+      .finally(() => this.resending.set(false));
+  }
+
   protected submit(): void {
     this.submitted.set(true);
     this.failure.set('');
@@ -163,6 +195,7 @@ export class LoginPage {
       return;
     }
     this.submitting.set(true);
+    this.unverified.set(false);
     const { email, password, remember } = this.form.getRawValue();
     void this.auth
       .login(email, password, remember)
@@ -176,7 +209,8 @@ export class LoginPage {
       .catch((error: unknown) => {
         if (error instanceof ApiRequestError) {
           const errors = error.data?.errors ?? {};
-          const first = errors['email'] ?? errors['password'];
+          this.unverified.set(!!errors['unverified']);
+          const first = errors['unverified'] ?? errors['email'] ?? errors['password'];
           this.failure.set(Array.isArray(first) ? first[0] : first ?? error.data?.message ?? 'Sign in failed. Please try again.');
         } else {
           this.failure.set('Sign in failed. Please check your connection and try again.');

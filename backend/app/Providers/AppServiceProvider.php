@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Setting;
 use App\Support\Access;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Pagination\Paginator;
@@ -22,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('partials.pager');
+
+        // Reset links open the public website's own page.
+        ResetPassword::createUrlUsing(fn ($user, string $token) => rtrim(config('site.url'), '/')
+            .'/reset-password/'.$token.'?email='.urlencode($user->getEmailForPasswordReset()));
 
         // Record slow queries. Bound values are left out so no personal data is logged.
         $slow = (int) config('database.slow_query_ms');

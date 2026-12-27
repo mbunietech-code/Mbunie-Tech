@@ -25,11 +25,13 @@ export const routes: Routes = [
       },
       {
         path: 'about',
+        data: { description: 'Who MbunieTech is: our story, values and the team building software from Dar es Salaam for East Africa.' },
         title: PAGE_TITLES['about'],
         loadComponent: () => import('./pages/about/about').then((m) => m.AboutPage),
       },
       {
         path: 'services',
+        data: { description: 'Web, mobile, UI/UX, cloud, data and IT consultancy services from MbunieTech in Tanzania.' },
         title: PAGE_TITLES['services'],
         loadComponent: () => import('./pages/services/services').then((m) => m.ServicesPage),
       },
@@ -41,6 +43,7 @@ export const routes: Routes = [
       },
       {
         path: 'products',
+        data: { description: 'Software products built and run by MbunieTech.' },
         title: PAGE_TITLES['products'],
         loadComponent: () => import('./pages/products/products').then((m) => m.ProductsPage),
       },
@@ -49,6 +52,7 @@ export const routes: Routes = [
       { path: 'projects/:slug', redirectTo: '/products' },
       {
         path: 'ideas',
+        data: { description: 'Share a product idea or a problem you want solved with the MbunieTech team.' },
         title: `Share an idea | ${BRAND.name}`,
         loadComponent: () => import('./pages/ideas/ideas').then((m) => m.IdeasPage),
       },
@@ -81,12 +85,31 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/auth/register/register').then((m) => m.RegisterPage),
       },
       {
+        path: 'forgot-password',
+        title: `Forgot password | ${BRAND.name}`,
+        data: { noindex: true },
+        loadComponent: () => import('./pages/auth/forgot/forgot').then((m) => m.ForgotPasswordPage),
+      },
+      {
+        path: 'reset-password/:token',
+        title: `New password | ${BRAND.name}`,
+        data: { noindex: true },
+        loadComponent: () => import('./pages/auth/reset/reset').then((m) => m.ResetPasswordPage),
+      },
+      {
+        path: 'book',
+        title: `Book a consultation | ${BRAND.name}`,
+        data: { description: 'Choose a day and time for a consultation with MbunieTech about your web, mobile, cloud or data project.' },
+        loadComponent: () => import('./pages/booking/booking').then((m) => m.BookingPage),
+      },
+      {
         path: 'portal',
         title: `Client portal | ${BRAND.name}`,
         loadComponent: () => import('./pages/portal/portal').then((m) => m.ClientPortalPage),
       },
       {
         path: 'contact',
+        data: { description: 'Talk to MbunieTech about your project: email, phone, map and consultation booking.' },
         title: PAGE_TITLES['contact'],
         loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
       },

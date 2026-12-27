@@ -1,5 +1,7 @@
 import { alertDialog, notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
 import { ButtonDirective } from '../../core/directives/button.directive';
 import { RevealDirective } from '../../core/directives/reveal.directive';
@@ -13,7 +15,7 @@ import { CONTACT_PAGE } from '../../data/page-content.data';
 /** Contact page. Enquiries are delivered to the admin system's inbox. */
 @Component({
   selector: 'nx-contact-page',
-  imports: [ReactiveFormsModule, ButtonDirective, RevealDirective, NxIcon, NxSocialIcon],
+  imports: [RouterLink, ReactiveFormsModule, ButtonDirective, RevealDirective, NxIcon, NxSocialIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact.html',
 })
@@ -22,6 +24,12 @@ export class ContactPage {
   protected readonly t = CONTACT_PAGE;
 
   protected readonly socials = SOCIAL_LINKS;
+  protected readonly address = CONTACT_INFO.location;
+  // The address comes from our own content settings and is URL-encoded into a fixed host.
+  protected readonly mapUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(
+    `https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.location)}&z=14&output=embed`,
+  );
+  protected readonly directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.location)}`;
   protected readonly services = SERVICES.map((service) => service.title);
 
   protected readonly channels = [

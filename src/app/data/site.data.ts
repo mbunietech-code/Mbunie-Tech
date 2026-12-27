@@ -50,7 +50,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub', url: 'https://github.com', brand: 'github' },
   { label: 'LinkedIn', url: 'https://linkedin.com', brand: 'linkedin' },
   { label: 'X', url: 'https://x.com', brand: 'x' },
-  { label: 'Instagram', url: 'https://instagram.com', brand: 'instagram' },
+  { label: 'Instagram', url: 'https://www.instagram.com/mbunietech/', brand: 'instagram' },
 ];
 
 export const CONTACT_INFO: ContactInfo = {

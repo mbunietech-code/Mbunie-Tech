@@ -110,10 +110,23 @@ export class ClientAuthService {
     return data.user;
   }
 
-  async register(body: Record<string, unknown>): Promise<PublicUser> {
-    const data = await this.request<{ user: PublicUser | null; redirect: string }>('/api/auth/register', this.json(body));
+  /** `verify` means the account exists but its email must be confirmed before signing in. */
+  async register(body: Record<string, unknown>): Promise<{ user: PublicUser | null; redirect: string; verify?: boolean }> {
+    const data = await this.request<{ user: PublicUser | null; redirect: string; verify?: boolean }>('/api/auth/register', this.json(body));
     if (data.user) this.user.set(data.user);
-    return (data.user ?? { id: 0, name: '', email: '', type: 'client', redirect: '/login' }) as PublicUser;
+    return data;
+  }
+
+  forgotPassword(email: string): Promise<{ message: string }> {
+    return this.request('/api/auth/forgot-password', this.json({ email }));
+  }
+
+  resetPassword(body: Record<string, string>): Promise<{ message: string }> {
+    return this.request('/api/auth/reset-password', this.json(body));
+  }
+
+  resendVerification(email: string): Promise<{ message: string }> {
+    return this.request('/api/auth/resend-verification', this.json({ email }));
   }
 
   async logout(): Promise<string | null> {

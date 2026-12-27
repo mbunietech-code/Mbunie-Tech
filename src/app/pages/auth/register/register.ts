@@ -189,9 +189,12 @@ export class RegisterPage {
         consent: value.consent ? '1' : '0',
         website,
       })
-      .then((user) => {
+      .then((result) => {
+        if (result.verify) {
+          return this.router.navigate(['/login'], { queryParams: { confirm: value.email } });
+        }
         void notify.success(`Account created. Welcome, ${value.name}.`);
-        return this.router.navigateByUrl(user.redirect || '/portal');
+        return this.router.navigateByUrl(result.redirect || '/portal');
       })
       .catch((error: unknown) => {
         if (error instanceof ApiRequestError) {

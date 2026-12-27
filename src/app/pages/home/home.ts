@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { IdeasSection } from './sections/ideas/ideas';
 import { RequestSection } from './sections/request/request';
 import { ClientsSection } from './sections/clients/clients';
 import { FaqSection } from './sections/faq/faq';
@@ -10,7 +11,7 @@ import { ServicesOverviewSection } from './sections/services-overview/services-o
 import { StatsSection } from './sections/stats/stats';
 import { TestimonialsSection } from './sections/testimonials/testimonials';
 import { WhyUsSection } from './sections/why-us/why-us';
-import { HOME } from '../../data/page-content.data';
+import { HOME, IDEAS_PAGE } from '../../data/page-content.data';
 
 @Component({
   selector: 'nx-home-page',
@@ -25,6 +26,7 @@ import { HOME } from '../../data/page-content.data';
     StatsSection,
     TestimonialsSection,
     FaqSection,
+    IdeasSection,
     RequestSection,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,6 +55,9 @@ import { HOME } from '../../data/page-content.data';
       <nx-home-testimonials />
     }
     <nx-home-faq />
+    @if (ideas.enabled) {
+      <nx-home-ideas />
+    }
     @if (home.cta.visible) {
       <nx-home-request />
     }
@@ -60,4 +65,5 @@ import { HOME } from '../../data/page-content.data';
 })
 export class HomePage {
   protected readonly home = HOME;
+  protected readonly ideas = IDEAS_PAGE;
 }

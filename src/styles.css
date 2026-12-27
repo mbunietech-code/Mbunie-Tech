@@ -585,11 +585,10 @@
   }
 
   /* --- signature elements -------------------------------------------- */
-  /* eyebrow label with the cyan dash */
+  /* eyebrow label */
   .nx-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.18em;
@@ -597,23 +596,8 @@
     color: var(--color-brand-400);
   }
 
-  .nx-eyebrow::before {
-    content: '';
-    width: 2.8rem;
-    height: 3px;
-    background: var(--color-brand-400);
-  }
-
-  .nx-eyebrow--plain::before {
-    display: none;
-  }
-
   .nx-eyebrow--light {
     color: var(--color-brand-600);
-  }
-
-  .nx-eyebrow--light::before {
-    background: var(--color-brand-600);
   }
 
   /* plain navy gradient behind the hero */
@@ -1302,11 +1286,7 @@ html[data-theme='light'] nx-navbar header.bg-ink-950\/90 {
 /* --- eyebrows, links, cards, service tiles -------------------------------- */
 html[data-theme='light'] nx-main-layout .nx-eyebrow {
   color: var(--color-brand-700);
-}
-html[data-theme='light'] nx-main-layout .nx-eyebrow::before {
-  background: var(--color-brand-600);
-}
-html[data-theme='light'] nx-main-layout .nx-link {
+}html[data-theme='light'] nx-main-layout .nx-link {
   color: var(--color-brand-700);
 }
 html[data-theme='light'] nx-main-layout .nx-link:hover {

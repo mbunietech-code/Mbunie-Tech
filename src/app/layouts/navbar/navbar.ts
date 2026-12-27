@@ -6,7 +6,6 @@ import { ButtonDirective } from '../../core/directives/button.directive';
 import { NxIcon } from '../../shared/components/nx-icon/nx-icon';
 import { NxLogo } from '../../shared/components/logo/logo';
 import { NAV_ITEMS, CONTACT_INFO, BRAND } from '../../data/site.data';
-import { NAV_ACTIONS } from '../../data/page-content.data';
 import { ThemeService } from '../../core/services/theme.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { ClientAuthService } from '../../core/services/client-auth.service';
@@ -25,7 +24,6 @@ export class NxNavbar {
   protected readonly language = inject(LanguageService);
 
   protected readonly navItems = NAV_ITEMS;
-  protected readonly actions = NAV_ACTIONS;
   protected readonly brandName = BRAND.name;
   protected readonly contact = CONTACT_INFO;
   protected readonly open = signal(false);

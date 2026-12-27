@@ -23,7 +23,7 @@ Route::prefix('auth')->middleware('web')->controller(ClientAuthController::class
 });
 
 // Client portal: a signed-in client can list and submit service requests.
-Route::prefix('client')->middleware('web')->controller(ClientPortalController::class)->group(function () {
+Route::prefix('client')->middleware(['web', 'throttle:120,1,client-api'])->controller(ClientPortalController::class)->group(function () {
     Route::get('requests', 'index');
     Route::post('requests', 'store')->middleware('throttle:10,1');
 });
@@ -34,7 +34,7 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
     Route::post('login', 'login')->middleware('throttle:6,1');
     Route::post('sso', 'ssoLogin')->middleware('throttle:10,1');
 
-    Route::middleware(['auth', 'staff'])->group(function () {
+    Route::middleware(['auth', 'staff', 'throttle:240,1,admin-api'])->group(function () {
         Route::get('me', 'me');
         Route::post('logout', 'logout');
         Route::put('password', 'password')->middleware('throttle:6,1');

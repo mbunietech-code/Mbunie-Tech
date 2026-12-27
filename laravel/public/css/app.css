@@ -105,3 +105,11 @@ dl{grid-template-columns:1fr}dd{margin-bottom:6px}.hide-sm{display:none}}
 main.portal{margin:0 auto;max-width:1100px}
 .top nav.top-right{flex-wrap:wrap}
 .meter{height:8px;border-radius:99px;background:#e6ebf4;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--brand)}
+
+/* SweetAlert2 */
+.swal2-container .swal2-popup{border-radius:10px;border-top:3px solid var(--brand);color:var(--ink);font-family:inherit}
+.swal2-container .swal2-title{font-size:1.1rem;color:var(--ink)}
+.swal2-container .swal2-toast .swal2-title{font-size:.875rem}
+.swal2-container .swal2-html-container{font-size:.9rem;color:var(--muted)}
+.swal2-container .swal2-actions{gap:10px}
+@media (prefers-reduced-motion:reduce){.swal2-container :is(.swal2-popup,.swal2-icon,.swal2-icon *){animation:none!important}}

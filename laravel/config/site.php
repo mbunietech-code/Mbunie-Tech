@@ -39,7 +39,7 @@ return [
         'Home page' => ['home', 'clients', 'why_us', 'process_steps', 'stats', 'testimonials'],
         'Products and services' => ['products', 'products_page', 'services', 'services_page'],
         'About page' => ['about', 'team', 'milestones', 'core_values', 'approach'],
-        'Careers and ideas' => ['careers', 'ideas'],
+        'Ideas' => ['ideas'],
         'Other pages' => ['contact_page', 'not_found'],
     ],
 
@@ -151,12 +151,6 @@ return [
         'core_values' => ['label' => 'Core values', 'help' => 'What the company stands for.', 'fields' => $cards('Values', 'value')],
         'approach' => ['label' => 'Approach', 'help' => 'How you work with technology.', 'fields' => ['items' => $list('Principles', 'principle', 'title', ['title' => $req('Title'), 'description' => $area('Description')])]],
 
-        'careers' => ['label' => 'Careers page', 'help' => 'Switch the careers and volunteering page on or off, and edit its wording.', 'fields' => [
-            'enabled' => $toggle('Show the careers page and application form'),
-            'heroTitle' => $req('Heading'), 'heroDescription' => $area('Text under the heading'),
-            'formTitle' => $req('Form heading'), 'formNote' => $text('Note under the form heading'),
-            'consent' => $req('Consent sentence'), 'successTitle' => $req('Thank-you heading'), 'successText' => $text('Thank-you text'),
-        ]],
         'ideas' => ['label' => 'Idea submission page', 'help' => 'Switch the "Share an idea" page on or off, and edit its wording.', 'fields' => [
             'enabled' => $toggle('Show the idea submission page and form'),
             'heroTitle' => $req('Heading'), 'heroDescription' => $area('Text under the heading'),

@@ -1,14 +1,53 @@
+/* ── Dialogs and toasts (SweetAlert2) ─────────────────────── */
+const toast = (icon, title) => Swal.fire({
+  toast: true,
+  position: 'top-end',
+  icon,
+  titleText: title,
+  showConfirmButton: false,
+  showCloseButton: true,
+  timer: icon === 'success' ? 3500 : 6000,
+  timerProgressBar: true,
+});
+
+const confirmAction = async (text, confirmText) => (await Swal.fire({
+  icon: 'warning',
+  titleText: 'Please confirm',
+  text,
+  showCancelButton: true,
+  reverseButtons: true,
+  focusCancel: true,
+  confirmButtonText: confirmText,
+  buttonsStyling: false,
+  customClass: { confirmButton: 'btn', cancelButton: 'btn alt' },
+})).isConfirmed;
+
 document.addEventListener('submit', (event) => {
-  const message = event.target.dataset.confirm;
-  if (message && !window.confirm(message)) {
+  const form = event.target;
+  const message = form.dataset.confirm;
+  if (message && !form.dataset.confirmed) {
     event.preventDefault();
+    const { submitter } = event;
+    confirmAction(message, submitter?.textContent.trim() || 'Continue').then((ok) => {
+      if (!ok) return;
+      form.dataset.confirmed = '1';
+      form.requestSubmit(submitter);
+      delete form.dataset.confirmed;
+    });
     return;
   }
   // Stop an accidental second click sending the form twice.
-  if (event.target.method === 'post') {
-    event.target.querySelectorAll('button').forEach((button) => setTimeout(() => (button.disabled = true), 0));
+  if (form.method === 'post') {
+    form.querySelectorAll('button').forEach((button) => setTimeout(() => (button.disabled = true), 0));
   }
 });
+
+/* The server's own result message, repeated as a toast so it is not missed. */
+const flash = document.querySelector('.flash:not(.warn)');
+if (flash) {
+  const lines = flash.children.length ? [...flash.children].map((line) => line.textContent) : [flash.textContent];
+  toast(flash.classList.contains('bad') ? 'error' : 'success', lines.join(' ').trim());
+}
 
 document.querySelector('.menu-toggle')?.addEventListener('click', (event) => {
   const open = document.body.classList.toggle('nav-open');
@@ -70,7 +109,7 @@ if (editor) {
     }
   });
 
-  editor.addEventListener('click', (event) => {
+  editor.addEventListener('click', async (event) => {
     const add = event.target.closest('[data-add]');
     if (add) {
       const repeater = add.closest('[data-repeater]');
@@ -98,9 +137,10 @@ if (editor) {
       const item = event.target.closest('[data-item]');
       const repeater = item.closest('[data-repeater]');
       if (remove) {
-        if (!window.confirm('Remove this entry? It takes effect when you publish.')) return;
+        if (!(await confirmAction('Remove this entry? It takes effect when you publish.', 'Remove'))) return;
         item.remove();
         countItems(repeater);
+        toast('success', 'Entry removed. Publish to update the website.');
       } else {
         const up = move.dataset.move === '-1';
         const other = up ? item.previousElementSibling : item.nextElementSibling;
@@ -146,9 +186,11 @@ if (editor) {
       preview.src = result.url;
       preview.hidden = false;
       status.textContent = 'Uploaded. Publish to use it.';
+      toast('success', 'Picture uploaded. Publish to use it.');
       markDirty();
     } catch (error) {
       status.textContent = error.message;
+      toast('error', error.message);
     } finally {
       input.value = '';
     }

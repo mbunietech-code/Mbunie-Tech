@@ -58,6 +58,12 @@ export function applySiteContent(data: Dict): void {
   if (isObject(contact)) {
     overlay(site.CONTACT_INFO, contact);
     replaceList(site.SOCIAL_LINKS, { items: contact['socials'] });
+    // Content saved before we had our own page pointed at Instagram's home page.
+    for (const link of site.SOCIAL_LINKS) {
+      if (link.brand === 'instagram' && /^https?:\/\/(www\.)?instagram\.com\/?$/i.test(link.url)) {
+        link.url = 'https://www.instagram.com/mbunietech/';
+      }
+    }
   }
 
   const footer = data['footer'];

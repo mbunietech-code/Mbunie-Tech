@@ -124,6 +124,8 @@ class AuthController extends Controller
 
             $invitation->update(['accepted_at' => now()]);
             $invitation->user->update(['password' => $request->input('password'), 'status' => 'active']);
+            // The invitation was sent to this address.
+            $invitation->user->forceFill(['email_verified_at' => now()])->save();
 
             return $invitation->user;
         });

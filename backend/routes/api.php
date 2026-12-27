@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\AccountRecoveryController;
 use App\Http\Controllers\Api\AdminApiController;
+use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\ClientPortalController;
 use App\Http\Controllers\Api\VisitController;
@@ -11,6 +13,19 @@ Route::get('site', [PublicSiteController::class, 'content'])->middleware('thrott
 Route::post('track', [VisitController::class, 'store'])->middleware('throttle:60,1');
 Route::post('contact', [PublicSiteController::class, 'contact'])->middleware('throttle:5,1');
 Route::post('ideas/submit', [PublicSiteController::class, 'submitIdea'])->middleware('throttle:5,1');
+
+// Consultation booking: open times and a new booking.
+Route::get('booking/slots', [BookingController::class, 'slots'])->middleware('throttle:60,1,slots');
+Route::post('booking', [BookingController::class, 'store'])->middleware('throttle:5,1');
+
+// Forgot password and email confirmation. The emailed link is a signed GET.
+Route::get('auth/verify/{id}/{hash}', [AccountRecoveryController::class, 'verify'])
+    ->whereNumber('id')->middleware(['web', 'signed:relative', 'throttle:20,1'])->name('auth.verify');
+Route::prefix('auth')->middleware('web')->controller(AccountRecoveryController::class)->group(function () {
+    Route::post('forgot-password', 'forgot')->middleware('throttle:4,1');
+    Route::post('reset-password', 'reset')->middleware('throttle:6,1');
+    Route::post('resend-verification', 'resend')->middleware('throttle:3,1');
+});
 
 // Unified public sign-in for clients and staff (session cookie + CSRF).
 Route::prefix('auth')->middleware('web')->controller(ClientAuthController::class)->group(function () {
@@ -56,6 +71,8 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
             Route::put('messages/{message}', 'updateMessage')->middleware('perm:messages.manage')->whereNumber('message');
             Route::get('service-requests', 'serviceRequests');
             Route::put('service-requests/{serviceRequest}', 'updateServiceRequest')->middleware('perm:messages.manage')->whereNumber('serviceRequest');
+            Route::get('bookings', 'bookings');
+            Route::put('bookings/{booking}', 'updateBooking')->middleware('perm:messages.manage')->whereNumber('booking');
             Route::get('ideas', 'ideas');
             Route::get('ideas/{idea}/attachment', 'ideaAttachment')->whereNumber('idea');
             Route::put('ideas/{idea}', 'updateIdea')->middleware('perm:messages.manage')->whereNumber('idea');

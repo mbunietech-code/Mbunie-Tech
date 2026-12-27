@@ -27,6 +27,16 @@
     <div class="hidden items-center gap-2 lg:flex">
       <button
         type="button"
+        data-no-i18n
+        class="nx-tool-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-xs font-bold text-white transition-colors hover:bg-white/10"
+        (click)="language.apply(language.current() === 'en' ? 'sw' : 'en')"
+        [attr.aria-label]="language.current() === 'en' ? 'Badili lugha kwenda Kiswahili' : 'Switch language to English'"
+        [attr.title]="language.current() === 'en' ? 'Kiswahili' : 'English'"
+      >
+        {{ language.current() === 'en' ? 'SW' : 'EN' }}
+      </button>
+      <button
+        type="button"
         class="nx-tool-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white transition-colors hover:bg-white/10"
         (click)="theme.toggle()"
         [attr.aria-label]="theme.mode() === 'light' ? 'Switch to dark blue mode' : 'Switch to white mode'"
@@ -48,6 +58,16 @@
     </div>
 
     <div class="flex items-center gap-2 lg:hidden">
+      <button
+        type="button"
+        data-no-i18n
+        class="nx-tool-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-xs font-bold text-white transition-colors hover:bg-white/10"
+        (click)="language.apply(language.current() === 'en' ? 'sw' : 'en')"
+        [attr.aria-label]="language.current() === 'en' ? 'Badili lugha kwenda Kiswahili' : 'Switch language to English'"
+        [attr.title]="language.current() === 'en' ? 'Kiswahili' : 'English'"
+      >
+        {{ language.current() === 'en' ? 'SW' : 'EN' }}
+      </button>
       <button
         type="button"
         class="nx-tool-btn inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-white transition-colors hover:bg-white/10"

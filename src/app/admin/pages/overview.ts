@@ -94,6 +94,7 @@ export class OverviewPage {
   protected cards(d: Overview) {
     return [
       { label: 'New messages', value: d.counts.newMessages, link: '/admin/messages', hot: d.counts.newMessages > 0 },
+      { label: 'New bookings', value: d.counts.newBookings ?? 0, link: '/admin/bookings', hot: (d.counts.newBookings ?? 0) > 0 },
       { label: 'New ideas', value: d.counts.newIdeas ?? 0, link: '/admin/ideas', hot: (d.counts.newIdeas ?? 0) > 0 },
       { label: 'Services', value: d.counts.services, link: '/admin/content/services', hot: false },
       { label: 'Products', value: d.counts.products, link: '/admin/content/products', hot: false },

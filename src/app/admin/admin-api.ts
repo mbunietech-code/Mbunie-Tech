@@ -46,6 +46,13 @@ export interface Message {
   status: MessageStatus; notes: string | null; createdAt: string;
 }
 
+export const BOOKING_STATUSES = ['new', 'confirmed', 'done', 'cancelled'] as const;
+export type BookingStatus = (typeof BOOKING_STATUSES)[number];
+export interface Booking {
+  id: number; name: string; email: string; phone: string | null; topic: string; message: string | null;
+  startsAt: string; status: BookingStatus; notes: string | null; createdAt: string;
+}
+
 export interface Idea {
   id: number; name: string; email: string; phone: string | null; category: string; title: string;
   description: string; status: MessageStatus; notes: string | null; attachmentName: string | null;
@@ -83,7 +90,7 @@ export interface ClientPage extends Page<ClientAccount> {
 export interface Page<T> { data: T[]; meta: { currentPage: number; lastPage: number; total: number }; }
 
 export interface Overview {
-  counts: { newMessages: number; newIdeas: number; services: number; projects: number; products: number };
+  counts: { newMessages: number; newBookings: number; newIdeas: number; services: number; projects: number; products: number };
   recentMessages: Message[];
   recentActivity: { id: number; action: string; user: string | null; createdAt: string }[];
 }
@@ -132,6 +139,9 @@ export class AdminApi {
   serviceRequests = (params: { status: string; q: string; page: number }) => this.get<Page<ServiceRequest>>('/service-requests', params);
   updateServiceRequest = (id: number, status: MessageStatus, notes: string) => this.put<ServiceRequest>(`/service-requests/${id}`, { status, notes });
 
+
+  bookings = (params: { status: string; q: string; page: number }) => this.get<Page<Booking>>('/bookings', params);
+  updateBooking = (id: number, status: BookingStatus, notes: string) => this.put<Booking>(`/bookings/${id}`, { status, notes });
 
   ideas = (params: { status: string; q: string; page: number }) => this.get<Page<Idea>>('/ideas', params);
   updateIdea = (id: number, status: MessageStatus, notes: string) => this.put<Idea>(`/ideas/${id}`, { status, notes });

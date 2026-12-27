@@ -1606,3 +1606,14 @@ html[data-theme='light'] nx-main-layout .nx-svc-card { --svc: var(--color-brand-
 @media (prefers-reduced-motion: reduce) {
   .swal2-container :is(.swal2-popup, .swal2-icon, .swal2-icon *) { animation: none !important; }
 }
+
+/* Notices, booking slots and map */
+.nx-note { border: 1px solid #cbd5e1; border-left: 3px solid #1d4ed8; border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.5; color: #1e293b; background: #f8fafc; }
+.nx-note--ok { border-left-color: #15803d; }
+.nx-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.5rem; }
+.nx-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 3rem; padding: 0.4rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; background: #fff; color: #0f172a; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+.nx-slot:hover { border-color: #1d4ed8; }
+.nx-slot[aria-pressed='true'] { background: #0b3d91; border-color: #0b3d91; color: #fff; }
+.nx-slot-small { font-size: 0.7rem; font-weight: 500; opacity: 0.75; text-transform: uppercase; }
+.nx-map { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 1rem; background: #e2e8f0; }
+.nx-map iframe { display: block; width: 100%; height: clamp(16rem, 45vw, 24rem); border: 0; }

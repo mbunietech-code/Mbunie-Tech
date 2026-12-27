@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditEvent;
+use App\Models\Booking;
 use App\Models\ContactMessage;
 use App\Models\ContentVersion;
 use App\Models\Employee;
@@ -16,17 +17,21 @@ use App\Models\SiteSection;
 use App\Models\User;
 use App\Services\AccountService;
 use App\Services\SiteContent;
+use App\Notifications\BookingUpdate;
 use App\Support\Access;
 use App\Support\Audit;
+use App\Support\Mailer;
 use App\Support\Csv;
 use App\Support\SsoLogout;
 use App\Support\SsoToken;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -170,6 +175,7 @@ class AdminApiController extends Controller
         return response()->json([
             'counts' => [
                 'newMessages' => $canMessages ? ContactMessage::where('status', 'new')->count() : 0,
+                'newBookings' => $canMessages ? Booking::where('status', 'new')->count() : 0,
                 'newIdeas' => $canMessages ? IdeaSubmission::where('status', 'new')->count() : 0,
                 'services' => count($site['services']['items'] ?? []),
                 'products' => count($site['products']['items'] ?? []),
@@ -315,6 +321,50 @@ class AdminApiController extends Controller
         Audit::log('message.updated', $message, ['status' => $data['status']]);
 
         return response()->json($this->message($message->fresh()));
+    }
+
+    // ---- Consultation bookings -------------------------------------------
+
+    private function booking(Booking $b): array
+    {
+        return [
+            'id' => $b->id, 'name' => $b->name, 'email' => $b->email, 'phone' => $b->phone, 'topic' => $b->topic,
+            'message' => $b->message, 'startsAt' => $b->starts_at->format('Y-m-d H:i'), 'status' => $b->status,
+            'notes' => $b->notes, 'createdAt' => $b->created_at->toIso8601String(),
+        ];
+    }
+
+    public function bookings(Request $request): JsonResponse
+    {
+        $query = Booking::query()
+            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%")->orWhereLike('topic', "%{$t}%")))
+            ->orderByDesc('starts_at');
+
+        return $this->paged($query->paginate(20), fn ($b) => $this->booking($b));
+    }
+
+    public function updateBooking(Request $request, Booking $booking): JsonResponse
+    {
+        $data = $request->validate(['status' => ['required', Rule::in(Booking::STATUSES)], 'notes' => ['nullable', 'string', 'max:5000']]);
+        $changed = $booking->status !== $data['status'];
+
+        try {
+            // A cancelled booking frees its time; any other status holds it.
+            $booking->update($data + [
+                'slot_key' => $data['status'] === 'cancelled' ? null : $booking->starts_at->format('Y-m-d H:i'),
+                'handled_by' => $request->user()->id,
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['status' => 'Someone else has booked that time since it was cancelled.']);
+        }
+        Audit::log('booking.updated', $booking, ['status' => $data['status']]);
+
+        if ($changed && in_array($data['status'], ['confirmed', 'cancelled'], true) && Mailer::configured()) {
+            Mailer::attempt(fn () => Notification::route('mail', $booking->email)->notify(new BookingUpdate($booking)));
+        }
+
+        return response()->json($this->booking($booking->fresh()));
     }
 
     // ---- Idea submissions ------------------------------------------------

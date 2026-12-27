@@ -32,6 +32,7 @@ export const ADMIN_ROUTES: Routes = [
           { path: 'users', title: 'Users | Admin', loadComponent: () => import('./pages/users').then((m) => m.UsersPage) },
           { path: 'clients', title: 'Clients | Admin', loadComponent: () => import('./pages/clients').then((m) => m.ClientsPage) },
           { path: 'analytics', title: 'Visitors | Admin', loadComponent: () => import('./pages/analytics').then((m) => m.AnalyticsPage) },
+          { path: 'instagram', title: 'Instagram | Admin', loadComponent: () => import('./pages/instagram').then((m) => m.InstagramPage) },
           { path: 'account', title: 'My account | Admin', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
           { path: '**', redirectTo: '' },
         ],

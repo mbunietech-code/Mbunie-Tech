@@ -20,6 +20,7 @@ use App\Services\SiteContent;
 use App\Notifications\BookingUpdate;
 use App\Support\Access;
 use App\Support\Audit;
+use App\Support\Instagram;
 use App\Support\Mailer;
 use App\Support\Csv;
 use App\Support\SsoLogout;
@@ -321,6 +322,24 @@ class AdminApiController extends Controller
         Audit::log('message.updated', $message, ['status' => $data['status']]);
 
         return response()->json($this->message($message->fresh()));
+    }
+
+    // ---- Instagram -------------------------------------------------------
+
+    private function instagramState(?string $error = null): JsonResponse
+    {
+        return response()->json(['connected' => Instagram::configured(), 'error' => $error, 'data' => Instagram::snapshot()]);
+    }
+
+    public function instagram(): JsonResponse
+    {
+        // Works without the scheduler too: an old reading is renewed when someone looks.
+        return $this->instagramState(Instagram::configured() && Instagram::stale() ? Instagram::sync() : null);
+    }
+
+    public function refreshInstagram(): JsonResponse
+    {
+        return $this->instagramState(Instagram::sync());
     }
 
     // ---- Consultation bookings -------------------------------------------

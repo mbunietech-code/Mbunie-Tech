@@ -87,6 +87,10 @@ Route::prefix('admin')->middleware('web')->controller(AdminApiController::class)
         Route::get('users', 'users')->middleware('perm:users.view');
         Route::get('clients', 'clients')->middleware('perm:users.view');
         Route::get('analytics', [VisitController::class, 'summary'])->middleware('perm:users.view');
+        Route::middleware(['perm:users.view', 'throttle:30,1,instagram'])->group(function () {
+            Route::get('instagram', 'instagram');
+            Route::post('instagram/refresh', 'refreshInstagram');
+        });
         Route::get('roles', 'roles')->middleware('perm:roles.manage');
         Route::middleware('perm:users.manage')->group(function () {
             Route::post('users', 'inviteUser');

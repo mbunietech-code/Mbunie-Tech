@@ -113,6 +113,7 @@ export class AdminLayout {
     { path: '/admin/ideas', label: 'Ideas', icon: 'lightbulb', permission: 'messages.view' },
     { path: '/admin/files', label: 'File sharing', icon: 'layers', permission: 'messages.view' },
     { path: '/admin/analytics', label: 'Visitors', icon: 'monitor', permission: 'users.view' },
+    { path: '/admin/instagram', label: 'Instagram', icon: 'monitor', permission: 'users.view' },
     { path: '/admin/clients', label: 'Clients', icon: 'users', permission: 'users.view' },
     { path: '/admin/users', label: 'Users', icon: 'users', permission: 'users.view' },
   ];

@@ -65,5 +65,16 @@ Artisan::command('app:backup', function (Backup $backup) {
 // Needs one cron entry or Windows task running `php artisan schedule:run` each minute.
 Schedule::command('app:offboard')->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command('app:reminders')->hourly()->withoutOverlapping();
+Artisan::command('app:instagram-sync', function () {
+    if (! \App\Support\Instagram::configured()) {
+        return 0;
+    }
+    $error = \App\Support\Instagram::sync();
+    $error ? $this->error($error) : $this->info('Instagram updated.');
+
+    return $error ? 1 : 0;
+})->purpose('Read followers and new posts from our Instagram account');
+
+Schedule::command('app:instagram-sync')->hourly()->withoutOverlapping();
 Schedule::command('app:backup')->dailyAt('02:30')->withoutOverlapping();
 Schedule::command('queue:prune-failed --hours=720')->daily();

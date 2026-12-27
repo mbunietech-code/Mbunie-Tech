@@ -53,6 +53,15 @@ export interface Booking {
   startsAt: string; status: BookingStatus; notes: string | null; createdAt: string;
 }
 
+export interface InstagramState {
+  connected: boolean;
+  error: string | null;
+  data: {
+    username: string; followers: number; following: number; posts: number; syncedAt: string;
+    recent: { id: string; caption: string; type: string; url: string | null; likes: number; comments: number; postedAt: string | null }[];
+  } | null;
+}
+
 export interface Idea {
   id: number; name: string; email: string; phone: string | null; category: string; title: string;
   description: string; status: MessageStatus; notes: string | null; attachmentName: string | null;
@@ -156,6 +165,8 @@ export class AdminApi {
 
   users = (params: { q: string; page: number }) => this.get<Page<Account>>('/users', params);
   clients = (params: { q: string; page: number }) => this.get<ClientPage>('/clients', params);
+  instagram = () => this.get<InstagramState>('/instagram');
+  refreshInstagram = () => this.post<InstagramState>('/instagram/refresh');
   analytics = (days: number) => this.get<Analytics>('/analytics', { days });
   roles = () => this.get<{ data: Role[] }>('/roles');
   invite = (name: string, email: string) => this.post<{ user: Account; inviteLink: string }>('/users', { name, email });

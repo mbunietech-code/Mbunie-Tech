@@ -70,7 +70,7 @@ export const HOME = {
     visible: true,
     title: 'Tell us what you are building',
     description: 'A 30-minute call tells us whether we are a fit.',
-    primaryLabel: 'Get in touch',
+    primaryLabel: 'Contact us',
     secondaryLabel: 'See our products',
   },
 };
@@ -123,7 +123,7 @@ export const SERVICES_PAGE = {
   cta: {
     title: 'Describe the problem, we will map it to a service',
     description: 'Bring us the constraint and we will bring the options.',
-    primaryLabel: 'Get in touch',
+    primaryLabel: 'Contact us',
     secondaryLabel: 'View our work',
   },
 };
@@ -152,7 +152,7 @@ export const PROJECT_DETAIL = {
   cta: {
     title: 'We can walk you through exactly how this would work for you',
     description: 'Tell us the challenge, we will map the approach.',
-    primaryLabel: 'Get in touch',
+    primaryLabel: 'Contact us',
     secondaryLabel: 'Explore services',
   },
 };
@@ -198,7 +198,7 @@ export const NOT_FOUND = {
   description: 'That page has moved. These links will get you back on track.',
 };
 
-export const NAV_ACTIONS = { ctaLabel: 'Get in touch', mobileCtaLabel: 'Start a project' };
+export const NAV_ACTIONS = { ctaLabel: 'Contact us', mobileCtaLabel: 'Start a project' };
 
 export const FOOTER_TEXT = {
   servicesTitle: 'Services',

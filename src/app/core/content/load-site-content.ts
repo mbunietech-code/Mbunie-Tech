@@ -44,7 +44,18 @@ function replaceList<T>(target: T[], section: unknown, map: (item: Dict) => T = 
 
 const withIcon = <T>(item: Dict): T => ({ ...item, icon: iconByName(String(item['icon'] ?? '')) }) as T;
 
+/** Replaces wording that older saved content still carries. */
+function reword(value: unknown): void {
+  if (!value || typeof value !== 'object') return;
+  const record = value as Record<string, unknown>;
+  for (const [key, item] of Object.entries(record)) {
+    if (item === 'Get in touch') record[key] = 'Contact us';
+    else reword(item);
+  }
+}
+
 export function applySiteContent(data: Dict): void {
+  reword(data);
   overlay(site.BRAND, data['brand']);
   overlay(site.PAGE_TITLES, data['seo']);
 

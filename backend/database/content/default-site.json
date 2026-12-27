@@ -41,7 +41,7 @@
         "path": "/contact"
       }
     ],
-    "ctaLabel": "Get in touch",
+    "ctaLabel": "Contact us",
     "mobileCtaLabel": "Start a project"
   },
   "contact_info": {
@@ -193,7 +193,7 @@
       "visible": true,
       "title": "Tell us what you are building",
       "description": "A 30-minute call tells us whether we are a fit.",
-      "primaryLabel": "Get in touch",
+      "primaryLabel": "Contact us",
       "secondaryLabel": "See our products"
     }
   },
@@ -554,7 +554,7 @@
     "cta": {
       "title": "Describe the problem, we will map it to a service",
       "description": "Bring us the constraint and we will bring the options.",
-      "primaryLabel": "Get in touch",
+      "primaryLabel": "Contact us",
       "secondaryLabel": "View our work"
     }
   },

@@ -7,7 +7,6 @@ export const SW: Readonly<Record<string, string>> = {
   "Products": "Bidhaa",
   "Contact": "Mawasiliano",
   "Login": "Ingia",
-  "Get in touch": "Wasiliana nasi",
   "We build the technology your": "Tunajenga teknolojia ambayo",
   "business runs on.": "biashara yako inaendeshwa nayo.",
   "MbunieTech designs, builds and manages web, mobile, cloud and data systems for businesses across Tanzania and East Africa.": "MbunieTech inabuni, inajenga na kusimamia mifumo ya wavuti, simu, cloud na data kwa biashara kote Tanzania na Afrika Mashariki.",

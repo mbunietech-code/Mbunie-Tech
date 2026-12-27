@@ -40,7 +40,7 @@ import { NxIcon } from '../nx-icon/nx-icon';
 export class NxCtaBand {
   readonly title = input.required<string>();
   readonly description = input('');
-  readonly primaryLabel = input('Get in touch');
+  readonly primaryLabel = input('Contact us');
   readonly secondaryLabel = input('View our work');
   /** When set, the primary button becomes a plain link (e.g. mailto:). */
   readonly primaryHref = input('');

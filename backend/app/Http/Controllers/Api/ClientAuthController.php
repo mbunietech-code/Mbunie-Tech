@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -68,24 +69,29 @@ class ClientAuthController extends Controller
             $clientName = $baseName.' ('.$counter++.')';
         }
 
-        $client = Client::create([
-            'name' => $clientName,
-            'phone' => $data['phone'] ?? null,
-            'portal_enabled' => true,
-        ]);
+        // One transaction: never leave a client record without its sign-in.
+        $user = DB::transaction(function () use ($data, $email, $clientName) {
+            $client = Client::create([
+                'name' => $clientName,
+                'phone' => $data['phone'] ?? null,
+                'portal_enabled' => true,
+            ]);
 
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $email,
-            'password' => $data['password'],
-            'status' => 'active',
-            'last_login_at' => now(),
-        ]);
-        $user->forceFill([
-            'type' => 'client',
-            'client_id' => $client->id,
-            'email_verified_at' => now(),
-        ])->save();
+            $user = User::create([
+                'name' => $data['name'],
+                'email' => $email,
+                'password' => $data['password'],
+                'status' => 'active',
+                'last_login_at' => now(),
+            ]);
+            $user->forceFill([
+                'type' => 'client',
+                'client_id' => $client->id,
+                'email_verified_at' => now(),
+            ])->save();
+
+            return $user;
+        });
 
         Auth::guard('web')->login($user, false);
         $request->session()->regenerate();
@@ -162,46 +168,54 @@ class ClientAuthController extends Controller
                 abort(403, 'This account cannot sign in to the dashboard.');
             }
         } elseif ($isAdmin) {
-            $role = Role::where('slug', 'system-administrator')->first();
-            $user = User::create([
-                'name' => $name,
-                'email' => $email,
-                'password' => bin2hex(random_bytes(24)),
-                'status' => 'active',
-                'last_login_at' => now(),
-            ]);
-            $user->forceFill(['type' => 'staff', 'email_verified_at' => now()])->save();
-            if ($role) {
-                $user->roles()->syncWithoutDetaching([$role->id]);
-            }
-            Employee::create([
-                'user_id' => $user->id,
-                'employee_no' => 'U-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT),
-                'employment_status' => 'onboarding',
-            ]);
+            $user = DB::transaction(function () use ($email, $name) {
+                $role = Role::where('slug', 'system-administrator')->first();
+                $user = User::create([
+                    'name' => $name,
+                    'email' => $email,
+                    'password' => bin2hex(random_bytes(24)),
+                    'status' => 'active',
+                    'last_login_at' => now(),
+                ]);
+                $user->forceFill(['type' => 'staff', 'email_verified_at' => now()])->save();
+                if ($role) {
+                    $user->roles()->syncWithoutDetaching([$role->id]);
+                }
+                Employee::create([
+                    'user_id' => $user->id,
+                    'employee_no' => 'U-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT),
+                    'employment_status' => 'onboarding',
+                ]);
+
+                return $user;
+            });
         } else {
-            $clientName = $name ?: $email;
-            $baseName = $clientName;
-            $counter = 2;
-            while (Client::where('name', $clientName)->exists()) {
-                $clientName = $baseName.' ('.$counter++.')';
-            }
-            $client = Client::create([
-                'name' => $clientName,
-                'portal_enabled' => true,
-            ]);
-            $user = User::create([
-                'name' => $name,
-                'email' => $email,
-                'password' => bin2hex(random_bytes(24)),
-                'status' => 'active',
-                'last_login_at' => now(),
-            ]);
-            $user->forceFill([
-                'type' => 'client',
-                'client_id' => $client->id,
-                'email_verified_at' => now(),
-            ])->save();
+            $user = DB::transaction(function () use ($email, $name) {
+                $clientName = $name ?: $email;
+                $baseName = $clientName;
+                $counter = 2;
+                while (Client::where('name', $clientName)->exists()) {
+                    $clientName = $baseName.' ('.$counter++.')';
+                }
+                $client = Client::create([
+                    'name' => $clientName,
+                    'portal_enabled' => true,
+                ]);
+                $user = User::create([
+                    'name' => $name,
+                    'email' => $email,
+                    'password' => bin2hex(random_bytes(24)),
+                    'status' => 'active',
+                    'last_login_at' => now(),
+                ]);
+                $user->forceFill([
+                    'type' => 'client',
+                    'client_id' => $client->id,
+                    'email_verified_at' => now(),
+                ])->save();
+
+                return $user;
+            });
         }
 
         Auth::guard('web')->login($user, false);

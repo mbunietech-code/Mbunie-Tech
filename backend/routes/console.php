@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Backup;
 use App\Console\Reminders;
 use App\Models\Offboarding;
 use App\Models\Role;
@@ -57,6 +58,12 @@ Artisan::command('app:offboard', function (AccountService $accounts) {
         ->each(fn ($o) => $accounts->completeOffboarding($o));
 })->purpose('Complete offboardings whose effective date has arrived');
 
+Artisan::command('app:backup', function (Backup $backup) {
+    $this->info('Backup written: '.$backup->run());
+})->purpose('Write a compressed database backup');
+
 // Needs one cron entry or Windows task running `php artisan schedule:run` each minute.
 Schedule::command('app:offboard')->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command('app:reminders')->hourly()->withoutOverlapping();
+Schedule::command('app:backup')->dailyAt('02:30')->withoutOverlapping();
+Schedule::command('queue:prune-failed --hours=720')->daily();

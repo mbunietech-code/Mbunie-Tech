@@ -280,7 +280,7 @@ class AdminApiController extends Controller
     {
         return ContactMessage::query()
             ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")->orWhere('message', 'like', "%{$t}%")))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%")->orWhereLike('message', "%{$t}%")))
             ->latest('id');
     }
 
@@ -299,8 +299,9 @@ class AdminApiController extends Controller
 
     public function exportMessages(Request $request)
     {
-        $messages = $this->filteredMessages($request)->get();
-        Audit::log('messages.exported', null, ['rows' => $messages->count()]);
+        Audit::log('messages.exported', null, ['rows' => $this->filteredMessages($request)->count()]);
+        // Read in batches so a large export does not load every row into memory.
+        $messages = $this->filteredMessages($request)->lazy(500);
 
         return Csv::download('website-messages.csv', ['Received', 'Name', 'Email', 'Service', 'Status', 'Message'], $messages->map(fn ($m) => [
             $m->created_at->toDateTimeString(), $m->name, $m->email, $m->service, $m->status, $m->message,
@@ -331,7 +332,7 @@ class AdminApiController extends Controller
     {
         return IdeaSubmission::query()
             ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")->orWhere('category', 'like', "%{$t}%")->orWhere('title', 'like', "%{$t}%")->orWhere('description', 'like', "%{$t}%")))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%")->orWhereLike('category', "%{$t}%")->orWhereLike('title', "%{$t}%")->orWhereLike('description', "%{$t}%")))
             ->latest('id');
     }
 
@@ -384,8 +385,8 @@ class AdminApiController extends Controller
     {
         $query = ServiceRequest::with(['user:id,name,email,client_id', 'client:id,name,phone'])
             ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('title', 'like', "%{$t}%")->orWhere('service', 'like', "%{$t}%")->orWhere('message', 'like', "%{$t}%")
-                ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%"))))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('title', "%{$t}%")->orWhereLike('service', "%{$t}%")->orWhereLike('message', "%{$t}%")
+                ->orWhereHas('user', fn ($u) => $u->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%"))))
             ->latest('id');
 
         return $this->paged($query->paginate(20), fn ($r) => $this->serviceRequestRow($r));
@@ -427,7 +428,7 @@ class AdminApiController extends Controller
 
         return SharedFile::with(['uploader:id,name', 'recipient:id,name'])
             ->where(fn ($q) => $q->whereNull('recipient_id')->orWhere('recipient_id', $userId)->orWhere('user_id', $userId))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('title', 'like', "%{$t}%")->orWhere('note', 'like', "%{$t}%")->orWhere('original_name', 'like', "%{$t}%")))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('title', "%{$t}%")->orWhereLike('note', "%{$t}%")->orWhereLike('original_name', "%{$t}%")))
             ->latest('id');
     }
 
@@ -532,7 +533,7 @@ class AdminApiController extends Controller
     public function users(Request $request): JsonResponse
     {
         $users = User::staff()->with('roles')
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")))
+            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->whereLike('name', "%{$t}%")->orWhereLike('email', "%{$t}%")))
             ->orderBy('name')->paginate(20);
 
         return $this->paged($users, fn ($u) => $this->account($u));

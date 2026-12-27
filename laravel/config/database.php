@@ -30,6 +30,9 @@ return [
     |
     */
 
+    // Queries slower than this many milliseconds are written to the log. 0 turns it off.
+    'slow_query_ms' => env('DB_SLOW_QUERY_MS', 500),
+
     'connections' => [
 
         'sqlite' => [

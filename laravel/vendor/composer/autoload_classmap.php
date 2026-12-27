@@ -7,6 +7,7 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'AllowDynamicProperties' => $vendorDir . '/symfony/polyfill-php82/Resources/stubs/AllowDynamicProperties.php',
+    'App\\Console\\Backup' => $baseDir . '/app/Console/Backup.php',
     'App\\Console\\Reminders' => $baseDir . '/app/Console/Reminders.php',
     'App\\Http\\Controllers\\AdminController' => $baseDir . '/app/Http/Controllers/AdminController.php',
     'App\\Http\\Controllers\\Api\\AdminApiController' => $baseDir . '/app/Http/Controllers/Api/AdminApiController.php',

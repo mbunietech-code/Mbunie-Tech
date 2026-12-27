@@ -41,7 +41,7 @@ class ClientPortalController extends Controller
         $user = $this->client($request);
 
         return response()->json([
-            'data' => ServiceRequest::where('user_id', $user->id)->latest('id')->get()
+            'data' => ServiceRequest::where('user_id', $user->id)->latest('id')->limit(100)->get()
                 ->map(fn (ServiceRequest $item) => $this->row($item))->all(),
         ]);
     }

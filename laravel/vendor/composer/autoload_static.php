@@ -485,6 +485,7 @@ class ComposerStaticInitcda2add6397422fb1a2eb5b9207f1575
 
     public static $classMap = array (
         'AllowDynamicProperties' => __DIR__ . '/..' . '/symfony/polyfill-php82/Resources/stubs/AllowDynamicProperties.php',
+        'App\\Console\\Backup' => __DIR__ . '/../..' . '/app/Console/Backup.php',
         'App\\Console\\Reminders' => __DIR__ . '/../..' . '/app/Console/Reminders.php',
         'App\\Http\\Controllers\\AdminController' => __DIR__ . '/../..' . '/app/Http/Controllers/AdminController.php',
         'App\\Http\\Controllers\\Api\\AdminApiController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AdminApiController.php',

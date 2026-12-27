@@ -52,9 +52,6 @@
       } @else {
         <a nxButton="ghost-dark" nxButtonSize="sm" routerLink="/login" class="nx-btn--pill">Login</a>
       }
-      <a nxButton="outline" nxButtonSize="sm" routerLink="/contact" class="nx-btn--pill">
-        {{ actions.ctaLabel }}
-      </a>
     </div>
 
     <div class="flex items-center gap-2 lg:hidden">
@@ -131,10 +128,6 @@
             Create client account
           </a>
         }
-        <a nxButton="primary" routerLink="/contact" class="w-full" (click)="close()">
-          {{ actions.mobileCtaLabel }}
-          <nx-icon name="arrowRight" [size]="17" />
-        </a>
         <p class="text-center text-sm text-mist-500">
           <a [href]="'mailto:' + contact.email" class="hover:text-brand-400">{{ contact.email }}</a>
         </p>

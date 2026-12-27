@@ -181,18 +181,6 @@ export const CONTACT_PAGE = {
   successText: 'A member of the team will reply within one business day.',
 };
 
-export const CAREERS_PAGE = {
-  enabled: true,
-  heroTitle: 'Careers and volunteering',
-  heroDescription:
-    'Join a senior product engineering team, or volunteer your skills on projects that matter.',
-  formTitle: 'Send an application',
-  formNote: 'Required fields are marked *. We review every application and reply when there is a fit.',
-  consent: 'I agree that the team may store and review my application and CV.',
-  successTitle: 'Application received',
-  successText: 'Thank you. Our team will review your application and contact you if there is a fit.',
-};
-
 export const IDEAS_PAGE = {
   enabled: true,
   heroTitle: 'Have an idea? Tell us about it',

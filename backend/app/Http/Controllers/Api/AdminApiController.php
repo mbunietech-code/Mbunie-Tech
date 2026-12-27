@@ -9,7 +9,6 @@ use App\Models\ContentVersion;
 use App\Models\Employee;
 use App\Models\IdeaSubmission;
 use App\Models\Invitation;
-use App\Models\JobApplication;
 use App\Models\Role;
 use App\Models\ServiceRequest;
 use App\Models\SharedFile;
@@ -171,7 +170,6 @@ class AdminApiController extends Controller
         return response()->json([
             'counts' => [
                 'newMessages' => $canMessages ? ContactMessage::where('status', 'new')->count() : 0,
-                'newApplications' => $canMessages ? JobApplication::where('status', 'new')->count() : 0,
                 'newIdeas' => $canMessages ? IdeaSubmission::where('status', 'new')->count() : 0,
                 'services' => count($site['services']['items'] ?? []),
                 'products' => count($site['products']['items'] ?? []),
@@ -316,47 +314,6 @@ class AdminApiController extends Controller
         Audit::log('message.updated', $message, ['status' => $data['status']]);
 
         return response()->json($this->message($message->fresh()));
-    }
-
-    // ---- Job applications ------------------------------------------------
-
-    private function application(JobApplication $a): array
-    {
-        return [
-            'id' => $a->id, 'name' => $a->name, 'email' => $a->email, 'phone' => $a->phone, 'role' => $a->role,
-            'portfolio' => $a->portfolio, 'message' => $a->message, 'status' => $a->status, 'notes' => $a->notes,
-            'cvName' => $a->cv_name, 'createdAt' => $a->created_at->toIso8601String(),
-        ];
-    }
-
-    private function filteredApplications(Request $request)
-    {
-        return JobApplication::query()
-            ->when($request->query('status'), fn ($q, $s) => $q->where('status', $s), fn ($q) => $q->where('status', '!=', 'spam'))
-            ->when($request->query('q'), fn ($q, $t) => $q->where(fn ($w) => $w->where('name', 'like', "%{$t}%")->orWhere('email', 'like', "%{$t}%")->orWhere('role', 'like', "%{$t}%")->orWhere('message', 'like', "%{$t}%")))
-            ->latest('id');
-    }
-
-    public function applications(Request $request): JsonResponse
-    {
-        return $this->paged($this->filteredApplications($request)->paginate(20), fn ($a) => $this->application($a));
-    }
-
-    public function updateApplication(Request $request, JobApplication $application): JsonResponse
-    {
-        $data = $request->validate(['status' => ['required', Rule::in(JobApplication::STATUSES)], 'notes' => ['nullable', 'string', 'max:5000']]);
-        $application->update($data + ['handled_by' => $request->user()->id]);
-        Audit::log('application.updated', $application, ['status' => $data['status']]);
-
-        return response()->json($this->application($application->fresh()));
-    }
-
-    public function applicationCv(JobApplication $application)
-    {
-        abort_unless($application->cv_path && Storage::disk('local')->exists($application->cv_path), 404, 'File not found.');
-        Audit::log('application.cv_downloaded', $application);
-
-        return Storage::disk('local')->download($application->cv_path, $application->cv_name ?: 'cv');
     }
 
     // ---- Idea submissions ------------------------------------------------

@@ -2,11 +2,12 @@ import { confirmAction, notify } from '../../core/alerts';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AdminApi, errorText, type Account, type Page, type Role } from '../admin-api';
+import { NxRoleSelect } from '../role-select';
 import { Session } from '../session';
 
 @Component({
   selector: 'nx-admin-users',
-  imports: [DatePipe],
+  imports: [DatePipe, NxRoleSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="adm-title">Users</h1>
@@ -58,14 +59,7 @@ import { Session } from '../session';
             <div class="mt-3 border-t border-mist-200 pt-3">
               @if (session.can('roles.manage') && u.id !== session.user()?.id) {
                 <p class="adm-section-title mb-2">Roles</p>
-                <div class="flex flex-wrap gap-2">
-                  @for (role of roles(); track role.id) {
-                    <label class="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors"
-                           [class.border-brand-600]="has(u, role.id)" [class.bg-brand-50]="has(u, role.id)" [class.border-mist-200]="!has(u, role.id)">
-                      <input type="checkbox" class="h-3.5 w-3.5 accent-brand-600" [checked]="has(u, role.id)" (change)="toggle(u, role.id, $any($event.target).checked)" /> {{ role.name }}
-                    </label>
-                  }
-                </div>
+                <nx-role-select [roles]="roles()" [selected]="u.roles" (saved)="setRoles(u, $event)" />
               } @else { <p class="text-mist-600"><span class="adm-section-title mr-2">Roles</span>{{ roleNames(u) }}</p> }
             </div>
           </li>
@@ -113,7 +107,6 @@ export class UsersPage {
     catch { void notify.error('Copy failed. Select the link and copy it manually.'); }
   }
 
-  protected has(user: Account, id: number): boolean { return user.roles.some((r) => r.id === id); }
   protected roleNames(user: Account): string { return user.roles.map((r) => r.name).join(', ') || 'none'; }
 
   protected async load(page: number): Promise<void> {
@@ -141,8 +134,7 @@ export class UsersPage {
     if (status === 'suspended' && !(await confirmAction({ title: `Suspend ${user.name}?`, text: 'They are signed out immediately.', confirmText: 'Suspend', danger: true }))) return;
     await this.run(() => this.api.setStatus(user.id, status), `${user.name} has been ${status === 'suspended' ? 'suspended' : 'reactivated'}.`);
   }
-  protected toggle(user: Account, id: number, on: boolean) {
-    const ids = user.roles.map((r) => r.id).filter((r) => r !== id);
-    void this.run(() => this.api.setRoles(user.id, on ? [...ids, id] : ids), `Roles updated for ${user.name}.`);
+  protected setRoles(user: Account, ids: number[]) {
+    void this.run(() => this.api.setRoles(user.id, ids), `Roles updated for ${user.name}.`);
   }
 }

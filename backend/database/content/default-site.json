@@ -119,10 +119,6 @@
           {
             "label": "Why MbunieTech",
             "path": "/about"
-          },
-          {
-            "label": "Open roles",
-            "path": "/contact"
           }
         ]
       }
@@ -793,16 +789,6 @@
         "published": true
       }
     ]
-  },
-  "careers": {
-    "enabled": true,
-    "heroTitle": "Careers and volunteering",
-    "heroDescription": "Join a senior product engineering team, or volunteer your skills on projects that matter.",
-    "formTitle": "Send an application",
-    "formNote": "Required fields are marked *. We review every application and reply when there is a fit.",
-    "consent": "I agree that the team may store and review my application and CV.",
-    "successTitle": "Application received",
-    "successText": "Thank you. Our team will review your application and contact you if there is a fit."
   },
   "ideas": {
     "enabled": true,

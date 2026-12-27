@@ -246,7 +246,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Our process', path: '/#process' },
       { label: 'Why MbunieTech', path: '/about' },
-      { label: 'Open roles', path: '/contact' },
     ],
   },
 ];

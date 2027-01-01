@@ -567,6 +567,7 @@ class ComposerStaticInitcda2add6397422fb1a2eb5b9207f1575
         'App\\Support\\Audit' => __DIR__ . '/../..' . '/app/Support/Audit.php',
         'App\\Support\\BookingSlots' => __DIR__ . '/../..' . '/app/Support/BookingSlots.php',
         'App\\Support\\Csv' => __DIR__ . '/../..' . '/app/Support/Csv.php',
+        'App\\Support\\IdeaChatRelay' => __DIR__ . '/../..' . '/app/Support/IdeaChatRelay.php',
         'App\\Support\\Instagram' => __DIR__ . '/../..' . '/app/Support/Instagram.php',
         'App\\Support\\Mailer' => __DIR__ . '/../..' . '/app/Support/Mailer.php',
         'App\\Support\\Money' => __DIR__ . '/../..' . '/app/Support/Money.php',

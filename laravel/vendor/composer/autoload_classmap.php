@@ -89,6 +89,7 @@ return array(
     'App\\Support\\Audit' => $baseDir . '/app/Support/Audit.php',
     'App\\Support\\BookingSlots' => $baseDir . '/app/Support/BookingSlots.php',
     'App\\Support\\Csv' => $baseDir . '/app/Support/Csv.php',
+    'App\\Support\\IdeaChatRelay' => $baseDir . '/app/Support/IdeaChatRelay.php',
     'App\\Support\\Instagram' => $baseDir . '/app/Support/Instagram.php',
     'App\\Support\\Mailer' => $baseDir . '/app/Support/Mailer.php',
     'App\\Support\\Money' => $baseDir . '/app/Support/Money.php',

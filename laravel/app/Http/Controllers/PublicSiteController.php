@@ -6,6 +6,7 @@ use App\Models\ContactMessage;
 use App\Models\IdeaSubmission;
 use App\Models\User;
 use App\Services\SiteContent;
+use App\Support\IdeaChatRelay;
 use App\Support\Notify;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -90,6 +91,7 @@ class PublicSiteController extends Controller
             ]);
 
             $this->notifyInbox("New idea submitted by {$idea->name}.", '/admin/ideas');
+            IdeaChatRelay::post($idea);
         }
 
         return response()->json(['received' => true], 201);

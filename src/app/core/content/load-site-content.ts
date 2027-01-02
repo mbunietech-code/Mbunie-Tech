@@ -9,7 +9,6 @@ import { SERVICES } from '../../data/services.data';
 import * as growth from '../../data/growth.data';
 import * as page from '../../data/page-content.data';
 import * as site from '../../data/site.data';
-import { TEAM } from '../../data/team.data';
 import { TESTIMONIALS } from '../../data/testimonials.data';
 import { iconByName } from '../icons';
 
@@ -121,7 +120,6 @@ export function applySiteContent(data: Dict): void {
   replaceList(site.STATS, data['stats']);
   replaceList(site.STORY_MILESTONES, data['milestones']);
   replaceList(site.APPROACH, data['approach']);
-  replaceList(TEAM, data['team']);
   replaceList(TESTIMONIALS, data['testimonials']);
   replaceList(PRODUCTS, data['products']);
   overlay(growth.INDUSTRIES_PAGE, data['industries']);

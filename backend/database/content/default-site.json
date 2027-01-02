@@ -12,7 +12,7 @@
   },
   "seo": {
     "home": "MbunieTech | Product Engineering, Cloud & Data Studio, Tanzania",
-    "about": "About MbunieTech | Story, values and team",
+    "about": "About MbunieTech | Story and values",
     "services": "Services | Web, Mobile, Cloud, Data & Consultancy | MbunieTech",
     "products": "Products | MbunieTech",
     "contact": "Contact MbunieTech | Start a project",
@@ -380,10 +380,6 @@
       "title": "How we think about technology",
       "description": "Five habits that shape every engagement."
     },
-    "team": {
-      "title": "People you will actually work with",
-      "description": "You talk to the people building the product."
-    },
     "cta": {
       "title": "Bring us the problem you keep postponing",
       "description": "Tell us what is stuck. We will reply with a plan.",
@@ -465,82 +461,6 @@
       {
         "title": "Measure what matters",
         "description": "Performance budgets, product analytics and error budgets turn opinions into decisions."
-      }
-    ]
-  },
-  "team": {
-    "items": [
-      {
-        "name": "Amara Okafor",
-        "role": "Co-founder & CEO",
-        "bio": "Former platform lead at a payments company. Keeps the roadmap honest and the coffee strong.",
-        "initials": "AO",
-        "expertise": [
-          "Product strategy",
-          "Delivery",
-          "Client partnerships"
-        ],
-        "photo": ""
-      },
-      {
-        "name": "Tomás Herrera",
-        "role": "Co-founder & CTO",
-        "bio": "Twenty years in distributed systems. Believes most performance problems are architecture problems.",
-        "initials": "TH",
-        "expertise": [
-          "System architecture",
-          "Cloud",
-          "Go & TypeScript"
-        ],
-        "photo": ""
-      },
-      {
-        "name": "Ines Kowalski",
-        "role": "Head of Design",
-        "bio": "Design systems obsessive. Runs the research sessions that stop us building the wrong thing.",
-        "initials": "IK",
-        "expertise": [
-          "UX research",
-          "Design systems",
-          "Accessibility"
-        ],
-        "photo": ""
-      },
-      {
-        "name": "Jonah Weiss",
-        "role": "Lead Frontend Engineer",
-        "bio": "Angular contributor and accessibility advocate. Obsessed with render budgets and input delay.",
-        "initials": "JW",
-        "expertise": [
-          "Angular",
-          "Performance",
-          "Frontend architecture"
-        ],
-        "photo": ""
-      },
-      {
-        "name": "Sofia Almeida",
-        "role": "Head of Data",
-        "bio": "Builds data platforms with tests and documentation. Previously reporting systems for retail at scale.",
-        "initials": "SA",
-        "expertise": [
-          "Data platforms",
-          "Analytics",
-          "Python"
-        ],
-        "photo": ""
-      },
-      {
-        "name": "Kwame Boateng",
-        "role": "Head of Cloud",
-        "bio": "Turns fragile infrastructure into code you can read. Terraform reviewer by temperament.",
-        "initials": "KB",
-        "expertise": [
-          "AWS",
-          "Kubernetes",
-          "Terraform"
-        ],
-        "photo": ""
       }
     ]
   },

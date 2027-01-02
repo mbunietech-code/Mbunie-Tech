@@ -25,7 +25,7 @@ export const routes: Routes = [
       },
       {
         path: 'about',
-        data: { description: 'Who MbunieTech is: our story, values and the team building software from Dar es Salaam for East Africa.' },
+        data: { description: 'Who MbunieTech is: our story and values. We build software from Dar es Salaam for East Africa.' },
         title: PAGE_TITLES['about'],
         loadComponent: () => import('./pages/about/about').then((m) => m.AboutPage),
       },

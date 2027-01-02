@@ -167,23 +167,3 @@
   </div>
 </section>
 
-<!-- ══ Team ═══════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-ink-900 nx-photo-bg nx-photo-bg--calm py-9 sm:py-12">
-
-  <div class="nx-container relative">
-    <div nxReveal>
-      <nx-section-heading
-        [title]="t.team.title"
-        [description]="t.team.description"
-      />
-    </div>
-
-    <div class="nx-equal mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      @for (member of team; track member.name; let index = $index) {
-        <div nxReveal nxRevealDelay="{{ index * 70 }}">
-          <nx-team-card [member]="member" />
-        </div>
-      }
-    </div>
-  </div>
-</section>

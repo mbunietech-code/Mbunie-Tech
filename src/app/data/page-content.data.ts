@@ -104,10 +104,6 @@ export const ABOUT = {
     title: 'How we think about technology',
     description: 'Five habits that shape every engagement.',
   },
-  team: {
-    title: 'People you will actually work with',
-    description: 'You talk to the people building the product.',
-  },
   cta: {
     title: 'Bring us the problem you keep postponing',
     description: 'Tell us what is stuck. We will reply with a plan.',

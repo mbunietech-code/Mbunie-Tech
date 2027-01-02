@@ -38,7 +38,7 @@ return [
         'Whole website' => ['brand', 'appearance', 'navigation', 'contact_info', 'whatsapp', 'footer', 'seo'],
         'Home page' => ['home', 'clients', 'why_us', 'process_steps', 'stats', 'testimonials'],
         'Products and services' => ['products', 'products_page', 'services', 'services_page'],
-        'About page' => ['about', 'team', 'milestones', 'core_values', 'approach'],
+        'About page' => ['about', 'milestones', 'core_values', 'approach'],
         'Ideas' => ['ideas'],
         'Industries, blog and estimate' => ['industries', 'blog', 'estimator'],
         'Other pages' => ['contact_page', 'not_found'],
@@ -140,12 +140,8 @@ return [
             'mission' => $group('Mission', ['title' => $area('Statement', ['required' => true]), 'body' => $area('Explanation')]),
             'vision' => $group('Vision', ['title' => $area('Statement', ['required' => true]), 'body' => $area('Explanation')]),
             'timelineTitle' => $req('History heading'), 'values' => $heading('Values heading'),
-            'approach' => $heading('Approach heading'), 'team' => $heading('Team heading'), 'cta' => $cta,
+            'approach' => $heading('Approach heading'), 'cta' => $cta,
         ]],
-        'team' => ['label' => 'Team', 'help' => 'People shown on the About page. Separate from staff accounts.', 'fields' => ['items' => $list('Team members', 'person', 'name', [
-            'name' => $req('Name'), 'role' => $text('Job title'), 'initials' => $text('Initials'), 'photo' => $image('Photo (optional)'),
-            'bio' => $area('Short biography'), 'expertise' => $strings('Skills'),
-        ])]],
         'milestones' => ['label' => 'Company history', 'help' => 'The timeline.', 'fields' => ['items' => $list('Milestones', 'milestone', 'title', [
             'year' => $req('Year'), 'title' => $req('Title'), 'description' => $area('Description'),
         ])]],

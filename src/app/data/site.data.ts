@@ -252,7 +252,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 
 export const PAGE_TITLES: Record<string, string> = {
   home: 'MbunieTech | Product Engineering, Cloud & Data Studio, Tanzania',
-  about: 'About MbunieTech | Story, values and team',
+  about: 'About MbunieTech | Story and values',
   services: 'Services | Web, Mobile, Cloud, Data & Consultancy | MbunieTech',
   products: 'Products | MbunieTech',
   contact: 'Contact MbunieTech | Start a project',

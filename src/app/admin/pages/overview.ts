@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminApi, errorText, type Overview } from '../admin-api';
+import { AdminApi, errorText, type Analytics, type Overview } from '../admin-api';
 import { Session } from '../session';
 
 @Component({
@@ -12,6 +12,17 @@ import { Session } from '../session';
     <h1 class="adm-title">Dashboard</h1>
     <p class="adm-sub">What is happening on the website today.</p>
     @if (error()) { <p class="mt-4 rounded-md border border-danger bg-white p-3 text-danger" role="alert">{{ error() }}</p> }
+    @if (traffic(); as t) {
+      <h2 class="adm-section-title mt-6">Website traffic · last 30 days</h2>
+      <div class="mt-3 grid grid-cols-2 gap-4 md:max-w-xl">
+        @for (s of [['Visitors', t.visits], ['Page views', t.views]]; track s[0]) {
+          <a routerLink="/admin/analytics" class="adm-card block p-5 transition-shadow hover:shadow-md">
+            <p class="text-3xl font-extrabold tracking-tight">{{ s[1] }}</p>
+            <p class="mt-1 text-sm text-mist-600">{{ s[0] }}</p>
+          </a>
+        }
+      </div>
+    }
     @if (data(); as d) {
       <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         @for (card of cards(d); track card.label) {
@@ -70,6 +81,7 @@ export class OverviewPage {
   protected readonly session = inject(Session);
   protected readonly data = signal<Overview | null>(null);
   protected readonly error = signal('');
+  protected readonly traffic = signal<Analytics | null>(null);
   protected readonly actions = [
     { key: 'services', label: 'Manage services' },
     { key: 'products', label: 'Manage products' },
@@ -77,7 +89,10 @@ export class OverviewPage {
   ];
 
   constructor() {
-    inject(AdminApi).overview().then((d) => this.data.set(d), (e) => this.error.set(errorText(e)));
+    const api = inject(AdminApi);
+    api.overview().then((d) => this.data.set(d), (e) => this.error.set(errorText(e)));
+    // Same permission as the Visitors page. A failure here must not break the dashboard.
+    if (this.session.can('users.view')) api.analytics(30).then((t) => this.traffic.set(t), () => {});
   }
 
   /** "website.published" becomes a sentence a person can read. */

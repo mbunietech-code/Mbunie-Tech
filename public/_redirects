@@ -4,7 +4,7 @@
 # receiving the page. When the backend is online, replace the next line with:
 #   /api/*      https://YOUR-BACKEND/api/:splat      200
 #   /uploads/*  https://YOUR-BACKEND/uploads/:splat  200
-/api/*  /index.html  404
+/api/*  /index.csr.html  404
 
 # Single-page app: /admin, /services and other addresses are handled by Angular.
-/*      /index.html  200
+/*      /index.csr.html  200

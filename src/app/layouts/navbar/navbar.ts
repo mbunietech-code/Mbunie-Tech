@@ -31,6 +31,9 @@ export class NxNavbar {
   protected readonly url = signal(this.router.url);
 
   constructor() {
+    // Nothing here applies while the page is prerendered at build time.
+    if (typeof window === 'undefined') return;
+
     const onScroll = (): void => this.scrolled.set(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -16,4 +16,11 @@
   <url><loc>https://mt.co.tz/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://mt.co.tz/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://mt.co.tz/accessibility</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mt.co.tz/industries</loc></url>
+  <url><loc>https://mt.co.tz/industries/education</loc></url>
+  <url><loc>https://mt.co.tz/industries/health</loc></url>
+  <url><loc>https://mt.co.tz/industries/retail</loc></url>
+  <url><loc>https://mt.co.tz/industries/finance</loc></url>
+  <url><loc>https://mt.co.tz/estimate</loc></url>
+  <url><loc>https://mt.co.tz/blog</loc></url>
 </urlset>

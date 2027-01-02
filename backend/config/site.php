@@ -40,6 +40,7 @@ return [
         'Products and services' => ['products', 'products_page', 'services', 'services_page'],
         'About page' => ['about', 'team', 'milestones', 'core_values', 'approach'],
         'Ideas' => ['ideas'],
+        'Industries, blog and estimate' => ['industries', 'blog', 'estimator'],
         'Other pages' => ['contact_page', 'not_found'],
     ],
 
@@ -156,6 +157,28 @@ return [
             'heroTitle' => $req('Heading'), 'heroDescription' => $area('Text under the heading'),
             'formTitle' => $req('Form heading'), 'formNote' => $text('Note under the form heading'),
             'consent' => $req('Consent sentence'), 'successTitle' => $req('Thank-you heading'), 'successText' => $text('Thank-you text'),
+        ]],
+
+        'industries' => ['label' => 'Industries', 'help' => 'Pages for the sectors you serve.', 'fields' => [
+            'title' => $req('Heading'), 'description' => $text('Supporting line'),
+            'items' => $list('Industries', 'industry', 'title', [
+                'title' => $req('Name'), 'slug' => ['type' => 'slug', 'label' => 'Short ID', 'from' => 'title'], 'icon' => $icon,
+                'summary' => $area('Short description'), 'challenges' => $strings('Common challenges'), 'solutions' => $strings('What we can build'),
+            ]),
+        ]],
+        'blog' => ['label' => 'Blog articles', 'help' => 'Write and publish articles.', 'fields' => [
+            'title' => $req('Heading'), 'description' => $text('Supporting line'),
+            'items' => $list('Articles', 'article', 'title', [
+                'title' => $req('Title'), 'slug' => ['type' => 'slug', 'label' => 'Short ID', 'from' => 'title'], 'published' => $toggle('Published on the website'),
+                'date' => $text('Date (YYYY-MM-DD)', ['pattern' => '/^\d{4}-\d{2}-\d{2}$/']), 'summary' => $area('Short summary'),
+                'body' => $area('Article', ['maxLength' => 20000, 'help' => 'Leave an empty line between paragraphs. Start a line with ## for a heading.']),
+                'image' => $image('Picture (optional)'),
+            ]),
+        ]],
+        'estimator' => ['label' => 'Cost estimator', 'help' => 'Prices stay hidden while they are 0.', 'fields' => [
+            'title' => $req('Heading'), 'description' => $text('Supporting line'), 'currency' => $req('Currency'), 'note' => $text('Note under the estimate'),
+            'types' => $list('Project types', 'type', 'label', ['label' => $req('Name'), 'price' => ['type' => 'number', 'label' => 'Starting price', 'min' => 0, 'max' => 1000000000]]),
+            'features' => $list('Features', 'feature', 'label', ['label' => $req('Name'), 'price' => ['type' => 'number', 'label' => 'Added price', 'min' => 0, 'max' => 1000000000]]),
         ]],
 
         'contact_page' => ['label' => 'Contact page wording', 'help' => 'Form headings and messages.', 'fields' => [

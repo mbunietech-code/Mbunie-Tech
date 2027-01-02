@@ -97,6 +97,34 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/auth/reset/reset').then((m) => m.ResetPasswordPage),
       },
       {
+        path: 'industries',
+        title: `Industries | ${BRAND.name}`,
+        data: { description: 'Software for education, health, retail and finance organisations in East Africa.' },
+        loadComponent: () => import('./pages/industries/industries').then((m) => m.IndustriesPage),
+      },
+      {
+        path: 'industries/:slug',
+        title: `Industry | ${BRAND.name}`,
+        loadComponent: () => import('./pages/industries/industry-detail').then((m) => m.IndustryDetailPage),
+      },
+      {
+        path: 'blog',
+        title: `Insights | ${BRAND.name}`,
+        data: { description: 'Articles from the MbunieTech team.' },
+        loadComponent: () => import('./pages/blog/blog').then((m) => m.BlogPage),
+      },
+      {
+        path: 'blog/:slug',
+        title: `Article | ${BRAND.name}`,
+        loadComponent: () => import('./pages/blog/post').then((m) => m.PostPage),
+      },
+      {
+        path: 'estimate',
+        title: `Project estimate | ${BRAND.name}`,
+        data: { description: 'Choose your project type and features and send them to MbunieTech for a price.' },
+        loadComponent: () => import('./pages/estimate/estimate').then((m) => m.EstimatePage),
+      },
+      {
         path: 'book',
         title: `Book a consultation | ${BRAND.name}`,
         data: { description: 'Choose a day and time for a consultation with MbunieTech about your web, mobile, cloud or data project.' },

@@ -1,7 +1,7 @@
 import { alertDialog, notify } from '../../core/alerts';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators, type AbstractControl } from '@angular/forms';
 import { ButtonDirective } from '../../core/directives/button.directive';
 import { RevealDirective } from '../../core/directives/reveal.directive';
@@ -70,6 +70,12 @@ export class ContactPage {
     message: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(2000)]],
     consent: [false, Validators.requiredTrue],
   });
+
+  constructor() {
+    // The estimate page sends the visitor here with their selection.
+    const brief = inject(ActivatedRoute).snapshot.queryParamMap.get('brief');
+    if (brief) this.form.controls.message.setValue(brief.slice(0, 2000));
+  }
 
   protected readonly submitting = signal(false);
   protected readonly submitted = signal(false);

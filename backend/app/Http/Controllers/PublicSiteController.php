@@ -20,6 +20,9 @@ class PublicSiteController extends Controller
         // Unpublished products must not leave the server.
         $data['products']['items'] = array_values(array_filter($data['products']['items'], fn ($p) => $p['published']));
 
+        // Drafts must not leave the server either.
+        $data['blog']['items'] = array_values(array_filter($data['blog']['items'], fn ($p) => $p['published']));
+
         $response = response()->json($data)->header('Cache-Control', 'no-cache, public');
         $response->setEtag(md5($response->getContent()));
         $response->isNotModified($request);

@@ -6,6 +6,7 @@
  */
 import { PRODUCTS } from '../../data/products.data';
 import { SERVICES } from '../../data/services.data';
+import * as growth from '../../data/growth.data';
 import * as page from '../../data/page-content.data';
 import * as site from '../../data/site.data';
 import { TEAM } from '../../data/team.data';
@@ -123,7 +124,26 @@ export function applySiteContent(data: Dict): void {
   replaceList(TEAM, data['team']);
   replaceList(TESTIMONIALS, data['testimonials']);
   replaceList(PRODUCTS, data['products']);
+  overlay(growth.INDUSTRIES_PAGE, data['industries']);
+  replaceList(growth.INDUSTRIES, data['industries']);
+  overlay(growth.BLOG_PAGE, data['blog']);
+  replaceList(growth.POSTS, data['blog']);
+  overlay(growth.ESTIMATOR, data['estimator']);
   retireRemovedLinks();
+  addGrowthLinks();
+}
+
+/** Footer links for the newer pages, also when the footer was published before they existed. */
+export function addGrowthLinks(): void {
+  const column = site.FOOTER_COLUMNS.at(-1);
+  if (!column) return;
+  const has = (path: string): boolean => site.FOOTER_COLUMNS.some((c) => c.links.some((l) => l.path === path));
+  const links = [
+    { label: 'Industries', path: '/industries' },
+    { label: 'Project estimate', path: '/estimate' },
+    ...(growth.POSTS.some((p) => p.published) ? [{ label: 'Insights', path: '/blog' }] : []),
+  ];
+  column.links.push(...links.filter((l) => !has(l.path)));
 }
 
 /** Published content may still link to pages that have since been removed. */
@@ -198,5 +218,7 @@ export async function loadSiteContent(): Promise<void> {
   if (data) {
     applySiteContent(data);
     applyDocument(data);
+  } else {
+    addGrowthLinks();
   }
 }

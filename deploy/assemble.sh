@@ -30,4 +30,5 @@ printf '%s\n' '/laravel/.env' '/uploads/' > "$out/.gitignore"
 git rev-parse --short=7 HEAD > "$out/version.txt"
 
 test -f "$out/index.html"
+test -f "$out/index.csr.html"
 test -f "$out/laravel/vendor/autoload.php"

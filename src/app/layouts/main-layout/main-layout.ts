@@ -85,6 +85,9 @@ export class MainLayout {
   ];
 
   constructor() {
+    // Nothing here applies while the page is prerendered at build time.
+    if (typeof window === 'undefined') return;
+
     const update = (): void => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);

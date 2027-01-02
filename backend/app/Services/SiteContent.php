@@ -152,7 +152,7 @@ class SiteContent
             return $text + 0;
         }
 
-        if (mb_strlen($text) > ($type === 'textarea' ? 5000 : 500)) {
+        if (mb_strlen($text) > ($field['maxLength'] ?? ($type === 'textarea' ? 5000 : 500))) {
             $this->errors[$path] = "{$label} is too long.";
         }
 
